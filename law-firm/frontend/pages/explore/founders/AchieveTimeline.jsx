@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import OrangeArchitecture from './OrangeArchitecture.jsx'
 
 // Founders: "What we help you achieve" as a horizontal timeline. An orange line runs left to
 // right as you scroll, and each outcome rises in when the line reaches its dot.
@@ -29,7 +28,6 @@ export default function AchieveTimeline({ intro, items }) {
 
   return (
     <section className="section achieve achieve--timeline">
-      <OrangeArchitecture variant="colonnade" />
       <div className="container">
         <div className="section-head achieve-head">
           <p className="eyebrow" data-reveal>— Outcomes —</p>

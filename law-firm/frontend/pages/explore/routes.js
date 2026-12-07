@@ -4,6 +4,11 @@ export const ROUTE_PAGES = {
     eyebrow: 'For founders',
     title: ['Legal support that', 'grows with your business.'],
     sub: 'From the first line of your shareholder agreement to your Series A and beyond, we stay beside you at every stage of the climb.',
+    // shown in the dark band under the hero (draft wording, 2026-11-18)
+    intro: {
+      title: 'As a founder, your focus is on building your product, raising capital, and growing your team.',
+      text: 'From incorporation and founder agreements to funding rounds, hiring, and your first steps abroad, we help you lay the right legal foundations so you can move fast without costly mistakes.',
+    },
     achieveIntro: 'The legal groundwork that lets you focus on building, raising and hiring.',
     achieve: [
       { title: 'Launch on solid ground', text: 'The right structure, cap table and founder agreements from day one.' },

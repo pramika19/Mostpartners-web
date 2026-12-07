@@ -5,7 +5,10 @@ import Logo from './Logo.jsx'
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const onFounders = useLocation().pathname === '/founders'
+  const path = useLocation().pathname
+  const onFounders = path === '/founders'
+  // Companies hero is light grey, so the menu is dark there until it turns into the solid grey bar
+  const onCompaniesTop = path === '/companies' && !scrolled && !open
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -17,7 +20,7 @@ export default function Navbar() {
   const close = () => setOpen(false)
 
   return (
-    <header className={`nav ${scrolled ? 'nav--solid' : ''} ${open ? 'nav--open' : ''} ${onFounders ? 'nav--ink' : ''}`}>
+    <header className={`nav ${scrolled ? 'nav--solid' : ''} ${open ? 'nav--open' : ''} ${onFounders ? 'nav--ink' : ''} ${onCompaniesTop ? 'nav--co-light' : ''}`}>
       <div className="nav-inner">
         <Logo />
         <nav className="nav-links" aria-label="Main">

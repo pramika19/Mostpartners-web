@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import Architecture from '../../components/shared/Architecture.jsx'
 
 const ROUTES = [
   {
@@ -47,7 +46,6 @@ export default function ThreeRoutes() {
 
   return (
     <section className="section routes" id="routes">
-      <Architecture variant="skyline" />
       <div className="container">
         <div className="routes-layout">
           <div className="routes-head">

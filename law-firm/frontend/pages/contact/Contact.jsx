@@ -1,6 +1,6 @@
+import SceneImage from '../../components/shared/SceneImage.jsx'
 import { useState } from 'react'
 import GrowTogether from '../../components/shared/GrowTogether.jsx'
-import Architecture from '../../components/shared/Architecture.jsx'
 
 const EMAIL = 'bemost@mostpartners.com'
 const ROLES = ['Founder', 'Company', 'Investor', 'Other']
@@ -28,7 +28,7 @@ export default function Contact() {
   return (
     <main className="page--contact">
       <section className="ct-hero">
-        <img className="ct-photo" src={`${import.meta.env.BASE_URL}images/hero-contact-lookout.jpg`} alt="" />
+        <SceneImage className="ct-photo" name="hero-contact-lookout" hero />
         <div className="container ct-hero-content">
           <p className="eyebrow hero-in" style={{ '--d': '0.2s' }}>Let’s make the most at every stage</p>
           <h1 className="ct-title">
@@ -45,8 +45,6 @@ export default function Contact() {
       </section>
 
       <section className="ct-form-section" id="ct-form">
-        <Architecture variant="skyline" className="ct-arch" />
-        <Architecture variant="courthouse" className="ct-topo" />
         <div className="container ct-form-grid">
           <div className="ct-form-head" data-reveal>
             <p className="eyebrow">— Get in touch —</p>

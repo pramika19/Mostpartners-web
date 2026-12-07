@@ -1,13 +1,9 @@
-import Architecture from '../../components/shared/Architecture.jsx'
-import ArchBackdrop from '../../components/shared/ArchBackdrop.jsx'
 import Timeline from '../../components/shared/Timeline.jsx'
-import BuildingConstruct from './companies/BuildingConstruct.jsx'
-import DealFlow from './investors/DealFlow.jsx'
 
+// How we work, as used on the Founders page: the intro on the left, the steps as a timeline.
 export default function HowWeWork({ audience, steps }) {
   return (
     <section className="section how">
-      {audience === 'founders' ? null : <ArchBackdrop variant="arches" />}
       <div className="container who-grid">
         <div className="who-intro">
           <p className="eyebrow" data-reveal>— Our process —</p>
@@ -17,7 +13,6 @@ export default function HowWeWork({ audience, steps }) {
           <p className="lead" data-reveal style={{ '--d': '0.2s' }}>
             A clear, partner-led process, so you always know what happens next and why.
           </p>
-          {audience === 'companies' ? <BuildingConstruct /> : audience === 'investors' ? <DealFlow /> : audience === 'founders' ? null : <Architecture variant="courthouse" />}
         </div>
         <Timeline items={steps} />
       </div>

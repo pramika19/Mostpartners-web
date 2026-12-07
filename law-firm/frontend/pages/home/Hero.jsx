@@ -1,16 +1,14 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import SceneImage from '../../components/shared/SceneImage.jsx'
 import CountUp from './CountUp.jsx'
 
-const HERO_IMAGE = `${import.meta.env.BASE_URL}images/hero-home-climb.jpg`
-const IMG_W = 1620
-const IMG_H = 971
-
-// Where the four orange dots sit in the photo, as fractions of its width/height
+// Where the four orange dots sit in the photo, as fractions of its width/height,
+// and where each dot's dashed line ends (the number sits right under that end)
 const PHOTO_DOTS = [
-  [0.1699, 0.765],
-  [0.4144, 0.697],
-  [0.6432, 0.5601],
-  [0.8747, 0.4741],
+  [0.1699, 0.765, 0.862],
+  [0.4144, 0.697, 0.806],
+  [0.6432, 0.5601, 0.806],
+  [0.8747, 0.4741, 0.806],
 ]
 
 const STATS = [
@@ -20,65 +18,41 @@ const STATS = [
   { text: 'EU · US · UK', label: 'Cross-border practice' },
 ]
 
-// Mirrors `object-fit: cover; object-position: center bottom` to find each dot on screen
-function useDotPositions(imgRef, statsRef) {
+// The desktop image is rendered at its native aspect ratio; each number sits under its dot's line.
+// The photo already has its own dashed lines running down from the dots, so none are drawn here.
+function useDotPositions(imgRef) {
   const [dots, setDots] = useState([])
-  const [box, setBox] = useState(null)
   useLayoutEffect(() => {
     const measure = () => {
       const img = imgRef.current
       if (!img) return
-      const W = img.clientWidth
-      const H = img.clientHeight
-      const s = Math.max(W / IMG_W, H / IMG_H)
-      const offX = img.offsetLeft + (W - IMG_W * s) / 2
-      const offY = img.offsetTop + H - IMG_H * s
-      setDots(PHOTO_DOTS.map(([fx, fy]) => ({ x: offX + fx * IMG_W * s, y: offY + fy * IMG_H * s })))
-      const stats = statsRef.current
-      if (stats) setBox({ w: stats.offsetWidth, h: stats.offsetTop + 8, show: stats.offsetLeft === 0 && getComputedStyle(stats).position === 'absolute' })
+      setDots(PHOTO_DOTS.map(([x, y, end]) => ({
+        x: img.offsetLeft + x * img.clientWidth,
+        y: img.offsetTop + y * img.clientHeight,
+        end: img.offsetTop + end * img.clientHeight,
+      })))
     }
     measure()
     const ro = new ResizeObserver(measure)
     ro.observe(imgRef.current)
-    if (statsRef.current) ro.observe(statsRef.current)
     return () => ro.disconnect()
-  }, [imgRef, statsRef])
-  return [dots, box]
+  }, [imgRef])
+  return dots
 }
-
-// Same rule as the stat's left: clamp(150px, x, 100% - 150px)
-const statX = (x, w) => Math.min(Math.max(x, 150), w - 150)
 
 export default function Hero() {
   const photoRef = useRef(null)
-  const statsRef = useRef(null)
-  const [dots, box] = useDotPositions(photoRef, statsRef)
+  const dots = useDotPositions(photoRef)
 
   return (
     <section className="hero">
       <div className="hero-scene">
-        <img className="hero-photo" ref={photoRef} src={HERO_IMAGE} alt="" />
+        <SceneImage className="hero-photo" ref={photoRef} name="hero-home-climb" hero />
         <div className="hero-sun" aria-hidden="true" />
         {dots.map((d, i) => (
           <span key={i} className="photo-dot" style={{ left: d.x, top: d.y, '--i': i }} aria-hidden="true" />
         ))}
       </div>
-
-      {/* Orange dotted threads tying each dot on the line to its number below */}
-      {box?.show && dots.length > 0 && (
-        <svg className="hero-links" width={box.w} height={box.h} viewBox={`0 0 ${box.w} ${box.h}`} aria-hidden="true">
-          {dots.map((d, i) => {
-            const path = `M${d.x} ${d.y + 12} L${statX(d.x, box.w)} ${box.h - 6}`
-            return (
-              <g key={i} style={{ '--i': i }}>
-                <path className="hero-link" d={path} />
-                <path className="hero-link-spark" d={path} pathLength="100" />
-                <circle className="hero-link-end" cx={statX(d.x, box.w)} cy={box.h - 6} r="2.5" />
-              </g>
-            )
-          })}
-        </svg>
-      )}
 
       {/* The text stays pinned while the tall hero scrolls past, then leaves with it */}
       <div className="hero-pin">
@@ -96,12 +70,16 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="hero-stats" ref={statsRef}>
+      <div className="hero-stats">
         {STATS.map((s, i) => (
           <div
             key={s.label}
             className="stat hero-in"
-            style={{ '--d': `${1.4 + i * 0.15}s`, '--x': dots[i] ? `clamp(150px, ${dots[i].x}px, calc(100% - 150px))` : `${(i + 0.5) * 25}%` }}
+            style={{
+              '--d': `${1.4 + i * 0.15}s`,
+              '--x': dots[i] ? `clamp(150px, ${dots[i].x}px, calc(100% - 150px))` : `${(i + 0.5) * 25}%`,
+              ...(dots[i] && { '--y': `${dots[i].end + 14}px` }),
+            }}
           >
             <span className="stat-value">
               {s.text ?? <CountUp to={s.value} suffix={s.suffix} delay={1400 + i * 150} />}

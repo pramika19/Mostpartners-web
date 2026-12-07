@@ -1,6 +1,5 @@
-import Architecture from '../../components/shared/Architecture.jsx'
-import ArchBackdrop from '../../components/shared/ArchBackdrop.jsx'
 import Timeline from '../../components/shared/Timeline.jsx'
+import WhoArchitecture from './WhoArchitecture.jsx'
 
 const TOPICS = [
   {
@@ -29,7 +28,7 @@ const TOPICS = [
 export default function WhoWeAre() {
   return (
     <section className="section who" id="who-we-are">
-      <ArchBackdrop variant="atrium" />
+      <WhoArchitecture />
       <div className="container who-grid">
         <div className="who-intro">
           <p className="eyebrow" data-reveal>— Who we are —</p>
@@ -40,7 +39,6 @@ export default function WhoWeAre() {
             At Most, we help founders, companies and investors move from idea to exit, making deals
             happen, avoiding costly mistakes and unlocking opportunity.
           </p>
-          <Architecture variant="courthouse" />
         </div>
         <Timeline items={TOPICS} />
       </div>

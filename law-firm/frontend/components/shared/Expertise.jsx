@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import OrangeArchitecture from '../../pages/explore/founders/OrangeArchitecture.jsx'
 
 export const AREAS = [
   { icon: 'company-setup', title: <>Company setup<br />and structuring</>, text: 'Locally and internationally – ready to scale and raise capital.', cta: 'Let’s start' },
@@ -14,12 +13,9 @@ export default function Expertise({
   intro = 'We integrate legal considerations into business strategy, supporting our clients in:',
   sub,
   more,
-  arch = false,
 }) {
   return (
     <section className="section expertise" id="expertise">
-      {/* faint brown line architecture behind the cards, drawn in as the section scrolls by */}
-      {arch && <OrangeArchitecture variant="colonnade" />}
       <div className="container">
         <div className="expertise-intro" data-reveal>
           <p className="eyebrow">— What we do —</p>
@@ -36,7 +32,7 @@ export default function Expertise({
                 <a href="#contact" className="expertise-cta">{cta} <span aria-hidden="true">↗</span></a>
               </div>
               <div className="expertise-icon" style={{ '--f': `${i * -1.3}s` }}>
-                <img src={`${import.meta.env.BASE_URL}images/icons/${icon}.png`} alt="" />
+                <img className={`expertise-icon--${icon}`} src={`${import.meta.env.BASE_URL}images/icons/${icon}.png`} alt="" />
               </div>
             </li>
           ))}

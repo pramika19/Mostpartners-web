@@ -1,32 +1,29 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import SceneImage from './SceneImage.jsx'
+import observeScrollMotion from '../../hooks/observeScrollMotion.js'
 
-const FOOTER_IMAGE = `${import.meta.env.BASE_URL}images/footer-bg.jpg`
-
-export default function GrowTogether({ image = FOOTER_IMAGE, variant, title, cta = 'Contact us', to = '/contact' }) {
+export default function GrowTogether({ image = 'footer-bg', variant, title, cta = 'Contact us', to = '/contact' }) {
   const sectionRef = useRef(null)
   const photoRef = useRef(null)
 
-  // The mountains rise slowly as the section scrolls into view
   useEffect(() => {
-    let frame = 0
-    const update = () => {
-      const section = sectionRef.current
-      if (!section || !photoRef.current) return
-      const rect = section.getBoundingClientRect()
-      const p = Math.min(1, Math.max(-1, (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight))
-      photoRef.current.style.transform = `translate3d(0, ${p * 90}px, 0) scale(${1.12 - Math.abs(p) * 0.04})`
-    }
-    const onScroll = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update) }
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(frame) }
-  }, [])
+    if (variant) return
+    const section = sectionRef.current
+    const photo = photoRef.current
+    return observeScrollMotion(() => {
+      const { top, height } = section.getBoundingClientRect()
+      const viewport = window.innerHeight
+      if (top >= viewport || top + height <= 0) return
+      const position = (2 * top + height - viewport) / (viewport + height)
+      photo.style.setProperty('--photo-offset', `${position * 16}px`)
+    }, () => photo.style.removeProperty('--photo-offset'))
+  }, [variant])
 
   return (
     <section className={`grow${variant ? ` grow--${variant}` : ''}`} id="contact" ref={sectionRef}>
       <div className="grow-fade">
-        <img className="grow-photo" ref={photoRef} src={image} alt="" />
+        <SceneImage className="grow-photo" ref={photoRef} name={image} />
       </div>
       <div className="container grow-inner">
         <h2 className="h-display grow-title" data-reveal>

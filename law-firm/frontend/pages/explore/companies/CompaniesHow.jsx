@@ -1,3 +1,4 @@
+import SceneImage from '../../../components/shared/SceneImage.jsx'
 import { useEffect, useRef, useState } from 'react'
 
 // Companies: "How we work with companies" over Pramika's curved facade photo, which fades into
@@ -12,7 +13,7 @@ function ridge() {
 }
 const RIDGE = ridge()
 
-export default function CompaniesHow({ steps, title, eyebrow = '— Our process —', image = 'how-companies-facade.jpg', className = '' }) {
+export default function CompaniesHow({ steps, title, eyebrow = '— Our process —', image = 'how-companies-arch', className = '' }) {
   const ref = useRef(null)
   const [seen, setSeen] = useState(false)
 
@@ -25,7 +26,7 @@ export default function CompaniesHow({ steps, title, eyebrow = '— Our process 
   return (
     <section className={`section chow ${className}`} ref={ref} data-seen={seen}>
       <div className="chow-bg" aria-hidden="true">
-        <img src={`${import.meta.env.BASE_URL}images/${image}`} alt="" />
+        <SceneImage name={image} />
       </div>
       <div className="container">
         {eyebrow && <p className="eyebrow" data-reveal>{eyebrow}</p>}
