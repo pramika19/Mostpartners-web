@@ -2,17 +2,11 @@ import { forwardRef } from 'react'
 
 const dimensions = {
   'hero-home-climb': [1620, 971],
-  'hero-founders-ladder': [1920, 1080],
-  'hero-companies-facade': [1920, 1080],
-  'hero-investors-concrete': [1920, 1080],
-  'hero-investors-beams': [1920, 1080],
-  'hero-investors-arches': [1920, 1080],
   'hero-contact-lookout': [1911, 947],
   'footer-bg': [2101, 748],
   'footer-founders': [1750, 899],
-  'footer-companies-grey-hikers': [1859, 846],
-  'footer-investors-navy-black': [1852, 849],
-  'footer-investors-ink': [1852, 849],
+  'footer-companies-sand': [1859, 846],
+  'footer-investors-2a436c': [1852, 849],
   'how-companies-arch': [2172, 724],
   'how-investors-slope': [2172, 724],
 }

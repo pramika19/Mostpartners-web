@@ -20,7 +20,7 @@ export default function Navbar() {
   const close = () => setOpen(false)
 
   return (
-    <header className={`nav ${scrolled ? 'nav--solid' : ''} ${open ? 'nav--open' : ''} ${onFounders ? 'nav--ink' : ''} ${onCompaniesTop ? 'nav--co-light' : ''}`}>
+    <header className={`nav ${scrolled ? 'nav--solid' : ''} ${open ? 'nav--open' : ''} ${onFounders && !scrolled ? 'nav--ink' : ''} ${onCompaniesTop ? 'nav--co-light' : ''}`}>
       <div className="nav-inner">
         <Logo />
         <nav className="nav-links" aria-label="Main">

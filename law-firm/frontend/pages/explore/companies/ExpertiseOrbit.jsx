@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import ExpertiseBlock from './ExpertiseBlock.jsx'
 
 // Companies: "Our Expertise" as a grey planet rising out of the footer. The planet is the same grey as
 // the top of the footer photo and sits on the section's bottom edge, so it reads as the footer itself
@@ -35,26 +36,10 @@ const TALL = (() => {
   return { w, h, c, R, r, nodes: toPolar(c, pts), orbits: [232, 380, 520, 660] }
 })()
 
-// "Lines" design: the areas form a calm crown above the planet, each tied to it by a dotted line
-const WIDE_LINES = (() => {
-  const w = 1200, h = 600, c = [600, 600], R = 232, r = 58
-  const nodes = [162, 144, 126, 108, 90, 72, 54, 36, 18].map((deg) => ({ rad: 478, ang: (deg * Math.PI) / 180 }))
-  return { w, h, c, R, r, nodes, orbits: [] }
-})()
-const TALL_LINES = { ...TALL, orbits: [] }
+const MODES = ['block', 'orbit']
+const MODE_NAMES = { block: 'Block', orbit: 'Orbit' }
 
-const MODES = ['lines', 'orbit']
-const MODE_NAMES = { lines: 'Lines', orbit: 'Orbit' }
-
-// a straight line from an area's edge to the planet's edge
-function spoke(L, n) {
-  const x = L.c[0] + n.rad * Math.cos(n.ang), y = L.c[1] - n.rad * Math.sin(n.ang)
-  const ux = Math.cos(n.ang), uy = -Math.sin(n.ang)
-  const s = [x - ux * (L.r + 5), y - uy * (L.r + 5)], e = [L.c[0] + ux * (L.R + 6), L.c[1] + uy * (L.R + 6)]
-  return { d: `M${s[0].toFixed(1)} ${s[1].toFixed(1)} L${e[0].toFixed(1)} ${e[1].toFixed(1)}`, end: e }
-}
-
-const arcPath = (c, rad, w) => {
+const arcPath = (c, rad) => {
   // the visible upper half of an orbit, clipped by the drawing's sides
   const a0 = rad > c[0] ? Math.acos(Math.min(1, c[0] / rad)) : 0
   const p = (a) => `${(c[0] + rad * Math.cos(a)).toFixed(1)} ${(c[1] - rad * Math.sin(a)).toFixed(1)}`
@@ -71,12 +56,12 @@ export default function ExpertiseOrbit() {
   const [active, setActive] = useState(-1)
   const [mode, setMode] = useState(() => {
     const q = new URLSearchParams(window.location.search).get('xo')
-    return MODES.includes(q) ? q : 'lines'
+    return MODES.includes(q) ? q : 'block'
   })
   const activeRef = useRef(-1)
   activeRef.current = active
   const orbit = mode === 'orbit'
-  const L = orbit ? (tall ? TALL : WIDE) : (tall ? TALL_LINES : WIDE_LINES)
+  const L = tall ? TALL : WIDE
   const choose = (m) => { if (m !== mode) { setSeen(false); setActive(-1); setMode(m) } }
 
   useEffect(() => {
@@ -156,6 +141,7 @@ export default function ExpertiseOrbit() {
         </div>
       </div>
 
+      {mode === 'block' ? <ExpertiseBlock areas={AREAS} /> : (
       <div className={`xo xo--${mode}`} key={mode} ref={stageRef} data-seen={seen} data-has-active={active >= 0}
         style={{ aspectRatio: `${L.w} / ${L.h}`, '--rise': 0, '--rh': L.R / L.h, '--rw': L.R / L.w }}
         onPointerLeave={(e) => { if (e.pointerType === 'mouse') setActive(-1) }}>
@@ -166,30 +152,18 @@ export default function ExpertiseOrbit() {
               <stop offset="1" stopColor="#4a4a4c" stopOpacity="0" />
             </radialGradient>
           </defs>
-          {!orbit && L.nodes.map((n, i) => {
-            const { d, end } = spoke(L, n)
-            return (
-              <g key={`l${i}`} className="xo-spoke" data-on={i === active} style={{ '--i': i }}>
-                <mask id={`xo-m${i}`} maskUnits="userSpaceOnUse" x="0" y="0" width={L.w} height={L.h}>
-                  <path className="xo-spoke-draw" d={d} pathLength="1" />
-                </mask>
-                <path className="xo-spoke-line" d={d} mask={`url(#xo-m${i})`} />
-                <circle className="xo-spoke-end" cx={end[0]} cy={end[1]} r={tall ? 2.5 : 3} />
-              </g>
-            )
-          })}
           {L.orbits.map((rad, k) => (
-            <path key={rad} className={`xo-orbit ${k === L.orbits.length - 1 ? 'xo-orbit--faint' : ''}`} d={arcPath(L.c, rad, L.w)} pathLength="1" style={{ '--k': k }} />
+            <path key={rad} className={`xo-orbit ${k === L.orbits.length - 1 ? 'xo-orbit--faint' : ''}`} d={arcPath(L.c, rad)} pathLength="1" style={{ '--k': k }} />
           ))}
           {/* small orange satellites travelling along the orbits */}
-          {orbit && L.orbits.slice(0, 2).map((rad, k) => (
-            <circle key={`s${rad}`} className="xo-sat" r={tall ? 3 : 4} style={{ offsetPath: `path('${arcPath(L.c, rad, L.w)}')`, '--k': k }} />
+          {L.orbits.slice(0, 2).map((rad, k) => (
+            <circle key={`s${rad}`} className="xo-sat" r={tall ? 3 : 4} style={{ offsetPath: `path('${arcPath(L.c, rad)}')`, '--k': k }} />
           ))}
-          {orbit && <path className="xo-link" ref={linkRef} d="" />}
+          <path className="xo-link" ref={linkRef} d="" />
           <g className="xo-planet">
             <circle cx={L.c[0]} cy={L.c[1]} r={L.R * 1.9} fill="url(#xo-halo)" />
-            {orbit && <circle className="xo-ripple" cx={L.c[0]} cy={L.c[1]} r={L.R} />}
-            {orbit && <circle className="xo-ripple xo-ripple--b" cx={L.c[0]} cy={L.c[1]} r={L.R} />}
+            <circle className="xo-ripple" cx={L.c[0]} cy={L.c[1]} r={L.R} />
+            <circle className="xo-ripple xo-ripple--b" cx={L.c[0]} cy={L.c[1]} r={L.R} />
             <circle className="xo-dome" cx={L.c[0]} cy={L.c[1]} r={L.R} />
           </g>
         </svg>
@@ -219,6 +193,7 @@ export default function ExpertiseOrbit() {
           </button>
         ))}
       </div>
+      )}
     </section>
   )
 }

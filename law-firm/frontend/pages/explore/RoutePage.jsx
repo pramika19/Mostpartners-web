@@ -32,7 +32,7 @@ const PARTS = {
     achieve: (p) => <Achieve intro={p.achieveIntro} items={p.achieve} />,
     how: (p) => <CompaniesHow steps={p.how} />,
     expertise: <ExpertiseOrbit />,
-    footer: <GrowTogether image="footer-companies-grey-hikers" variant="mist" />,
+    footer: <GrowTogether image="footer-companies-sand" variant="mist" />,
   },
   investors: {
     scene: <InvestorScene />,
@@ -40,8 +40,7 @@ const PARTS = {
     achieve: (p) => <InvestorsAchieve intro={p.achieveIntro} items={p.achieve} />,
     how: (p) => <CompaniesHow steps={p.how} eyebrow={null} title="How We Work with Investors" image="how-investors-slope" className="chow--investors" />,
     expertise: <ExpertiseSteps />,
-    footer: <GrowTogether image="footer-investors-navy-black" variant="twilight" />,
-    footerInk: <GrowTogether image="footer-investors-ink" variant="twilight" />,
+    footer: <GrowTogether image="footer-investors-2a436c" variant="twilight" />,
   },
 }
 
@@ -57,7 +56,6 @@ export default function RoutePage({ route }) {
     setTone(next)
     try { localStorage.setItem('investors-tone', next) } catch { /* private mode: keep it for this visit */ }
   }
-  const ink = route === 'investors' && tone === 'ink'
   return (
     <main key={route} className={`page--${route}`} data-tone={route === 'investors' ? tone : undefined}>
       <PageHero eyebrow={page.eyebrow} title={page.title} sub={page.sub} edge={parts.edge || null} scene={parts.scene} parallax={route !== 'founders'}>
@@ -81,7 +79,7 @@ export default function RoutePage({ route }) {
       {parts.achieve(page)}
       {parts.how(page)}
       {parts.expertise}
-      {ink ? parts.footerInk : parts.footer}
+      {parts.footer}
       {route === 'investors' && <InvestorTone tone={tone} onChange={pickTone} />}
     </main>
   )
