@@ -1,14 +1,21 @@
-// Companies hero: a plain CSS background colour with Pramika's natural-beam overlay on top, used exactly as supplied
-// (lossless WebP + the original PNG). To try another colour, change --co-hero-bg in styles/global.css
-// (search "COMPANIES HERO COLOUR").
-const OVERLAY = `${import.meta.env.BASE_URL}images/companies-beam-overlay`
+// Companies hero: a plain CSS background colour with one of Pramika's overlays on top, used exactly as supplied
+// (lossless WebP + the original PNG).
+//   look "tan"  -> natural-beam overlay on --co-hero-bg      (styles/global.css, "COMPANIES HERO COLOUR")
+//   look "grey" -> grey panel overlay (dark seams and rivets removed) on --co-hero-grey      (styles/global.css, "COMPANIES GREY HERO")
+// The switch between the two is CompaniesLook.jsx.
+const BASE = import.meta.env.BASE_URL
+const OVERLAYS = {
+  tan: { src: `${BASE}images/companies-beam-overlay`, w: 1600, h: 812 },
+  grey: { src: `${BASE}images/companies-grey-overlay-clean`, w: 1835, h: 857 },
+}
 
-export default function CompaniesScene() {
+export default function CompaniesScene({ look = 'tan' }) {
+  const o = OVERLAYS[look] || OVERLAYS.tan
   return (
     <div className="page-scene companies-scene" aria-hidden="true">
-      <picture>
-        <source type="image/webp" srcSet={`${OVERLAY}.webp`} />
-        <img className="page-photo" src={`${OVERLAY}.png`} width="1600" height="812" loading="eager" fetchPriority="high" decoding="async" alt="" />
+      <picture key={look}>
+        <source type="image/webp" srcSet={`${o.src}.webp`} />
+        <img className="page-photo" src={`${o.src}.png`} width={o.w} height={o.h} loading="eager" fetchPriority="high" decoding="async" alt="" />
       </picture>
     </div>
   )

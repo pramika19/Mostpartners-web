@@ -194,7 +194,6 @@ h2 .grad-text { padding-right: 0.06em; }
 .section-head--center { text-align: center; margin: 0 auto; }
 .who-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 96px; align-items: start; }
 .who-intro { position: sticky; top: 120px; }
-.who-intro .btn { margin-top: 40px; }
 
 .timeline { position: relative; padding: 24px 0 24px 64px; }
 .timeline-track { position: absolute; left: 11px; top: 0; bottom: 0; width: 1px; background: var(--line); }
@@ -238,7 +237,6 @@ h2 .grad-text { padding-right: 0.06em; }
 .route-card.reveal-done { transition: border-color 0.5s var(--ease), transform 0.6s var(--ease), box-shadow 0.6s var(--ease); }
 .route-card:hover { border-color: rgba(217, 140, 95, 0.45); transform: translateY(-8px); box-shadow: 0 30px 70px -36px rgba(0, 0, 0, 0.7); }
 .route-card:hover::before { opacity: 1; }
-.route-card h3 { font-family: var(--serif); font-size: clamp(32px, 2.72vw, 43px); font-weight: 400; line-height: 1; margin-bottom: 16px; color: var(--white); }
 .route-card p { color: var(--muted); font-size: 15px; }
 .route-card ul { margin-top: 28px; border-top: 1px solid var(--line); }
 .route-card li { padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; display: flex; gap: 12px; align-items: center; }
@@ -262,8 +260,6 @@ h2 .grad-text { padding-right: 0.06em; }
   transition: clip-path 1.8s var(--ease) calc(var(--d, 0s) + 0.45s), filter 1.4s var(--ease) calc(var(--d, 0s) + 0.6s), opacity 1.2s var(--ease) calc(var(--d, 0s) + 0.45s), transform 0.6s var(--ease); }
 .expertise-box.is-visible .expertise-icon img { clip-path: inset(0 0 0 0); filter: none; opacity: 1; }
 .expertise-box:hover .expertise-icon img { transform: scale(1.06); }
-.expertise-box > p { opacity: 0; transform: translateY(10px); transition: opacity 0.9s var(--ease) calc(var(--d, 0s) + 0.9s), transform 0.9s var(--ease) calc(var(--d, 0s) + 0.9s); }
-.expertise-box.is-visible > p { opacity: 1; transform: none; }
 .expertise-box p { font-size: 14px; font-weight: 400; max-width: 250px; min-height: 2.9em; line-height: 1.45; color: var(--white); }
 
 /* ---------- Marquee ---------- */
@@ -325,8 +321,6 @@ h2 .grad-text { padding-right: 0.06em; }
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent); }
 .backdrop-inner { position: absolute; inset: 0; will-change: transform; }
 .backdrop svg { width: 100%; height: 100%; display: block; }
-.backdrop .window, .page-scene .window { animation: twinkle 5s ease-in-out infinite; animation-delay: calc(var(--k, 0) * -0.7s); }
-@keyframes twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.95; } }
 
 /* ---------- Inner page hero ---------- */
 .page-hero { position: relative; z-index: 1; min-height: max(100vh, 760px); display: flex; align-items: center; overflow: hidden;
@@ -424,7 +418,6 @@ h2 .grad-text { padding-right: 0.06em; }
   [data-reveal] { opacity: 1; transform: none; }
   .timeline-item { opacity: 1; transform: none; }
   .expertise-icon img { clip-path: none; filter: none; opacity: 1; }
-  .expertise-box > p { opacity: 1; transform: none; }
 }
 
 /* ---------- Twilight photo heroes and terrain lines ---------- */
@@ -489,10 +482,9 @@ h2 .grad-text { padding-right: 0.06em; }
 /* ---------- Companies: graphite and soft taupe light, taken from the curved facade hero (2026-11-03) ---------- */
 .page--companies { --deep-blue: #4a4e58; --line: rgba(214, 206, 200, 0.13); --orange: #d2b49f; --accent-hot: #d2b49f; --accent: #d2b49f; --c-glow: rgba(210, 180, 159, 0.55); --c-soft: rgba(210, 180, 159, 0.14); }
 body:has(.page--companies) { --orange: #d2b49f; --accent-hot: #d2b49f; background: #161822; }
-.page--companies .achieve-card, .page--companies .expertise-box { background: linear-gradient(170deg, rgba(150, 146, 150, 0.13), rgba(28, 31, 36, 0.45)); }
+.page--companies .achieve-card { background: linear-gradient(170deg, rgba(150, 146, 150, 0.13), rgba(28, 31, 36, 0.45)); }
 .page--companies .achieve-card.is-on:hover { border-color: rgba(210, 180, 159, 0.5); background-color: rgba(210, 180, 159, 0.1); }
 .page--companies .achieve-card::after, .page--companies .atl-pass--a { background: rgba(210, 180, 159, 0.5); }
-.page--companies .timeline::before { background: linear-gradient(90deg, transparent, rgba(24, 26, 30, 0.55) 35%, rgba(24, 26, 30, 0.55) 65%, transparent); }
 body:has(.page--companies) .ambient { background: linear-gradient(180deg, #1d2025 0%, #272a30 45%, #161822 100%); }
 body:has(.page--companies) .nav--solid { background: rgba(31, 34, 39, 0.88); }
 body:has(.page--companies) .rail { background: rgba(214, 206, 200, 0.14); }
@@ -518,7 +510,6 @@ body:has(.page--companies) .rail-mark.is-on { box-shadow: 0 0 10px rgba(210, 180
 .page--founders .htl-dot { background: var(--paper); border-color: rgba(27, 31, 43, 0.2); }
 .page--founders .how { background: var(--sunset); }
 .page--founders .expertise { padding: 110px 0; background: var(--paper); }
-.page--founders .expertise-box { background: linear-gradient(170deg, rgba(255, 255, 255, 0.7), rgba(236, 228, 219, 0.6)); }
 
 /* Founders: hero and footer show Pramika's orange pictures exactly as supplied (no tint, mask or crop zoom) */
 .page--founders .grow { margin-top: 0; min-height: 0; aspect-ratio: 1750 / 737; }
@@ -540,16 +531,11 @@ body:has(.page--companies) .rail-mark.is-on { box-shadow: 0 0 10px rgba(210, 180
 .nav--ink .btn-outline { color: var(--ink); border-color: var(--ink); }
 .nav--ink .btn-outline:hover { background: transparent; color: #fff; border-color: #fff; }
 .nav--ink .nav-toggle span { background: var(--ink); }
-.nav--ink.nav--solid { background: rgba(222, 122, 88, 0.94); box-shadow: 0 1px 0 rgba(21, 24, 31, 0.15); }
 @media (max-width: 960px) { .nav--ink .nav-links { background: #de7a58; } }
 
 /* ---------- Home copy refresh (2026-10-20) ---------- */
 .topic-kicker { color: var(--white); font-size: 15px; line-height: 1.45; margin: -4px 0 10px; max-width: 480px; }
 .expertise-sub { color: var(--white); font-size: clamp(15px, 1.2vw, 17px); line-height: 1.45; margin-top: 22px; max-width: 520px; }
-.expertise-more { display: flex; justify-content: center; margin-top: 36px; }
-.expertise-more-link { color: var(--orange); font-family: var(--label); font-size: 13px; letter-spacing: 0.26em; text-transform: uppercase; display: inline-flex; gap: 14px; padding-bottom: 6px;
-  background: linear-gradient(var(--orange), var(--orange)) 0 100% / 0 1px no-repeat; transition: background-size 0.5s var(--ease); }
-.expertise-more-link:hover { background-size: 100% 1px; }
 .who .h-display { font-size: clamp(28px, 3vw, 46px); }
 
 /* Route cards: calm, no numbers; a thin orange edge draws round on hover and the CTA slides up */
@@ -560,8 +546,6 @@ body:has(.page--companies) .rail-mark.is-on { box-shadow: 0 0 10px rgba(210, 180
   background: linear-gradient(var(--orange), var(--orange)) 0 0 / 0 1px no-repeat, linear-gradient(var(--orange), var(--orange)) 100% 100% / 0 1px no-repeat;
   transition: background-size 0.8s var(--ease); }
 .route-card:hover .route-edge { background-size: 100% 1px, 100% 1px; }
-.route-card h3 { display: inline-block; align-self: flex-start; font-size: clamp(23px, 1.9vw, 30px); margin-bottom: 14px; padding-bottom: 6px; border-bottom: 1px solid currentColor; transition: color 0.4s var(--ease); }
-.route-card:hover h3 { color: var(--orange); }
 .route-tagline { color: var(--orange) !important; font-size: 15px; margin-bottom: 16px; }
 .route-card p { font-size: 14px; line-height: 1.6; }
 .route-card ul { margin-top: 24px; border-top: 0; }
@@ -600,8 +584,6 @@ body:has(.page--companies) .rail-mark.is-on { box-shadow: 0 0 10px rgba(210, 180
 @keyframes edgeGlide { 0%, 55% { transform: translateX(-110%); } 85%, 100% { transform: translateX(330%); } }
 .route-card li { opacity: 0; transform: translateX(-8px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); transition-delay: calc(var(--d, 0s) + 0.5s + var(--k, 0) * 0.12s); }
 .route-card.is-visible li { opacity: 0.85; transform: none; }
-.route-card h3 { background: linear-gradient(var(--orange), var(--orange)) 0 100% / 0 1px no-repeat; transition: color 0.4s var(--ease), background-size 0.6s var(--ease); }
-.route-card:hover h3 { background-size: 100% 1px; }
 @media (prefers-reduced-motion: reduce) { .route-card::after { animation: none; } .route-card li { opacity: 0.85; transform: none; } }
 
 /* Home: tighten the run from Our Expertise through the bridge to the Teams strip */
@@ -888,7 +870,6 @@ body:has(.page--founders) .ambient { display: none; }
 body:has(.page--founders) { --orange: #d17e5f; --accent-hot: #d17e5f; --f-glow: rgba(209, 126, 95, 0.6); --f-soft: rgba(209, 126, 95, 0.15); }
 .page--founders { --sunset: #d17e5f; }
 .page--founders .achieve--timeline, .page--founders .expertise { --accent: #d17e5f; }
-.nav--ink.nav--solid { background: rgba(209, 126, 95, 0.94); }
 @media (max-width: 960px) { .nav--ink .nav-links { background: #d17e5f; } }
 body:has(.page--founders) .rail-dot { box-shadow: 0 0 0 5px var(--f-soft), 0 0 18px var(--f-glow); }
 body:has(.page--founders) .rail-mark.is-on { box-shadow: 0 0 10px var(--f-glow); }
@@ -1517,7 +1498,11 @@ body:has(.page--companies) .footer-bottom { margin-top: 28px; padding-top: 16px;
 /* ---------- COMPANIES HERO COLOUR ----------
    The hero is this background colour with the natural-beam overlay
    (public/images/companies-beam-overlay.*) on top. Change the hex below to experiment. */
-.page--companies { --co-hero-bg: #A68368; }
+.page--companies { --co-hero-tan: #A68368; --co-hero-grey: #8A8A8C; --co-hero-bg: var(--co-hero-tan); }
+/* ---------- COMPANIES GREY HERO ----------
+   Second look, picked with the Tan / Grey switch bottom-left (CompaniesLook.jsx): this grey with the
+   grey panel overlay (public/images/companies-grey-overlay-clean.*). Change --co-hero-grey above to experiment. */
+.page--companies[data-look="grey"] { --co-hero-bg: var(--co-hero-grey); }
 .page--companies .companies-scene { background-color: var(--co-hero-bg); }
 /* light hero: no dark veils, dark text, soft wash of the hero colour behind the words */
 .page--companies .page-hero-scene::before { display: none; }
@@ -1619,3 +1604,202 @@ body:has(.page--founders) .nav--solid, body:has(.page--companies) .nav--solid, b
 @media (max-width: 640px) { .page--investors .grow { background: #2A436C; } }
 /* Home (2026-12-08): the muted bluish-purple text becomes a neutral grey on the home page (menu and footer included) */
 body:has(.page--home) { --muted: #9d9b9e; --purple-light: #9d9b9e; --purple-dark: #6f6e72; --deep-blue: #6f6e72; }
+
+/* ---------- INVESTORS ARC HERO (2026-12-09) ----------
+   Second Investors look, picked with the Full / Arc switch bottom-left (InvestorLook.jsx): the same
+   white roof overlay, only in the top-right corner, cut as a quarter circle centred on that corner.
+   --inv-arc-size is the circle's radius; the mask fades it gradually from the corner outwards into
+   --inv-hero-bg, so there is no hard or dark line. */
+.page--investors { --inv-arc-size: clamp(340px, 58vw, 920px); --inv-arc-strength: 1; }
+/* --inv-arc-strength: how visible the roof is in the arc (0 = gone, 1 = full); 2026-12-09 made very subtle */
+.investors-scene--arc .inv-arc {
+  position: absolute; top: 0; right: 0; width: var(--inv-arc-size); height: var(--inv-arc-size); overflow: hidden;
+  -webkit-mask-image: radial-gradient(circle farthest-side at 100% 0, rgba(0, 0, 0, 0.9) 0, rgba(0, 0, 0, 0.6) 30%, rgba(0, 0, 0, 0.3) 55%, rgba(0, 0, 0, 0.1) 78%, transparent 100%);
+  mask-image: radial-gradient(circle farthest-side at 100% 0, rgba(0, 0, 0, 0.9) 0, rgba(0, 0, 0, 0.6) 30%, rgba(0, 0, 0, 0.3) 55%, rgba(0, 0, 0, 0.1) 78%, transparent 100%);
+}
+.investors-scene--arc .inv-arc-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 30%;
+  transform: translate3d(0, var(--photo-offset, 0px), 0) scale(1.08);
+  opacity: var(--inv-arc-strength);
+}
+@media (max-width: 960px) { .page--investors { --inv-arc-size: 78vw; } }
+@media (prefers-reduced-motion: reduce) { .investors-scene--arc .inv-arc-photo { transform: none; } }
+/* the Full / Arc switch sits just above the Mountain colour switch */
+.inv-look { bottom: 64px; }
+@media (max-width: 560px) { .inv-look { bottom: 58px; } }
+.inv-look-swatch { background: var(--inv-hero-bg, #1C4587); }
+.inv-look-swatch--full { background: linear-gradient(135deg, var(--inv-hero-bg, #1C4587), #ffffff); }
+.inv-look-swatch--arc { background: radial-gradient(circle at 100% 0, #ffffff 0, #ffffff 45%, var(--inv-hero-bg, #1C4587) 75%); }
+
+/* ---------- MENU ON THE SEGMENT PAGES (2026-12-09) ----------
+   Home keeps its own menu. On Founders, Companies and Investors the current page's link is bold
+   with no underline: Founders black, Companies orange, Investors beige and slightly bigger.
+   The other links turn white with a white underline on hover; on Companies and Investors they are beige.
+   Founders' black link can't be seen on the black scrolled bar, so there it switches to the Founders coral. */
+body:has(.page--founders), body:has(.page--companies), body:has(.page--investors) {
+  --nav-beige: #e7dccb; --nav-founders-on: #000; --nav-companies-on: #d0581f;
+}
+body:has(.page--founders) .nav-group a.active, body:has(.page--companies) .nav-group a.active, body:has(.page--investors) .nav-group a.active { font-weight: 600; opacity: 1; }
+body:has(.page--founders) .nav-group a.active::after, body:has(.page--companies) .nav-group a.active::after, body:has(.page--investors) .nav-group a.active::after { transform: scaleX(0); }
+body:has(.page--founders) .nav-group a:not(.active):hover, body:has(.page--companies) .nav-group a:not(.active):hover, body:has(.page--investors) .nav-group a:not(.active):hover { color: #fff; opacity: 1; }
+body:has(.page--founders) .nav-group a:not(.active):hover::after, body:has(.page--companies) .nav-group a:not(.active):hover::after, body:has(.page--investors) .nav-group a:not(.active):hover::after { background: #fff; }
+body:has(.page--founders) .nav-group a:not(.active):focus-visible, body:has(.page--companies) .nav-group a:not(.active):focus-visible, body:has(.page--investors) .nav-group a:not(.active):focus-visible { color: #fff; }
+/* Founders */
+body:has(.page--founders) .nav-group a.active { color: var(--nav-founders-on); }
+body:has(.page--founders) .nav--solid .nav-group a.active { color: var(--seg-founders); }
+/* Companies */
+body:has(.page--companies) .nav-group a { color: var(--nav-beige); opacity: 1; }
+body:has(.page--companies) .nav-group a.active { color: var(--nav-companies-on); }
+/* Investors */
+body:has(.page--investors) .nav-group a { color: var(--nav-beige); opacity: 1; }
+body:has(.page--investors) .nav-group a.active { color: var(--nav-beige); font-size: 1.07em; }
+
+/* ---------- COMPANIES EXPERTISE BEIGE (2026-12-09) ----------
+   "Our Expertise" on Companies uses beige instead of orange: the "What we do" eyebrow, the word
+   "Expertise", the design switch and every accent inside Block, Network and Orbit. The beige is the
+   warm sand of the facade photo in "How we work with companies", taken a little deeper so it still
+   reads on the light #f6f4f2 section. Change --co-x-beige to adjust all of it at once. */
+.page--companies .expertise--orbit { --co-x-beige: #b08a68; --co-x-beige-soft: rgba(176, 138, 104, 0.5); }
+.page--companies .expertise--orbit .eyebrow,
+.page--companies .expertise--orbit .grad-text { color: var(--co-x-beige); font-style: normal; }
+.page--companies .expertise--orbit .ipk-switch button[aria-pressed="true"] { background: var(--co-x-beige); color: #161822; }
+.page--companies .expertise--orbit .ipk-switch button:focus-visible { outline: 2px solid var(--co-x-beige); outline-offset: 2px; }
+/* Block */
+.page--companies .xb-panel-inner { border-left-color: var(--co-x-beige); }
+.page--companies .xb-panel-eyebrow, .page--companies .xb-tile-num { color: var(--co-x-beige); }
+.page--companies .xb-block::after { border-color: var(--co-x-beige); }
+.page--companies .xb-tile[data-near="true"] { box-shadow: inset 0 0 0 1px var(--co-x-beige-soft); }
+.page--companies .xb-tile[data-on="true"] { box-shadow: inset 0 2px 0 var(--co-x-beige); }
+.page--companies .xb-tile[data-on="true"] .xb-tile-num { color: #e7dccb; }
+.page--companies .xb-tile:focus-visible { outline-color: var(--co-x-beige); }
+/* Orbit */
+.page--companies .xo-sat { fill: var(--co-x-beige); filter: none; }
+.page--companies .xo-link, .page--companies .xo-ripple { stroke: var(--co-x-beige); }
+.page--companies .xo-node::after { background: var(--co-x-beige); }
+.page--companies .xo .xo-node[data-on="true"] { border-color: var(--co-x-beige); box-shadow: 0 0 0 6px rgba(176, 138, 104, 0.12), 0 14px 34px rgba(50, 52, 60, 0.12); }
+.page--companies .xo-node:focus-visible { outline-color: var(--co-x-beige); }
+.page--companies .xo-core-eyebrow { color: #e7dccb; }
+
+/* ---------- Companies Expertise "Network" design (2026-12-09) ----------
+   ExpertiseWeb.jsx: nine points in one lattice. Threads draw in one by one when the drawing comes into
+   view; hovering a point lights its threads and its neighbours. Shares the panel styles with Block. */
+.xw-stage { position: relative; width: 100%; max-width: 640px; justify-self: center; }
+.xw-art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.xw-edge { fill: none; stroke: #4a4a4c; stroke-opacity: 0.2; stroke-width: 1; vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s var(--ease) calc(0.3s + var(--k) * 0.09s), stroke 0.35s, stroke-opacity 0.35s; }
+.xw-stage[data-seen="true"] .xw-edge { stroke-dashoffset: 0; }
+.xw-edge[data-lit="true"] { stroke: var(--co-x-beige, #b08a68); stroke-opacity: 1; stroke-width: 1.4; }
+.xw[data-has-active="true"] .xw-edge:not([data-lit="true"]) { stroke-opacity: 0.08; }
+
+.xw-node { position: absolute; width: 0; height: 0; padding: 0; border: 0; background: none; font: inherit; color: #2a2c33; cursor: pointer; z-index: 1;
+  will-change: transform; }
+.xw-node:focus-visible { outline: none; }
+.xw-dot { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #f6f4f2; border: 1px solid #4a4a4c;
+  opacity: 0; scale: 0.4; transition: opacity 0.6s var(--ease), scale 0.6s var(--ease), background-color 0.3s, border-color 0.3s;
+  transition-delay: calc(0.2s + var(--i) * 0.1s); }
+.xw-dot::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid var(--co-x-beige, #b08a68); opacity: 0; }
+.xw-text { position: absolute; top: -11px; display: flex; flex-direction: column; gap: 3px; width: max-content; max-width: 150px; text-align: left;
+  padding: 2px 4px; border-radius: 3px; background: rgba(246, 244, 242, 0.88);
+  opacity: 0; transition: opacity 0.7s var(--ease), color 0.3s; transition-delay: calc(0.5s + var(--i) * 0.1s); }
+.xw-node--right .xw-text { left: 10px; }
+.xw-node--left .xw-text { right: 10px; text-align: right; align-items: flex-end; }
+.xw-num { font-family: var(--label); font-size: 9.5px; letter-spacing: 0.22em; color: var(--co-x-beige, #b08a68); }
+.xw-label { font-family: var(--font); font-size: 12px; line-height: 1.35; font-weight: 400; letter-spacing: 0.01em; }
+.xw-stage[data-seen="true"] .xw-dot { opacity: 1; scale: 1; }
+.xw-stage[data-seen="true"] .xw-text { opacity: 1; }
+/* hover: the point fills beige and rings once, its neighbours keep their colour, everything else steps back */
+.xw-node[data-on="true"] .xw-dot { background: var(--co-x-beige, #b08a68); border-color: var(--co-x-beige, #b08a68); scale: 1.25; transition-delay: 0s; }
+.xw-node[data-on="true"] .xw-dot::after { animation: hubRipple 2.4s ease-out infinite; }
+.xw-node[data-near="true"] .xw-dot { border-color: var(--co-x-beige, #b08a68); transition-delay: 0s; }
+.xw[data-has-active="true"] .xw-node:not([data-on="true"]):not([data-near="true"]) .xw-text { color: rgba(42, 44, 51, 0.38); transition-delay: 0s; }
+.xw-node[data-on="true"] .xw-label { font-weight: 500; color: #161822; }
+.xw-node:focus-visible .xw-dot { outline: 2px solid var(--co-x-beige, #b08a68); outline-offset: 3px; }
+.xw-ties { font-family: var(--label); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #8a8d96; }
+
+@media (max-width: 720px) {
+  .xw-stage { max-width: 420px; }
+  .xw-text { max-width: 104px; top: -7px; }
+  .xw-node--right .xw-text { left: 8px; }
+  .xw-node--left .xw-text { right: 8px; }
+  .xw-label { font-size: 10px; line-height: 1.3; }
+  .xw-num { font-size: 8.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xw-edge, .xw-dot, .xw-text { transition: none; }
+  .xw-edge { stroke-dashoffset: 0; }
+  .xw-dot, .xw-text { opacity: 1; scale: 1; }
+  .xw-node[data-on="true"] .xw-dot::after { animation: none; }
+}
+
+/* ---------- Companies Expertise "Dome" design (2026-12-09, replaces Ripple) ----------
+   ExpertiseDome.jsx: one latte dome in the hero colour with darker layers nested inside, the nine areas on its
+   rim, numbered labels above on dotted leaders, a highlighted column that walks round by itself, and the
+   picked area's words inside the dome. Change the three --xd- fills to retune the dome. */
+.xd { --xd-fill: var(--co-hero-tan, #A68368); --xd-mid: #967358; --xd-core: #85644b; --xd-ink: #6e503a; --xd-tint: rgba(166, 131, 104, 0.16);
+  width: 100%; margin: clamp(30px, 4vw, 56px) 0 -1px; }
+.xd-stage { position: relative; width: 100%; }
+/* the dome always runs the full width into the footer; on very wide screens it gets wider, not taller */
+.xd:not(.xd--tall) .xd-stage { max-height: 700px; }
+.xd-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.xd-fill { transform: translateY(18%); opacity: 0; transition: transform 1.4s var(--ease-entrance), opacity 1s var(--ease); }
+.xd-stage[data-seen="true"] .xd-fill, .xd--tall[data-seen="true"] .xd-fill { transform: none; opacity: 1; }
+.xd-outer { fill: var(--xd-fill); }
+.xd-mid { transform-box: fill-box; transform-origin: 50% 100%; animation: xdBreathe 9s ease-in-out infinite; }
+.xd-core { transform-box: fill-box; transform-origin: 50% 100%; animation: xdBreathe 9s ease-in-out -4.5s infinite; }
+@keyframes xdBreathe { 0%, 100% { transform: scaleY(0.97); } 50% { transform: scaleY(1.025); } }
+.xd-edge { fill: none; stroke: var(--xd-ink); stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.8s var(--ease) 0.5s; }
+.xd-stage[data-seen="true"] .xd-edge, .xd--tall[data-seen="true"] .xd-edge { stroke-dashoffset: 0; }
+
+.xd-rule { position: absolute; width: 0; border-left: 1px dotted rgba(110, 80, 58, 0.3); opacity: 0; transition: opacity 1s var(--ease) 1.2s; }
+.xd-stage[data-seen="true"] .xd-rule { opacity: 1; }
+
+/* one column per area: the whole column is the button, the tint shows when it is the picked one */
+.xd-col { position: absolute; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; padding: 0 8px;
+  border: 0; background: transparent; font: inherit; color: #2a2c33; text-align: center; cursor: pointer; transition: background-color 0.45s var(--ease); }
+.xd-col[data-on="true"] { background: var(--xd-tint); }
+.xd-col > .xd-num, .xd-col > .xd-label { opacity: 0; transform: translateY(8px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease), color 0.35s;
+  transition-delay: calc(0.9s + var(--i) * 0.07s); }
+.xd-stage[data-seen="true"] .xd-col > .xd-num, .xd-stage[data-seen="true"] .xd-col > .xd-label { opacity: 1; transform: none; }
+.xd-num { font-family: var(--label); font-size: 10px; letter-spacing: 0.22em; color: #6a6369; }
+.xd-label { font-family: var(--font); font-size: 12.5px; line-height: 1.45; font-weight: 400; max-width: 132px; }
+.xd-col[data-on="true"] .xd-num { color: var(--xd-ink); transition-delay: 0s; }
+.xd-col[data-on="true"] .xd-label { color: #161822; font-weight: 500; transition-delay: 0s; }
+.xd-leader { flex: none; width: 0; height: 26px; border-left: 1px dotted rgba(110, 80, 58, 0.55); margin-top: 6px; }
+.xd-col:focus-visible { outline: 2px solid var(--xd-ink); outline-offset: -2px; }
+
+/* the points on the rim */
+.xd-pt { position: absolute; z-index: 2; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px var(--xd-ink);
+  opacity: 0; scale: 0.3; transition: opacity 0.6s var(--ease), scale 0.6s var(--ease); transition-delay: calc(1.2s + var(--i) * 0.07s); }
+.xd-stage[data-seen="true"] .xd-pt, .xd--tall[data-seen="true"] .xd-pt { opacity: 1; scale: 1; }
+.xd-col[data-on="true"] .xd-pt, .xd-pt[data-on="true"] { scale: 1.5; transition-delay: 0s; }
+
+/* the picked area's words, inside the dome */
+.xd-inside { position: absolute; z-index: 1; left: 50%; translate: -50% 0; width: min(440px, 40%); text-align: center; pointer-events: none; }
+.xd-inside-inner { display: flex; flex-direction: column; align-items: center; gap: 8px; animation: xhIn 0.6s var(--ease); }
+.xd-inside-num { font-family: var(--label); font-size: 10px; letter-spacing: 0.26em; color: rgba(251, 247, 242, 0.75); }
+.xd-inside-title { font-family: var(--serif); font-weight: 400; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.3; color: #fbf7f2; }
+.xd-inside-text { font-size: 13.5px; line-height: 1.6; color: rgba(251, 247, 242, 0.88); }
+
+/* phones and tablets: the dome on top as the picture, the nine areas listed under it */
+.xd--tall { padding: 0; }
+.xd--tall .xd-stage { overflow: hidden; }
+.xd-list { list-style: none; margin: -1px 0 0; padding: 18px 24px 0; background: var(--xd-fill); }
+.xd-row { display: flex; gap: 14px; width: 100%; padding: 13px 12px; border: 0; border-top: 1px dotted rgba(22, 24, 34, 0.28); background: transparent;
+  font: inherit; color: #1d1f24; text-align: left; cursor: pointer; transition: background-color 0.35s; }
+.xd-list li:first-child .xd-row { border-top: 0; }
+.xd-row .xd-num { flex: none; padding-top: 3px; color: rgba(22, 24, 34, 0.6); }
+.xd-row-text { display: flex; flex-direction: column; gap: 6px; }
+.xd-row .xd-label { max-width: none; font-size: 13.5px; }
+.xd-row[data-on="true"] { background: rgba(251, 247, 242, 0.22); color: #161822; }
+.xd-row[data-on="true"] .xd-label { font-weight: 500; }
+.xd-more { font-size: 12.5px; line-height: 1.55; color: #2a2c33; animation: xhIn 0.4s var(--ease); }
+.xd-row:focus-visible { outline: 2px solid #161822; outline-offset: -2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .xd-fill, .xd-edge, .xd-rule, .xd-pt, .xd-col > .xd-num, .xd-col > .xd-label { transition: none; }
+  .xd-fill { transform: none; opacity: 1; }
+  .xd-edge { stroke-dashoffset: 0; }
+  .xd-rule, .xd-pt, .xd-col > .xd-num, .xd-col > .xd-label { opacity: 1; transform: none; scale: 1; }
+  .xd-mid, .xd-core { animation: none; }
+}

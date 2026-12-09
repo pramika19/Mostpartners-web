@@ -14,6 +14,8 @@ import InvestorScene from './investors/InvestorScene.jsx'
 import InvestorsAchieve from './investors/InvestorsAchieve.jsx'
 import ExpertiseSteps from './investors/ExpertiseSteps.jsx'
 import InvestorTone from './investors/InvestorTone.jsx'
+import CompaniesLook from './companies/CompaniesLook.jsx'
+import InvestorLook from './investors/InvestorLook.jsx'
 import { ROUTE_PAGES } from './routes.js'
 
 // What each page is built from, top to bottom.
@@ -44,6 +46,14 @@ const PARTS = {
   },
 }
 
+function readLook() {
+  try { return localStorage.getItem('companies-look') === 'grey' ? 'grey' : 'tan' } catch { return 'tan' }
+}
+
+function readInvLook() {
+  try { return localStorage.getItem('investors-look') === 'arc' ? 'arc' : 'full' } catch { return 'full' }
+}
+
 function readTone() {
   try { return localStorage.getItem('investors-tone') === 'ink' ? 'ink' : 'blue' } catch { return 'blue' }
 }
@@ -56,9 +66,22 @@ export default function RoutePage({ route }) {
     setTone(next)
     try { localStorage.setItem('investors-tone', next) } catch { /* private mode: keep it for this visit */ }
   }
+  const [look, setLook] = useState(readLook)
+  const pickLook = (next) => {
+    setLook(next)
+    try { localStorage.setItem('companies-look', next) } catch { /* private mode: keep it for this visit */ }
+  }
+  const [invLook, setInvLook] = useState(readInvLook)
+  const pickInvLook = (next) => {
+    setInvLook(next)
+    try { localStorage.setItem('investors-look', next) } catch { /* private mode: keep it for this visit */ }
+  }
+  const scene = route === 'companies' ? <CompaniesScene look={look} />
+    : route === 'investors' ? <InvestorScene look={invLook} />
+    : parts.scene
   return (
-    <main key={route} className={`page--${route}`} data-tone={route === 'investors' ? tone : undefined}>
-      <PageHero eyebrow={page.eyebrow} title={page.title} sub={page.sub} edge={parts.edge || null} scene={parts.scene} parallax={route !== 'founders'}>
+    <main key={route} className={`page--${route}`} data-tone={route === 'investors' ? tone : undefined} data-inv-look={route === 'investors' ? invLook : undefined} data-look={route === 'companies' ? look : undefined}>
+      <PageHero eyebrow={page.eyebrow} title={page.title} sub={page.sub} edge={parts.edge || null} scene={scene} parallax={route !== 'founders'}>
         <div className="hero-actions">
           <a href="#contact" className="btn btn-solid btn-lg">Book a consultation <span aria-hidden="true">→</span></a>
         </div>
@@ -81,6 +104,8 @@ export default function RoutePage({ route }) {
       {parts.expertise}
       {parts.footer}
       {route === 'investors' && <InvestorTone tone={tone} onChange={pickTone} />}
+      {route === 'investors' && <InvestorLook look={invLook} onChange={pickInvLook} />}
+      {route === 'companies' && <CompaniesLook look={look} onChange={pickLook} />}
     </main>
   )
 }

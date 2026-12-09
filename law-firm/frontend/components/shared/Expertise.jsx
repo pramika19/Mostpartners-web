@@ -1,5 +1,3 @@
-import { Link } from 'react-router-dom'
-
 export const AREAS = [
   { icon: 'company-setup', title: <>Company setup<br />and structuring</>, text: 'Locally and internationally – ready to scale and raise capital.', cta: 'Let’s start' },
   { icon: 'hiring', title: <>Hiring and<br />incentive programs</>, text: 'Hiring, equity plans and contractors – the right team, with confidence.', cta: 'Let’s hire' },
@@ -12,7 +10,6 @@ export const AREAS = [
 export default function Expertise({
   intro = 'We integrate legal considerations into business strategy, supporting our clients in:',
   sub,
-  more,
 }) {
   return (
     <section className="section expertise" id="expertise">
@@ -38,11 +35,6 @@ export default function Expertise({
           ))}
         </ul>
       </div>
-      {more && (
-        <div className="container expertise-more" data-reveal>
-          <Link to={more.to} className="expertise-more-link">{more.label} <span aria-hidden="true">→</span></Link>
-        </div>
-      )}
     </section>
   )
 }
