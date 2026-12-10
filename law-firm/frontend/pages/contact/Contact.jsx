@@ -5,7 +5,6 @@ import GrowTogether from '../../components/shared/GrowTogether.jsx'
 const EMAIL = 'bemost@mostpartners.com'
 const ROLES = ['Founder', 'Company', 'Investor', 'Other']
 
-// Contact: Pramika's lookout photo as the hero, then a short form that opens a ready-written email
 export default function Contact() {
   const [role, setRole] = useState('Founder')
   const [form, setForm] = useState({ name: '', email: '', company: '', message: '' })

@@ -1,5 +1,5 @@
 // Founders, Companies and Investors: a mountain rises over the bottom of the hero photo and becomes the
-// page below it. Its shape follows Pramika's reference: low rolling hills on the left, a dip in the
+// page below it. Its shape follows the reference: low rolling hills on the left, a dip in the
 // middle, then a modest summit on the right that comes back down into the next section. The edge is
 // rough and rocky; an orange line, in the Founders hero colour, runs a little below it and lights four dots.
 const W = 1600

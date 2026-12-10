@@ -1,7 +1,7 @@
 import SceneImage from '../../../components/shared/SceneImage.jsx'
 import { useEffect, useRef, useState } from 'react'
 
-// Companies: "How we work with companies" over Pramika's curved facade photo, which fades into
+// Companies: "How we work with companies" over the curved facade photo, which fades into
 // the page above and below. A fine ridge line draws across and lights a dot for each point.
 function ridge() {
   let d = ''

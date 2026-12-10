@@ -5,8 +5,9 @@ const dimensions = {
   'hero-contact-lookout': [1911, 947],
   'footer-bg': [2101, 748],
   'footer-founders': [1750, 899],
-  'footer-companies-sand': [1859, 846],
-  'footer-investors-2a436c': [1852, 849],
+  'footer-companies-espresso': [1859, 846],
+  'footer-investors-blue': [1852, 849],
+  'footer-investors-slate': [1852, 849],
   'how-companies-arch': [2172, 724],
   'how-investors-slope': [2172, 724],
 }

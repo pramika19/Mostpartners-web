@@ -1,4 +1,4 @@
-// Founders hero: a plain CSS background colour with Pramika's concrete steps photo on top, recoloured as a smooth
+// Founders hero: a plain CSS background colour with the concrete steps photo on top, recoloured as a smooth
 // coral-to-peach gradient that fades out towards the text on the left (original in design-assets/founders-steps-original.webp).
 // To try another colour, change --fo-hero-bg in styles/global.css (search "FOUNDERS HERO COLOUR").
 export default function FounderScene() {

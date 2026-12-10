@@ -3,6 +3,8 @@
 export const INVESTOR_LOOKS = [
   { id: 'full', label: 'Full' },
   { id: 'arc', label: 'Arc' },
+  { id: 'steps', label: 'Steps' },
+  { id: 'pillars', label: 'Pillars' },
 ]
 
 export default function InvestorLook({ look, onChange }) {

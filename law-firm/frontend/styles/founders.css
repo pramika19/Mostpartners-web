@@ -1,0 +1,224 @@
+/* Founders page only. Loaded last, after global.css, companies.css and investors.css (see main.jsx). */
+
+.page--founders .section { background: radial-gradient(55% 35% at 50% 60%, rgba(209, 126, 95, 0.05), transparent 100%); }
+
+/* Founders outcomes on a horizontal timeline */
+.htl { position: relative; margin-top: 70px; --p: 0; }
+.htl-track { position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: rgba(255, 255, 255, 0.08); }
+.htl-fill { position: absolute; inset: 0; background: linear-gradient(90deg, var(--deep-blue), var(--orange) 55%, var(--latte)); clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0); }
+.htl-head { position: absolute; top: 50%; left: calc(var(--p) * 100%); width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--orange);
+  box-shadow: 0 0 0 6px rgba(255, 97, 44, 0.16), 0 0 24px 4px rgba(255, 97, 44, 0.8); opacity: calc(var(--p) * 30); }
+.htl-items { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 18px; }
+.htl-item { position: relative; height: 520px; }
+.htl-dot { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.2); background: #080b13;
+  display: grid; place-items: center; transition: border-color 0.5s, box-shadow 0.5s; }
+.htl-dot::after { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--orange); transform: scale(0); transition: transform 0.5s var(--ease); }
+.htl-item::before { content: ''; position: absolute; left: 50%; width: 1px; height: 40px; background: linear-gradient(var(--orange), transparent); opacity: 0; transition: opacity 0.6s; }
+.htl-item.is-above::before { bottom: calc(50% + 12px); transform: rotate(180deg); transform-origin: bottom; }
+.htl-item.is-below::before { top: calc(50% + 12px); }
+.htl-card { position: absolute; left: 0; right: 0; text-align: center; opacity: 0.12; transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+.htl-item.is-above .htl-card { bottom: calc(50% + 58px); transform: translateY(24px); }
+.htl-item.is-below .htl-card { top: calc(50% + 58px); transform: translateY(-24px); }
+.htl-item.is-on .htl-card { opacity: 1; transform: none; }
+.htl-item.is-on .htl-dot { border-color: var(--orange); box-shadow: 0 0 0 6px rgba(255, 97, 44, 0.12), 0 0 18px rgba(255, 97, 44, 0.6); }
+.htl-item.is-on .htl-dot::after { transform: scale(1); }
+.htl-item.is-on::before { opacity: 0.7; }
+.htl-num { color: var(--orange); font-size: 12px; letter-spacing: 0.24em; }
+.htl-card h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(17px, 1.3vw, 21px); line-height: 1.1; color: var(--white); margin: 10px 0 10px; }
+.htl-card p { color: var(--muted); font-size: 13px; line-height: 1.5; }
+@media (max-width: 960px) {
+  .htl-track { left: 10px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
+  .htl-fill { background: linear-gradient(180deg, var(--deep-blue), var(--orange) 55%, var(--latte)); clip-path: inset(0 0 calc((1 - var(--p)) * 100%) 0); }
+  .htl-head { left: 50%; top: calc(var(--p) * 100%); }
+  .htl-items { grid-template-columns: 1fr; gap: 40px; padding-left: 48px; }
+  .htl-item { height: auto; }
+  .htl-dot { left: -37px; top: 6px; margin: 0 0 0 -11px; }
+  .htl-item::before { display: none; }
+  .htl-item .htl-card, .htl-item.is-above .htl-card, .htl-item.is-below .htl-card { position: static; text-align: left; transform: none; }
+}
+
+/* Founders footer: warm sunset photo, darkened at the top so the title reads */
+.grow--sunset::after { background: linear-gradient(180deg, transparent 0%, rgba(14, 18, 32, 0.45) 22%, rgba(14, 18, 32, 0.2) 50%, transparent 80%); }
+.grow--sunset .grow-fade { -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.35) 14%, #000 34%, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.35) 14%, #000 34%, #000 62%, transparent 100%); }
+.grow--sunset .grow-photo { object-position: center 70%; }
+
+/* ---------- Founders: black ridge → light → navy → light → sunset footer ---------- */
+.page--founders { --ridge: #161822; --paper: #f3eee8; }
+.page--founders .page-hero { -webkit-mask-image: none; mask-image: none; }
+/* light sections: flip the text tokens so every child reads dark on paper */
+.page--founders .achieve--timeline, .page--founders .expertise, .page--founders .how {
+  --white: #161822; --text: #161822; --muted: #5f5a61; --line: rgba(27, 31, 43, 0.12); color: var(--text); }
+.page--founders .achieve--timeline { padding: 110px 0; background: var(--paper); }
+.page--founders .htl-track { background: rgba(27, 31, 43, 0.1); }
+.page--founders .htl-dot { background: var(--paper); border-color: rgba(27, 31, 43, 0.2); }
+.page--founders .how { background: var(--sunset); }
+.page--founders .expertise { padding: 110px 0; background: var(--paper); }
+
+.page--founders .grow { margin-top: 0; min-height: 0; }
+.page--founders .grow { background: var(--footer-ground); }
+.page--founders .grow::after { display: none; }
+.page--founders .grow .grow-fade { -webkit-mask-image: none; mask-image: none; }
+.page--founders .grow-photo { -webkit-mask-image: none; mask-image: none; transform: none !important; }
+/* orange words would vanish on the plain orange pictures, so they go ridge-dark there */
+.page--founders .page-hero .grad-text, .page--founders .grow .grad-text, .page--founders .page-hero .eyebrow { color: #161822; text-shadow: none; }
+
+/* Founders: black menu over the orange picture, white on hover */
+.nav--ink { --ink: #161822; }
+.nav--ink .logo, .nav--ink .nav-group a, .nav--ink .nav-group a.active, .nav--ink .nav-label { color: var(--ink); opacity: 1; }
+.nav--ink .btn-outline { color: var(--ink); border-color: var(--ink); }
+.nav--ink .btn-outline:hover { background: transparent; color: #fff; border-color: #fff; }
+.nav--ink .nav-toggle span { background: var(--ink); }
+
+/* Founders: How we work sits on the menu-bar orange, drawn in ink */
+.page--founders .how { --accent: #161822; --muted: rgba(21, 24, 31, 0.72); }
+.page--founders .how .grad-text { color: #fff; }
+.page--founders .how .timeline::before { background: linear-gradient(90deg, transparent, rgba(21, 24, 31, 0.08) 35%, rgba(21, 24, 31, 0.08) 65%, transparent); }
+.page--founders .how .timeline-track { background: rgba(21, 24, 31, 0.15); }
+.page--founders .how .timeline-fill { background: #161822; }
+.page--founders .how .timeline-dot { background: var(--sunset); border-color: rgba(21, 24, 31, 0.3); }
+.page--founders .how .timeline-item.is-active .timeline-dot { background: #161822; border-color: #161822; box-shadow: none; }
+.page--founders .how .timeline-item.is-active .timeline-dot::after { background: #fff; }
+.page--founders .how .timeline-head { background: #161822; box-shadow: none; }
+.page--founders .how .topic-num { color: #161822; }
+/* Founders: nothing but the picture around the footer; the page ends on the mountain black */
+body:has(.page--founders) { background: #171925; }
+body:has(.page--founders) { --footer-ground: var(--navy); }
+body:has(.page--founders) .ambient { display: none; }
+
+/* ---------- Founders: expertise as a Venn diagram ---------- */
+.venn-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-areas: "intro stage" "side stage"; grid-template-rows: auto 1fr;
+  column-gap: clamp(40px, 6vw, 96px); align-items: start; }
+.venn-intro { grid-area: intro; }
+.venn-side { grid-area: side; }
+.venn-stage { grid-area: stage; align-self: center; }
+.venn-detail { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); min-height: 150px; }
+.venn-detail[data-hidden="true"] { display: none; }
+.venn-count { font-family: var(--label); font-size: 11px; letter-spacing: 0.24em; color: var(--muted); }
+.venn-detail h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(22px, 2vw, 28px); margin-top: 10px; animation: vennIn 0.6s var(--ease); }
+.venn-where { display: block; font-family: var(--label); font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-top: 6px; }
+.venn-text { font-size: 15px; line-height: 1.5; color: var(--text); margin-top: 12px; max-width: 420px; }
+@keyframes vennIn { from { opacity: 0; transform: translateY(6px); } }
+.venn-controls { display: flex; align-items: center; gap: 10px; margin-top: 26px; }
+.venn-arrow { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(27, 31, 43, 0.22); background: none; color: var(--text); font-size: 15px; cursor: pointer; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+.venn-arrow:hover { background: #161822; color: var(--paper, #fff); border-color: #161822; }
+.venn-toggle { margin-left: auto; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(27, 31, 43, 0.22); background: none; color: var(--text);
+  font-family: var(--label); font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; transition: border-color 0.3s, color 0.3s; }
+.venn-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+.venn-stage { position: relative; }
+.venn { display: block; width: 100%; max-width: 600px; margin: 0 auto; overflow: visible; }
+.venn-circle { fill-opacity: 0.06; stroke-width: 1.2; stroke-opacity: 0.55; stroke-dasharray: 1; stroke-dashoffset: 1; mix-blend-mode: multiply;
+  transition: fill-opacity 0.6s var(--ease), stroke-opacity 0.6s var(--ease), stroke-dashoffset 1.8s var(--ease); }
+.venn-circle--build { fill: #de7a58; stroke: #c9592a; }
+.venn-circle--protect { fill: #3a5590; stroke: #23386b; transition-delay: 0s, 0s, 0.25s; }
+.venn-circle--grow { fill: #c98a64; stroke: #a8693f; transition-delay: 0s, 0s, 0.5s; }
+.venn-stage.is-visible .venn-circle { stroke-dashoffset: 0; }
+.venn-circle[data-on="true"] { fill-opacity: 0.17; stroke-opacity: 0.9; }
+.venn-name { font-family: var(--label); font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; fill: var(--muted); transition: fill 0.4s; }
+.venn-name[data-on="true"] { fill: #161822; }
+.venn-dot { cursor: pointer; outline: none; opacity: 0; transition: opacity 0.8s var(--ease) 1.2s; }
+.venn-stage.is-visible .venn-dot { opacity: 1; }
+.venn-hit { fill: transparent; }
+.venn-ring { fill: none; stroke: #c9592a; stroke-opacity: 0; transition: stroke-opacity 0.4s, r 0.4s var(--ease); }
+.venn-core { fill: #161822; fill-opacity: 0.55; transition: fill 0.4s, fill-opacity 0.4s; }
+.venn-dot text { font-family: var(--label); font-size: 11.5px; letter-spacing: 0.18em; text-transform: uppercase; fill: #161822; fill-opacity: 0.72; transition: fill 0.4s, fill-opacity 0.4s; }
+.venn-dot:hover .venn-core, .venn-dot:focus-visible .venn-core { fill: #c9592a; fill-opacity: 1; }
+.venn-dot:focus-visible .venn-ring { stroke-opacity: 0.6; }
+.venn-dot[data-on="true"] .venn-core { fill: #c9592a; fill-opacity: 1; }
+.venn-dot[data-on="true"] .venn-ring { stroke-opacity: 0.7; }
+.venn-dot[data-on="true"] text { fill: #c9592a; fill-opacity: 1; }
+.venn-caption { text-align: center; font-family: var(--label); font-size: 10.5px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--muted); margin-top: 18px; }
+
+.venn-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.venn-list li { display: grid; grid-template-columns: 130px minmax(0, 1fr); column-gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--line); animation: vennIn 0.5s var(--ease); }
+.venn-list-name { font-family: var(--serif); font-size: 18px; font-weight: 500; grid-row: span 2; }
+.venn-list .venn-where { margin-top: 0; }
+.venn-list-text { font-size: 14px; line-height: 1.45; color: var(--muted); margin-top: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .venn-circle { stroke-dashoffset: 0; transition: none; }
+  .venn-dot { opacity: 1; transition: none; }
+}
+@media (max-width: 960px) {
+  .venn-wrap { grid-template-columns: 1fr; grid-template-areas: "intro" "stage" "side"; grid-template-rows: auto; row-gap: 28px; }
+  .venn-detail { min-height: 0; margin-top: 0; }
+}
+@media (max-width: 640px) {
+  .page--founders .expertise--venn { padding: 72px 0; }
+  .venn-name { font-size: 18px; }
+  .venn-dot text { font-size: 16px; letter-spacing: 0.12em; }
+  .venn-list li { grid-template-columns: 1fr; }
+  .venn-list-name { grid-row: auto; }
+}
+
+body:has(.page--founders) { --orange: #d17e5f; --accent-hot: #d17e5f; --f-glow: rgba(209, 126, 95, 0.6); --f-soft: rgba(209, 126, 95, 0.15); }
+.page--founders { --sunset: #d17e5f; }
+.page--founders .achieve--timeline, .page--founders .expertise { --accent: #d17e5f; }
+@media (max-width: 960px) { .nav--ink .nav-links { background: #d17e5f; } }
+body:has(.page--founders) .rail-dot { box-shadow: 0 0 0 5px var(--f-soft), 0 0 18px var(--f-glow); }
+body:has(.page--founders) .rail-mark.is-on { box-shadow: 0 0 10px var(--f-glow); }
+.page--founders .htl-head { box-shadow: 0 0 0 6px var(--f-soft), 0 0 24px 4px var(--f-glow); }
+.page--founders .htl-item.is-on .htl-dot { box-shadow: 0 0 0 6px var(--f-soft), 0 0 18px var(--f-glow); }
+.page--founders .venn-circle--build { fill: #d17e5f; stroke: #d17e5f; }
+.page--founders .venn-ring { stroke: #d17e5f; }
+.page--founders .venn-dot:hover .venn-core, .page--founders .venn-dot:focus-visible .venn-core, .page--founders .venn-dot[data-on="true"] .venn-core { fill: #d17e5f; }
+.page--founders .venn-dot[data-on="true"] text { fill: #d17e5f; }
+.page--founders .how { padding: 80px 0; }
+.page--founders .how .timeline { padding-top: 8px; padding-bottom: 8px; }
+.page--founders .how .timeline-item { padding-bottom: 44px; }
+.page--founders .how .timeline-item:last-child { padding-bottom: 0; }
+@media (max-width: 640px) { .page--founders .how { padding: 64px 0; } .page--founders .how .timeline-item { padding-bottom: 32px; } }
+
+/* Founders: the dark mountain of the hero carries on behind the intro text */
+.inv-intro--founders { background: #151821; }
+
+@media (max-width: 640px) {
+  .page--founders .hero-sub { max-width: 28ch; margin-bottom: 24px; }
+  .page--founders .hero-actions .btn { width: auto; }
+}
+
+/* Founder and Companies use the same closing composition as Investors. The
+   shorter frame keeps the black mountain foreground behind the footer copy. */
+.page--founders .grow { aspect-ratio: 1852 / 836; }
+.page--founders .grow-photo { object-position: center bottom; object-fit: fill; }
+.page--founders .grow-fade::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, transparent 28%, rgba(0, 0, 0, 0.42) 58%, #000 92%); }
+.page--founders .grow-inner { padding-top: clamp(32px, 3.6vw, 56px); }
+body:has(.page--founders) .footer { position: relative; margin-top: clamp(-90px, -5vw, -40px); padding: 0 0 20px; background: #000; border-top: 0; box-shadow: 0 -2px 0 #000; }
+body:has(.page--founders) .footer-bottom { margin-top: 28px; padding-top: 16px; border-top-color: rgba(255, 255, 255, 0.08); }
+
+@media (max-width: 640px) {
+  .page--founders .grow { aspect-ratio: auto; padding-bottom: calc(100vw * 836 / 1852 + 40px); }
+  .page--founders .grow .grow-fade { top: auto; bottom: 0; height: calc(100vw * 836 / 1852 + 40px); }
+  .page--founders .grow-inner { padding-top: 40px; padding-bottom: 28px; }
+  body:has(.page--founders) .footer { margin-top: 0; }
+}
+
+/* Founders hero: the shared ridge mountain in the
+   Founders dark, and the intro text written straight onto that same mountain with no seam */
+.page--founders .page-hero-scene::after { display: none; }
+.page--founders .c-ridge-fill { fill: #151821; }
+
+/* Menu on Founders, Companies and Investors (2026-12-08): transparent over the hero, solid black once scrolled */
+body:has(.page--founders) .nav--solid { background: #000; backdrop-filter: none; box-shadow: none; }
+/* Founders, Companies, Investors (2026-12-08): hero text starts 50px under the menu bar (bar is 61px, 56px on phones) */
+.page--founders .page-hero { align-items: flex-start; }
+.page--founders .page-hero-content { padding-top: 111px; }
+@media (max-width: 960px) {
+  .page--founders .page-hero-content { padding-top: 106px; }
+}
+
+/* ---------- FOUNDERS HERO COLOUR ----------
+   The hero is this background colour with the see-through concrete steps overlay
+   (public/images/founders-steps-overlay.*) on top. Change the hex below to experiment. */
+.page--founders { --fo-hero-bg: #CE7A5C; }
+.page--founders .founder-scene { background-color: var(--fo-hero-bg); }
+.page--founders .founder-scene .page-photo { object-position: right center; }
+/* one calm dark colour for all hero text on the coral (no white first line, no shadow box behind it) */
+.page--founders .page-hero .page-title, .page--founders .page-hero .page-title .grad-text { color: #161822; text-shadow: none; }
+.page--founders .page-hero .hero-sub { color: rgba(22, 24, 34, 0.82); }
+/* Founders */
+body:has(.page--founders) .nav-group a.active { color: var(--nav-founders-on); }
+body:has(.page--founders) .nav--solid .nav-group a.active { color: var(--seg-founders); }
+
+/* Founders hero (2026-12-10): the hiker is part of the static picture, so it is there from the first frame (no fade-in) */
+.page--founders .c-ridge-hiker { opacity: 1; animation: none; }

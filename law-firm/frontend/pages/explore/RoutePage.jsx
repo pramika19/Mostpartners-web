@@ -13,9 +13,9 @@ import ExpertiseVenn from './founders/ExpertiseVenn.jsx'
 import InvestorScene from './investors/InvestorScene.jsx'
 import InvestorsAchieve from './investors/InvestorsAchieve.jsx'
 import ExpertiseSteps from './investors/ExpertiseSteps.jsx'
-import InvestorTone from './investors/InvestorTone.jsx'
 import CompaniesLook from './companies/CompaniesLook.jsx'
 import InvestorLook from './investors/InvestorLook.jsx'
+import InvestorPalette from './investors/InvestorPalette.jsx'
 import { ROUTE_PAGES } from './routes.js'
 
 // What each page is built from, top to bottom.
@@ -34,7 +34,7 @@ const PARTS = {
     achieve: (p) => <Achieve intro={p.achieveIntro} items={p.achieve} />,
     how: (p) => <CompaniesHow steps={p.how} />,
     expertise: <ExpertiseOrbit />,
-    footer: <GrowTogether image="footer-companies-sand" variant="mist" />,
+    footer: <GrowTogether image="footer-companies-espresso" variant="mist" />,
   },
   investors: {
     scene: <InvestorScene />,
@@ -42,45 +42,54 @@ const PARTS = {
     achieve: (p) => <InvestorsAchieve intro={p.achieveIntro} items={p.achieve} />,
     how: (p) => <CompaniesHow steps={p.how} eyebrow={null} title="How We Work with Investors" image="how-investors-slope" className="chow--investors" />,
     expertise: <ExpertiseSteps />,
-    footer: <GrowTogether image="footer-investors-2a436c" variant="twilight" />,
+    // footer picture follows the Colour switch: footer-investors-blue / footer-investors-slate (see below)
   },
 }
 
 function readLook() {
-  try { return localStorage.getItem('companies-look') === 'grey' ? 'grey' : 'tan' } catch { return 'tan' }
+  try { const v = localStorage.getItem('companies-look'); return v === 'grey' || v === 'waves' || v === 'tan-waves' ? v : 'tan' } catch { return 'tan' }
+}
+
+function readMtn() {
+  try { const v = localStorage.getItem('companies-mtn'); return v === 'espresso' ? v : 'grey' } catch { return 'grey' }
 }
 
 function readInvLook() {
-  try { return localStorage.getItem('investors-look') === 'arc' ? 'arc' : 'full' } catch { return 'full' }
+  try { const v = localStorage.getItem('investors-look'); return ['arc', 'steps', 'pillars'].includes(v) ? v : 'full' } catch { return 'full' }
 }
 
-function readTone() {
-  try { return localStorage.getItem('investors-tone') === 'ink' ? 'ink' : 'blue' } catch { return 'blue' }
+function readInvPalette() {
+  try { return localStorage.getItem('investors-palette') === 'slate' ? 'slate' : 'blue' } catch { return 'blue' }
 }
 
 export default function RoutePage({ route }) {
   const page = ROUTE_PAGES[route]
   const parts = PARTS[route]
-  const [tone, setTone] = useState(readTone)
-  const pickTone = (next) => {
-    setTone(next)
-    try { localStorage.setItem('investors-tone', next) } catch { /* private mode: keep it for this visit */ }
-  }
   const [look, setLook] = useState(readLook)
   const pickLook = (next) => {
     setLook(next)
     try { localStorage.setItem('companies-look', next) } catch { /* private mode: keep it for this visit */ }
+  }
+  const [mtn, setMtn] = useState(readMtn)
+  const pickMtn = (next) => {
+    setMtn(next)
+    try { localStorage.setItem('companies-mtn', next) } catch { /* private mode: keep it for this visit */ }
   }
   const [invLook, setInvLook] = useState(readInvLook)
   const pickInvLook = (next) => {
     setInvLook(next)
     try { localStorage.setItem('investors-look', next) } catch { /* private mode: keep it for this visit */ }
   }
+  const [invPalette, setInvPalette] = useState(readInvPalette)
+  const pickInvPalette = (next) => {
+    setInvPalette(next)
+    try { localStorage.setItem('investors-palette', next) } catch { /* private mode: keep it for this visit */ }
+  }
   const scene = route === 'companies' ? <CompaniesScene look={look} />
-    : route === 'investors' ? <InvestorScene look={invLook} />
+    : route === 'investors' ? <InvestorScene look={invLook} palette={invPalette} />
     : parts.scene
   return (
-    <main key={route} className={`page--${route}`} data-tone={route === 'investors' ? tone : undefined} data-inv-look={route === 'investors' ? invLook : undefined} data-look={route === 'companies' ? look : undefined}>
+    <main key={route} className={`page--${route}`} data-inv-look={route === 'investors' ? invLook : undefined} data-inv-palette={route === 'investors' ? invPalette : undefined} data-look={route === 'companies' ? look : undefined} data-mtn={route === 'companies' ? mtn : undefined}>
       <PageHero eyebrow={page.eyebrow} title={page.title} sub={page.sub} edge={parts.edge || null} scene={scene} parallax={route !== 'founders'}>
         <div className="hero-actions">
           <a href="#contact" className="btn btn-solid btn-lg">Book a consultation <span aria-hidden="true">→</span></a>
@@ -102,10 +111,10 @@ export default function RoutePage({ route }) {
       {parts.achieve(page)}
       {parts.how(page)}
       {parts.expertise}
-      {parts.footer}
-      {route === 'investors' && <InvestorTone tone={tone} onChange={pickTone} />}
+      {route === 'investors' ? <GrowTogether image={`footer-investors-${invPalette}`} variant="twilight" /> : parts.footer}
       {route === 'investors' && <InvestorLook look={invLook} onChange={pickInvLook} />}
-      {route === 'companies' && <CompaniesLook look={look} onChange={pickLook} />}
+      {route === 'investors' && <InvestorPalette palette={invPalette} onChange={pickInvPalette} />}
+      {route === 'companies' && <CompaniesLook look={look} onChange={pickLook} mountain={mtn} onMountainChange={pickMtn} />}
     </main>
   )
 }
