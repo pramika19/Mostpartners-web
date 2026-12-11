@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
 import observeScrollMotion from '../../hooks/observeScrollMotion.js'
 
-export default function PageHero({ eyebrow, title, sub, children, scene, edge, parallax }) {
+// Founders, Companies and Investors hero
+export default function PageHero({ eyebrow, title, sub, scene, edge, parallax }) {
   const sceneRef = useRef(null)
 
   useEffect(() => {
@@ -35,7 +36,11 @@ export default function PageHero({ eyebrow, title, sub, children, scene, edge, p
           ))}
         </h1>
         <p className="hero-sub hero-in" style={{ '--d': '0.9s' }}>{sub}</p>
-        <div className="hero-in" style={{ '--d': '1.05s' }}>{children}</div>
+        <div className="hero-in" style={{ '--d': '1.05s' }}>
+          <div className="hero-actions">
+            <a href="#contact" className="btn btn-solid btn-lg">Book a consultation <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
       </div>
       {edge}
     </section>

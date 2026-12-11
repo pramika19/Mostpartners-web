@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-// A vertical list whose orange line fills as the reader scrolls, lighting each dot it reaches
+// Vertical timeline that fills as you scroll
 export default function Timeline({ items }) {
   const listRef = useRef(null)
   const [progress, setProgress] = useState(0)

@@ -1,170 +1,616 @@
-/* Investors page only. Loaded after global.css and companies.css (see main.jsx). */
+/* Investors page */
 
-.grow--twilight .grow-fade { -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.35) 14%, #000 34%, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.35) 14%, #000 34%, #000 62%, transparent 100%); }
-.grow--twilight .grow-photo { object-position: center 65%; }
-.grow--twilight::after { background: linear-gradient(180deg, transparent 0%, rgba(38, 48, 68, 0.35) 22%, rgba(38, 48, 68, 0.12) 50%, transparent 80%); }
+.grow--twilight .grow-fade {
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 14%,
+    #000 34%,
+    #000 62%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 14%,
+    #000 34%,
+    #000 62%,
+    transparent 100%
+  );
+}
+.grow--twilight .grow-photo {
+  object-position: center 65%;
+}
+.grow--twilight::after {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(38, 48, 68, 0.35) 22%,
+    rgba(38, 48, 68, 0.12) 50%,
+    transparent 80%
+  );
+}
 
-/* ===================== Investors page (consolidated 2026-11-18) =====================
-   Navy #080b13 page, deep navy #313E59 for the hero mountain and the band under it (2026-12-10,
-   the only mountain colour now; change --inv-blue to adjust), beige #e7dccb, soft orange #ffa86e,
-   champagne #ffa86e for the hero's highlighted words. The footer picture's hikers and front
-   mountains are pure black, so the footer below them is black too. */
-body:has(.page--investors) { background: #080b13; --orange: #ffa86e; --accent-hot: #ffa86e; }
-.page--investors { --deep-blue: #080b13; --inv-blue: #313E59; --inv-champ: #ffa86e; --inv-orange: #ffa86e; }
-.page--investors::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: #080b13; }
-body:has(.page--investors) .rail-dot { box-shadow: 0 0 0 5px rgba(255, 168, 110, 0.16), 0 0 14px rgba(255, 168, 110, 0.55); }
-body:has(.page--investors) .rail-mark.is-on { box-shadow: 0 0 8px rgba(255, 168, 110, 0.5); }
+body:has(.page--investors) {
+  background: #080b13;
+  --orange: #ffa86e;
+  --accent-hot: #ffa86e;
+}
+.page--investors {
+  --deep-blue: #080b13;
+  --inv-blue: #313e59;
+  --inv-champ: #ffa86e;
+  --inv-orange: #ffa86e;
+}
+.page--investors::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: #080b13;
+}
+body:has(.page--investors) .rail-dot {
+  box-shadow:
+    0 0 0 5px rgba(255, 168, 110, 0.16),
+    0 0 14px rgba(255, 168, 110, 0.55);
+}
+body:has(.page--investors) .rail-mark.is-on {
+  box-shadow: 0 0 8px rgba(255, 168, 110, 0.5);
+}
 
-/* hero: her painted beam, a navy veil for the words, the blue mountain with the orange line low inside it */
-.page--investors .page-hero { -webkit-mask-image: none; mask-image: none; }
-.page--investors .page-hero-content { padding-bottom: clamp(140px, 22vh, 260px); }
-.page--investors .investors-scene .page-photo { object-position: 62% 30%; }
-.page--investors .page-hero-scene::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 160px; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(8, 11, 19, 0.55), transparent); }
-.page--investors .page-hero-scene::after { background: linear-gradient(90deg, rgba(8, 11, 19, 0.82) 0%, rgba(8, 11, 19, 0.45) 38%, rgba(8, 11, 19, 0.05) 66%, transparent 80%); }
-.page--investors .page-hero .eyebrow { letter-spacing: 0.34em; }
-.page--investors .page-title { max-width: 24ch; font-weight: 300; letter-spacing: -0.015em; }
-.page--investors .page-title .grad-text { font-style: normal; padding-bottom: 0; color: var(--trail); background: none; -webkit-text-fill-color: currentColor; }
-.page--investors .hero-sub { color: rgba(232, 226, 214, 0.82); }
-.page--investors .page-hero .btn-solid { background: #f0ebe9; color: #426ad6; }
-.page--investors .page-hero .btn-solid:hover { background: var(--inv-champ); color: #080b13; }
-.page--investors .c-ridge-fill { fill: var(--inv-blue); }
+/* Hero */
+.page--investors .page-hero {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.page--investors .page-hero-content {
+  padding-bottom: clamp(140px, 22vh, 260px);
+}
+.page--investors .investors-scene .page-photo {
+  object-position: 62% 30%;
+}
+.page--investors .page-hero-scene::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 160px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(8, 11, 19, 0.55), transparent);
+}
+.page--investors .page-hero-scene::after {
+  background: linear-gradient(
+    90deg,
+    rgba(8, 11, 19, 0.82) 0%,
+    rgba(8, 11, 19, 0.45) 38%,
+    rgba(8, 11, 19, 0.05) 66%,
+    transparent 80%
+  );
+}
+.page--investors .page-hero .eyebrow {
+  letter-spacing: 0.34em;
+}
+.page--investors .page-title {
+  max-width: 24ch;
+  font-weight: 300;
+  letter-spacing: -0.015em;
+}
+.page--investors .page-title .grad-text {
+  font-style: normal;
+  padding-bottom: 0;
+  color: var(--trail);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+.page--investors .hero-sub {
+  color: rgba(232, 226, 214, 0.82);
+}
+.page--investors .page-hero .btn-solid {
+  background: #f0ebe9;
+  color: #426ad6;
+}
+.page--investors .page-hero .btn-solid:hover {
+  background: var(--inv-champ);
+  color: #080b13;
+}
+.page--investors .c-ridge-fill {
+  fill: var(--inv-blue);
+}
 
-/* the band under the hero, the same blue, ending in a soft curving edge */
-.inv-intro--investors { background: var(--inv-blue); padding-bottom: clamp(90px, 9vw, 140px); }
-/* wavy bottom edge of the band (svg in RoutePage.jsx); filled with the white of the next section (2026-12-10, was beige) */
-.inv-intro-curve { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: clamp(46px, 6vw, 96px); display: block; }
-.inv-intro-curve path { fill: #f6f4f2; }
-.inv-intro--investors h2 { color: #f0ebe9; }
-.inv-intro--investors p { color: rgba(226, 228, 226, 0.78); }
+/* Intro band */
+.inv-intro--investors {
+  background: var(--inv-blue);
+  padding-bottom: clamp(90px, 9vw, 140px);
+}
+.inv-intro-curve {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: clamp(46px, 6vw, 96px);
+  display: block;
+}
+.inv-intro-curve path {
+  fill: #f6f4f2;
+}
+.inv-intro--investors h2 {
+  color: #f0ebe9;
+}
+.inv-intro--investors p {
+  color: rgba(226, 228, 226, 0.78);
+}
 
-/* ---------- WHAT WE HELP YOU ACHIEVE (2026-12-10) ----------
-   White #f6f4f2 (the site's white, as on Companies; was beige until 2026-12-10), navy words, two rows of text and picture side by side (InvestorsAchieve.jsx):
-   row 1 text left + picture right, row 2 picture left + text right. Each outcome keeps a quiet gold rule on its left.
-   Picture boxes: --iach-img-ratio sets their shape (width / height). */
-.iach { background: #f6f4f2; padding: clamp(80px, 9vw, 130px) 0; --iach-img-ratio: 16 / 10; }
-.iach-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 110px); align-items: center; }
-.iach-row--flip { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); margin-top: clamp(64px, 8vw, 120px); }
-.iach-title { font-family: var(--serif); font-weight: 300; font-size: clamp(28px, 2.6vw, 38px); line-height: 1.15; color: #0e1c2b; letter-spacing: -0.01em; }
-.iach-lead { margin-top: 20px; font-size: 16px; color: #55606a; max-width: 520px; }
-.iach-list { list-style: none; padding: 0; margin: clamp(28px, 3vw, 40px) 0 0; display: grid; gap: 8px; }
-.iach-row--flip .iach-list { margin-top: 0; }
-.iach-list li { position: relative; padding: 10px 0 10px 20px; font-size: 15px; line-height: 1.7; color: #24313d; border-left: 1.5px solid rgba(160, 124, 74, 0.5);
-  opacity: 0; transform: translateY(12px); transition: opacity 0.8s var(--ease) calc(var(--i) * 0.08s), transform 0.8s var(--ease) calc(var(--i) * 0.08s), border-color 0.3s; }
-.iach[data-seen="true"] .iach-list li { opacity: 1; transform: none; }
-.iach-list li:hover { border-left-color: var(--inv-orange); }
-.iach-img { aspect-ratio: var(--iach-img-ratio); overflow: hidden; }
-.iach-img picture { display: block; width: 100%; height: 100%; }
-.iach-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* WHAT WE HELP YOU ACHIEVE */
+.iach {
+  background: #f6f4f2;
+  padding: clamp(80px, 9vw, 130px) 0;
+  --iach-img-ratio: 16 / 10;
+}
+.iach-row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(32px, 6vw, 110px);
+  align-items: center;
+}
+.iach-row--flip {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  margin-top: clamp(64px, 8vw, 120px);
+}
+.iach-title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(28px, 2.6vw, 38px);
+  line-height: 1.15;
+  color: #0e1c2b;
+  letter-spacing: -0.01em;
+}
+.iach-lead {
+  margin-top: 20px;
+  font-size: 16px;
+  color: #55606a;
+  max-width: 520px;
+}
+.iach-list {
+  list-style: none;
+  padding: 0;
+  margin: clamp(28px, 3vw, 40px) 0 0;
+  display: grid;
+  gap: 8px;
+}
+.iach-row--flip .iach-list {
+  margin-top: 0;
+}
+.iach-list li {
+  position: relative;
+  padding: 10px 0 10px 20px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #24313d;
+  border-left: 1.5px solid rgba(160, 124, 74, 0.5);
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.8s var(--ease) calc(var(--i) * 0.08s),
+    transform 0.8s var(--ease) calc(var(--i) * 0.08s),
+    border-color 0.3s;
+}
+.iach[data-seen="true"] .iach-list li {
+  opacity: 1;
+  transform: none;
+}
+.iach-list li:hover {
+  border-left-color: var(--inv-orange);
+}
+.iach-img {
+  aspect-ratio: var(--iach-img-ratio);
+  overflow: hidden;
+}
+.iach-img picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.iach-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 @media (max-width: 900px) {
-  .iach-row, .iach-row--flip { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .iach-row--flip .iach-img { order: 2; }
+  .iach-row,
+  .iach-row--flip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .iach-row--flip .iach-img {
+    order: 2;
+  }
 }
-@media (max-width: 560px) { .iach-list li { padding: 8px 0 8px 16px; } }
-@media (prefers-reduced-motion: reduce) { .iach-list li { opacity: 1; transform: none; transition: none; } }
-
-/* how we work: her slope painting across the whole band, deepening into navy; soft orange line and dots */
-.chow--investors { background: #080b13; padding: clamp(110px, 10vw, 150px) 0 clamp(90px, 8vw, 120px); }
-.chow--investors .chow-bg img { opacity: 1; object-position: center 45%; }
-.chow--investors .chow-bg::after { background: linear-gradient(180deg, rgba(8, 11, 19, 0.35) 0%, rgba(8, 11, 19, 0.55) 45%, rgba(8, 11, 19, 0.92) 100%), linear-gradient(90deg, rgba(8, 11, 19, 0.55), transparent 60%); }
-.chow--investors .h-display { font-style: normal; font-weight: 300; font-size: clamp(28px, 2.6vw, 38px); color: #f0ebe9; }
-.chow--investors .chow-line { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
-.chow--investors .chow-line path { stroke: var(--inv-orange); stroke-opacity: 0.75; stroke-width: 1; }
-.chow--investors .chow-dot { width: 11px; height: 11px; background: var(--inv-orange); box-shadow: 0 0 0 4px rgba(255, 168, 110, 0.12), 0 0 10px rgba(255, 168, 110, 0.4); }
-.chow--investors .chow-dot::after { border-color: rgba(255, 168, 110, 0.35); }
-.chow--investors .chow-items h3 { font-family: var(--serif); font-size: clamp(17px, 1.4vw, 20px); color: #f0ebe9; }
-.chow--investors .chow-items p { color: rgba(222, 220, 212, 0.74); font-size: 13.5px; }
-@media (max-width: 960px) { .chow--investors .chow-items li::before { background: linear-gradient(90deg, rgba(255, 168, 110, 0.7), rgba(255, 168, 110, 0.08)); } }
-@media (max-width: 640px) { .chow--investors .chow-items li::before { background: linear-gradient(180deg, rgba(255, 168, 110, 0.7), rgba(255, 168, 110, 0.15)); } }
-
-/* expertise: a straight staircase of blue blocks standing on the footer, rising one by one */
-.ixs { position: relative; background: #f6f4f2; /* white since 2026-12-10, was beige */ padding-bottom: 0; overflow: hidden; }
-.ixs-head { max-width: 640px; }
-.ixs-title { font-family: var(--serif); font-weight: 300; font-size: clamp(28px, 2.6vw, 38px); line-height: 1.15; color: #0e1c2b; letter-spacing: -0.01em; }
-.ixs-lead { margin-top: 18px; font-size: 15px; line-height: 1.7; color: #55606a; }
-.ixs-list { display: none; }
-.ixs-stage { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; height: clamp(320px, 29vw, 430px); margin-top: clamp(10px, 2vw, 30px); margin-bottom: -1px; }
-.ixs-step { --h: calc(15% + var(--i) * 9.5%); --lift: clamp(0, calc(1 - var(--rise, 1) * 1.9 + var(--i) * 0.09), 1);
-  position: relative; height: var(--h); background: var(--inv-blue); border-top: 1px solid rgba(214, 191, 152, 0.55); box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.06);
-  transform: translate3d(0, calc(var(--lift) * 100%), 0); transition: border-color 0.35s, background-color 0.35s; }
-.ixs-step::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.55;
-  background: repeating-linear-gradient(90deg, transparent 0 calc(33.333% - 1px), rgba(255, 255, 255, 0.045) calc(33.333% - 1px) 33.333%);
-  -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); mask-image: linear-gradient(180deg, #000, transparent 85%); }
-.ixs-label { position: absolute; left: 0; right: 0; bottom: 100%; margin: 0; padding: 0 clamp(12px, 1.4vw, 22px) 16px; font-size: 13px; line-height: 1.5; color: #24313d;
-  opacity: calc(1 - var(--lift) * 3); transition: color 0.3s; }
-.ixs-label span { display: block; margin-bottom: 6px; font-family: var(--label); font-size: 10.5px; letter-spacing: 0.18em; color: #a07c4a; }
-.ixs-num { display: none; }
-.ixs-step:last-child .ixs-label { padding-right: 52px; }
-.ixs[data-has-active="true"] .ixs-label { color: rgba(36, 49, 61, 0.45); }
-.ixs .ixs-step[data-on="true"] { background: #314b60; border-top-color: var(--inv-orange); }
-.ixs .ixs-step[data-on="true"] .ixs-label { color: #080b13; }
-.ixs .ixs-step[data-on="true"] .ixs-label span { color: #c9784c; }
-@media (max-width: 720px) {
-  .ixs-list { display: grid; list-style: none; padding: 0; margin: 28px 0 0; gap: 2px; }
-  .ixs-list button { display: flex; gap: 14px; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid rgba(14, 28, 43, 0.1); background: none; text-align: left; font: inherit; font-size: 14px; line-height: 1.5; color: #24313d; cursor: pointer; }
-  .ixs-list span { flex: none; width: 22px; font-family: var(--label); font-size: 11px; letter-spacing: 0.1em; color: #a07c4a; padding-top: 2px; }
-  .ixs-list li[data-on="true"] span { color: #c9784c; }
-  .ixs-stage { height: 200px; margin-top: 36px; }
-  .ixs-label { display: none; }
-  .ixs-num { display: block; position: absolute; left: 0; right: 0; top: 10px; text-align: center; font-family: var(--label); font-size: 10px; letter-spacing: 0.1em; color: rgba(243, 230, 210, 0.75); }
-  .ixs .ixs-step[data-on="true"] .ixs-num { color: var(--inv-orange); }
+@media (max-width: 560px) {
+  .iach-list li {
+    padding: 8px 0 8px 16px;
+  }
 }
-@media (prefers-reduced-motion: reduce) { .ixs-step { --lift: 0; } }
-
-/* footer: a shorter picture, the words in the soft orange, the footer on the deep navy */
-.page--investors .grow { margin-top: 0; min-height: 0; }
-.page--investors .grow::after { display: none; }
-.page--investors .grow .grow-fade, .page--investors .grow-photo { -webkit-mask-image: none; mask-image: none; }
-.page--investors .grow-photo { transform: none !important; }
-.page--investors .grow-inner { padding-top: clamp(32px, 3.6vw, 56px); }
-.page--investors .grow-title { font-weight: 300; }
-/* the top of the picture eases out of the flat blue of the expertise steps, so there is no seam */
-.page--investors .grow-fade::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 90px; z-index: 1; pointer-events: none; }
-.page--investors .grow .grad-text { font-style: normal; color: var(--inv-orange); }
-body:has(.page--investors) .footer { position: relative; margin-top: clamp(-90px, -5vw, -40px); padding: 0 0 20px; background: #000; border-top: 0; box-shadow: 0 -2px 0 #000; }
-body:has(.page--investors) .footer h4 { color: #ffa86e; }
-body:has(.page--investors) .footer-grid { padding-top: 8px; }
-body:has(.page--investors) .footer-bottom { margin-top: 28px; padding-top: 16px; border-top-color: rgba(255, 255, 255, 0.08); }
-@media (max-width: 640px) {
-  .page--investors .grow-inner { padding-top: 40px; padding-bottom: 28px; }
-  body:has(.page--investors) .footer { margin-top: 0; }
-}
-.page--investors .page-hero .eyebrow { color: var(--seg-investors); }
-
-@media (max-width: 640px) {
-  .page--investors .investors-scene .page-photo { object-position: 67% 32%; }
+@media (prefers-reduced-motion: reduce) {
+  .iach-list li {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
-/* Founder and Companies use the same closing composition as Investors. The
-   shorter frame keeps the black mountain foreground behind the footer copy. */
-.page--investors .grow { aspect-ratio: 1852 / 836; }
-.page--investors .grow-photo { object-position: center bottom; object-fit: fill; }
-
-@media (max-width: 640px) {
-  .page--investors .grow { aspect-ratio: auto; padding-bottom: calc(100vw * 836 / 1852 + 40px); }
-  .page--investors .grow .grow-fade { top: auto; bottom: 0; height: calc(100vw * 836 / 1852 + 40px); }
+/* How we work */
+.chow--investors {
+  background: #080b13;
+  padding: clamp(110px, 10vw, 150px) 0 clamp(90px, 8vw, 120px);
 }
-
-
-/* ---------- INVESTORS HERO COLOUR ----------
-   The hero is this background colour with the see-through roof overlay
-   (public/images/investors-roof-overlay.*) on top. Change the hex below to experiment. */
-.page--investors { --inv-hero-bg: #1C4587; }
-.page--investors .investors-scene { background-color: var(--inv-hero-bg); }
-
-/* Menu on Founders, Companies and Investors (2026-12-08): transparent over the hero, solid black once scrolled */
-body:has(.page--investors) .nav--solid { background: #000; backdrop-filter: none; box-shadow: none; }
-.page--investors .page-hero-content { padding-top: 111px; }
+.chow--investors .chow-bg img {
+  opacity: 1;
+  object-position: center 45%;
+}
+.chow--investors .chow-bg::after {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(8, 11, 19, 0.35) 0%,
+      rgba(8, 11, 19, 0.55) 45%,
+      rgba(8, 11, 19, 0.92) 100%
+    ),
+    linear-gradient(90deg, rgba(8, 11, 19, 0.55), transparent 60%);
+}
+.chow--investors .h-display {
+  font-style: normal;
+  font-weight: 300;
+  font-size: clamp(28px, 2.6vw, 38px);
+  color: #f0ebe9;
+}
+.chow--investors .chow-line {
+  -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+  mask-image: linear-gradient(90deg, #000 85%, transparent);
+}
+.chow--investors .chow-line path {
+  stroke: var(--inv-orange);
+  stroke-opacity: 0.75;
+  stroke-width: 1;
+}
+.chow--investors .chow-dot {
+  width: 11px;
+  height: 11px;
+  background: var(--inv-orange);
+  box-shadow:
+    0 0 0 4px rgba(255, 168, 110, 0.12),
+    0 0 10px rgba(255, 168, 110, 0.4);
+}
+.chow--investors .chow-dot::after {
+  border-color: rgba(255, 168, 110, 0.35);
+}
+.chow--investors .chow-items h3 {
+  font-family: var(--serif);
+  font-size: clamp(17px, 1.4vw, 20px);
+  color: #f0ebe9;
+}
+.chow--investors .chow-items p {
+  color: rgba(222, 220, 212, 0.74);
+  font-size: 13.5px;
+}
 @media (max-width: 960px) {
-  .page--investors .page-hero-content { padding-top: 106px; }
+  .chow--investors .chow-items li::before {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 168, 110, 0.7),
+      rgba(255, 168, 110, 0.08)
+    );
+  }
 }
-/* Investors (2026-12-08): expertise steps (originally #3B5B90) (footer: see "INVESTORS FOOTER" below).
-   Change --inv-foot to adjust the steps. 2026-12-10: steps are #313E59 and blend into the footer sky with a long,
-   eased gradient (--inv-foot-blend is its height). */
-.page--investors { --inv-foot: #313E59; --inv-foot-blend: clamp(160px, 22vw, 340px); }
-.page--investors .ixs-step { background: var(--inv-foot); }
+@media (max-width: 640px) {
+  .chow--investors .chow-items li::before {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 168, 110, 0.7),
+      rgba(255, 168, 110, 0.15)
+    );
+  }
+}
+
+/* Expertise steps */
+.ixs {
+  position: relative;
+  background: #f6f4f2;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+.ixs-head {
+  max-width: 640px;
+}
+.ixs-title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(28px, 2.6vw, 38px);
+  line-height: 1.15;
+  color: #0e1c2b;
+  letter-spacing: -0.01em;
+}
+.ixs-lead {
+  margin-top: 18px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #55606a;
+}
+.ixs-list {
+  display: none;
+}
+.ixs-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: end;
+  height: clamp(320px, 29vw, 430px);
+  margin-top: clamp(10px, 2vw, 30px);
+  margin-bottom: -1px;
+}
+.ixs-step {
+  --h: calc(15% + var(--i) * 9.5%);
+  --lift: clamp(0, calc(1 - var(--rise, 1) * 1.9 + var(--i) * 0.09), 1);
+  position: relative;
+  height: var(--h);
+  background: var(--inv-blue);
+  border-top: 1px solid rgba(214, 191, 152, 0.55);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.06);
+  transform: translate3d(0, calc(var(--lift) * 100%), 0);
+  transition:
+    border-color 0.35s,
+    background-color 0.35s;
+}
+.ixs-step::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(33.333% - 1px),
+    rgba(255, 255, 255, 0.045) calc(33.333% - 1px) 33.333%
+  );
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%);
+  mask-image: linear-gradient(180deg, #000, transparent 85%);
+}
+.ixs-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  margin: 0;
+  padding: 0 clamp(12px, 1.4vw, 22px) 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #24313d;
+  opacity: calc(1 - var(--lift) * 3);
+  transition: color 0.3s;
+}
+.ixs-label span {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--label);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  color: #a07c4a;
+}
+.ixs-num {
+  display: none;
+}
+.ixs-step:last-child .ixs-label {
+  padding-right: 52px;
+}
+.ixs[data-has-active="true"] .ixs-label {
+  color: rgba(36, 49, 61, 0.45);
+}
+.ixs .ixs-step[data-on="true"] {
+  background: #314b60;
+  border-top-color: var(--inv-orange);
+}
+.ixs .ixs-step[data-on="true"] .ixs-label {
+  color: #080b13;
+}
+.ixs .ixs-step[data-on="true"] .ixs-label span {
+  color: #c9784c;
+}
+@media (max-width: 720px) {
+  .ixs-list {
+    display: grid;
+    list-style: none;
+    padding: 0;
+    margin: 28px 0 0;
+    gap: 2px;
+  }
+  .ixs-list button {
+    display: flex;
+    gap: 14px;
+    width: 100%;
+    padding: 10px 0;
+    border: 0;
+    border-bottom: 1px solid rgba(14, 28, 43, 0.1);
+    background: none;
+    text-align: left;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #24313d;
+    cursor: pointer;
+  }
+  .ixs-list span {
+    flex: none;
+    width: 22px;
+    font-family: var(--label);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: #a07c4a;
+    padding-top: 2px;
+  }
+  .ixs-list li[data-on="true"] span {
+    color: #c9784c;
+  }
+  .ixs-stage {
+    height: 200px;
+    margin-top: 36px;
+  }
+  .ixs-label {
+    display: none;
+  }
+  .ixs-num {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 10px;
+    text-align: center;
+    font-family: var(--label);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: rgba(243, 230, 210, 0.75);
+  }
+  .ixs .ixs-step[data-on="true"] .ixs-num {
+    color: var(--inv-orange);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ixs-step {
+    --lift: 0;
+  }
+}
+
+/* Footer */
+.page--investors .grow {
+  margin-top: 0;
+  min-height: 0;
+}
+.page--investors .grow::after {
+  display: none;
+}
+.page--investors .grow .grow-fade,
+.page--investors .grow-photo {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.page--investors .grow-photo {
+  transform: none !important;
+}
+.page--investors .grow-inner {
+  padding-top: clamp(32px, 3.6vw, 56px);
+}
+.page--investors .grow-title {
+  font-weight: 300;
+}
+.page--investors .grow-fade::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.page--investors .grow .grad-text {
+  font-style: normal;
+  color: var(--inv-orange);
+}
+body:has(.page--investors) .footer {
+  position: relative;
+  margin-top: clamp(-90px, -5vw, -40px);
+  padding: 0 0 20px;
+  background: #000;
+  border-top: 0;
+  box-shadow: 0 -2px 0 #000;
+}
+body:has(.page--investors) .footer h4 {
+  color: #ffa86e;
+}
+body:has(.page--investors) .footer-grid {
+  padding-top: 8px;
+}
+body:has(.page--investors) .footer-bottom {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+@media (max-width: 640px) {
+  .page--investors .grow-inner {
+    padding-top: 40px;
+    padding-bottom: 28px;
+  }
+  body:has(.page--investors) .footer {
+    margin-top: 0;
+  }
+}
+.page--investors .page-hero .eyebrow {
+  color: var(--seg-investors);
+}
+
+@media (max-width: 640px) {
+  .page--investors .investors-scene .page-photo {
+    object-position: 67% 32%;
+  }
+}
+
+/* Footer composition */
+.page--investors .grow {
+  aspect-ratio: 1852 / 836;
+}
+.page--investors .grow-photo {
+  object-position: center bottom;
+  object-fit: fill;
+}
+
+@media (max-width: 640px) {
+  .page--investors .grow {
+    aspect-ratio: auto;
+    padding-bottom: calc(100vw * 836 / 1852 + 40px);
+  }
+  .page--investors .grow .grow-fade {
+    top: auto;
+    bottom: 0;
+    height: calc(100vw * 836 / 1852 + 40px);
+  }
+}
+
+/* INVESTORS HERO COLOUR */
+.page--investors {
+  --inv-hero-bg: #1c4587;
+}
+.page--investors .investors-scene {
+  background-color: var(--inv-hero-bg);
+}
+
+/* Segment menu */
+body:has(.page--investors) .nav--solid {
+  background: #000;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.page--investors .page-hero-content {
+  padding-top: 111px;
+}
+@media (max-width: 960px) {
+  .page--investors .page-hero-content {
+    padding-top: 106px;
+  }
+}
+/* Expertise steps colour */
+.page--investors {
+  --inv-foot: #313e59;
+  --inv-foot-blend: clamp(160px, 22vw, 340px);
+}
+.page--investors .ixs-step {
+  background: var(--inv-foot);
+}
 .page--investors .grow-fade::after {
   height: var(--inv-foot-blend);
-  background: linear-gradient(180deg,
+  background: linear-gradient(
+    180deg,
     var(--inv-foot) 0%,
     color-mix(in srgb, var(--inv-foot) 92%, transparent) 14%,
     color-mix(in srgb, var(--inv-foot) 76%, transparent) 30%,
@@ -172,93 +618,228 @@ body:has(.page--investors) .nav--solid { background: #000; backdrop-filter: none
     color-mix(in srgb, var(--inv-foot) 32%, transparent) 62%,
     color-mix(in srgb, var(--inv-foot) 14%, transparent) 78%,
     color-mix(in srgb, var(--inv-foot) 4%, transparent) 90%,
-    transparent 100%);
+    transparent 100%
+  );
 }
-/* ---------- INVESTORS FOOTER (2026-12-10) ----------
-   Matches the hero: the sky is the hero colour; the mountains + hikers are black (her pick).
-   Colours are baked into the pictures, one per Colour switch: footer-investors-blue (sky #1C4587) and
-   footer-investors-slate (sky #98AABD). The panel under the picture is black too. Its top still fades up
-   into the #313E59 steps. On phones the area above the picture blends from the steps colour into the hero colour. */
+/* INVESTORS FOOTER */
 @media (max-width: 640px) {
-  .page--investors .grow { background: linear-gradient(180deg, var(--inv-foot) 0, var(--inv-hero-bg) var(--inv-foot-blend), var(--inv-hero-bg) 100%); }
-  .page--investors .grow-fade::after { display: none; }
+  .page--investors .grow {
+    background: linear-gradient(
+      180deg,
+      var(--inv-foot) 0,
+      var(--inv-hero-bg) var(--inv-foot-blend),
+      var(--inv-hero-bg) 100%
+    );
+  }
+  .page--investors .grow-fade::after {
+    display: none;
+  }
 }
 
-/* ---------- INVESTORS ARC HERO (2026-12-09) ----------
-   Second Investors look, picked with the Full / Arc switch bottom-left (InvestorLook.jsx): the same
-   white roof overlay, only in the top-right corner, cut as a quarter circle centred on that corner.
-   --inv-arc-size is the circle's radius; the mask fades it gradually from the corner outwards into
-   --inv-hero-bg, so there is no hard or dark line. */
-.page--investors { --inv-arc-size: clamp(340px, 58vw, 920px); --inv-arc-strength: 1; }
-/* --inv-arc-strength: how visible the roof is in the arc (0 = gone, 1 = full); 2026-12-09 made very subtle */
+/* INVESTORS ARC HERO */
+.page--investors {
+  --inv-arc-size: clamp(340px, 58vw, 920px);
+  --inv-arc-strength: 1;
+}
 .investors-scene--arc .inv-arc {
-  position: absolute; top: 0; right: 0; width: var(--inv-arc-size); height: var(--inv-arc-size); overflow: hidden;
-  -webkit-mask-image: radial-gradient(circle farthest-side at 100% 0, rgba(0, 0, 0, 0.9) 0, rgba(0, 0, 0, 0.6) 30%, rgba(0, 0, 0, 0.3) 55%, rgba(0, 0, 0, 0.1) 78%, transparent 100%);
-  mask-image: radial-gradient(circle farthest-side at 100% 0, rgba(0, 0, 0, 0.9) 0, rgba(0, 0, 0, 0.6) 30%, rgba(0, 0, 0, 0.3) 55%, rgba(0, 0, 0, 0.1) 78%, transparent 100%);
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--inv-arc-size);
+  height: var(--inv-arc-size);
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(
+    circle farthest-side at 100% 0,
+    rgba(0, 0, 0, 0.9) 0,
+    rgba(0, 0, 0, 0.6) 30%,
+    rgba(0, 0, 0, 0.3) 55%,
+    rgba(0, 0, 0, 0.1) 78%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle farthest-side at 100% 0,
+    rgba(0, 0, 0, 0.9) 0,
+    rgba(0, 0, 0, 0.6) 30%,
+    rgba(0, 0, 0, 0.3) 55%,
+    rgba(0, 0, 0, 0.1) 78%,
+    transparent 100%
+  );
 }
 .investors-scene--arc .inv-arc-photo {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 30%;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 30%;
   transform: translate3d(0, var(--photo-offset, 0px), 0) scale(1.08);
   opacity: var(--inv-arc-strength);
 }
-@media (max-width: 960px) { .page--investors { --inv-arc-size: 78vw; } }
-@media (prefers-reduced-motion: reduce) { .investors-scene--arc .inv-arc-photo { transform: none; } }
-/* the Hero (Full / Arc / Steps) switch sits at the bottom left, the Colour switch just above it */
-.inv-look { bottom: 18px; }
-@media (max-width: 560px) { .inv-look { bottom: 12px; } }
-.inv-look-swatch { background: var(--inv-hero-bg, #1C4587); }
-.inv-look-swatch--full { background: linear-gradient(135deg, var(--inv-hero-bg, #1C4587), #ffffff); }
-.inv-look-swatch--arc { background: radial-gradient(circle at 100% 0, #ffffff 0, #ffffff 45%, var(--inv-hero-bg, #1C4587) 75%); }
-/* Investors */
-body:has(.page--investors) .nav-group a { color: var(--nav-beige); opacity: 1; }
-body:has(.page--investors) .nav-group a.active { color: var(--nav-beige); font-size: 1.07em; }
-
-/* ---------- INVESTORS SLATE HERO (2026-12-10) ----------
-   Second set of hero colours, picked with the Colour: Blue / Slate switch bottom-left (InvestorPalette.jsx).
-   The "Blue · smoky slate" palette. The roof picture is toned from weathered steel #687E96 (shadows) to
-   mist blue #C3CED8 (highlights) in public/images/investors-roof-slate.*; the background, mountain and band are set here.
-   Blue keeps everything exactly as before. */
-.page--investors { --inv-hero-blue: #1C4587; --inv-slate-bg: #98AABD; --inv-slate-deep: #313E59; }
-.page--investors[data-inv-palette="slate"] { --inv-hero-bg: var(--inv-slate-bg); }
-/* light hero: no dark veils, a soft wash of the hero colour behind the words, dark text */
-.page--investors[data-inv-palette="slate"] .page-hero-scene::before { display: none; }
-.page--investors[data-inv-palette="slate"] .page-hero-scene::after { background: linear-gradient(90deg, color-mix(in srgb, var(--inv-slate-bg) 92%, transparent) 0%, color-mix(in srgb, var(--inv-slate-bg) 60%, transparent) 40%, transparent 65%); }
 @media (max-width: 960px) {
-  .page--investors[data-inv-palette="slate"] .page-hero-scene::after { background: linear-gradient(180deg, transparent 15%, color-mix(in srgb, var(--inv-slate-bg) 80%, transparent) 35%, color-mix(in srgb, var(--inv-slate-bg) 80%, transparent) 70%, transparent 90%); }
+  .page--investors {
+    --inv-arc-size: 78vw;
+  }
 }
-.page--investors[data-inv-palette="slate"] .page-hero .page-title { color: #1b2434; text-shadow: none; }
-.page--investors[data-inv-palette="slate"] .page-hero .page-title .grad-text { color: #e8edf2; }
-.page--investors[data-inv-palette="slate"] .page-hero .hero-sub { color: #26303f; }
-.page--investors[data-inv-palette="slate"] .page-hero .eyebrow { color: var(--inv-slate-deep); }
-.page--investors[data-inv-palette="slate"] .page-hero .btn-solid { background: var(--inv-slate-deep); color: #f0ebe9; }
-.page--investors[data-inv-palette="slate"] .page-hero .btn-solid:hover { background: #1b2434; color: #fff; }
-/* menu over the light slate hero (until it turns into the solid black bar) */
-body:has(.page--investors[data-inv-palette="slate"]) .nav:not(.nav--solid):not(.nav--open) .logo,
-body:has(.page--investors[data-inv-palette="slate"]) .nav:not(.nav--solid):not(.nav--open) .nav-label { color: #1b2434; opacity: 1; }
-body:has(.page--investors[data-inv-palette="slate"]) .nav:not(.nav--solid):not(.nav--open) .btn-outline { color: #1b2434; border-color: #1b2434; }
-body:has(.page--investors[data-inv-palette="slate"]) .nav:not(.nav--solid):not(.nav--open) .btn-outline:hover { background: #1b2434; color: #fff; }
-body:has(.page--investors[data-inv-palette="slate"]) .nav:not(.nav--solid):not(.nav--open) .nav-toggle span { background: #1b2434; }
-/* the Colour switch sits just above the Full / Arc switch */
-.inv-palette { bottom: 64px; }
-@media (max-width: 560px) { .inv-palette { bottom: 58px; } }
+@media (prefers-reduced-motion: reduce) {
+  .investors-scene--arc .inv-arc-photo {
+    transform: none;
+  }
+}
+/* Design switches */
+.inv-look {
+  bottom: 18px;
+}
+@media (max-width: 560px) {
+  .inv-look {
+    bottom: 12px;
+  }
+}
+.inv-look-swatch {
+  background: var(--inv-hero-bg, #1c4587);
+}
+.inv-look-swatch--full {
+  background: linear-gradient(135deg, var(--inv-hero-bg, #1c4587), #ffffff);
+}
+.inv-look-swatch--arc {
+  background: radial-gradient(
+    circle at 100% 0,
+    #ffffff 0,
+    #ffffff 45%,
+    var(--inv-hero-bg, #1c4587) 75%
+  );
+}
+body:has(.page--investors) .nav-group a {
+  color: var(--nav-beige);
+  opacity: 1;
+}
+body:has(.page--investors) .nav-group a.active {
+  color: var(--nav-beige);
+  font-size: 1.07em;
+}
 
-/* ---------- INVESTORS HERO PICTURE BRIGHTNESS (2026-12-10) ----------
-   Brightness of the roof picture on top of the hero colour, one number per colour (Blue / Slate). 1 = as it is,
-   below 1 = darker (e.g. 0.85), above 1 = brighter (e.g. 1.15). Works for both Full and Arc. Only the picture changes. */
-.page--investors { --inv-img-blue :1; --inv-img-slate: 1; --inv-img: var(--inv-img-blue); }
-.page--investors[data-inv-palette="slate"] { --inv-img: var(--inv-img-slate); }
+/* INVESTORS SLATE HERO */
+.page--investors {
+  --inv-hero-blue: #1c4587;
+  --inv-slate-bg: #98aabd;
+  --inv-slate-deep: #313e59;
+}
+.page--investors[data-inv-palette="slate"] {
+  --inv-hero-bg: var(--inv-slate-bg);
+}
+/* Light hero */
+.page--investors[data-inv-palette="slate"] .page-hero-scene::before {
+  display: none;
+}
+.page--investors[data-inv-palette="slate"] .page-hero-scene::after {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--inv-slate-bg) 92%, transparent) 0%,
+    color-mix(in srgb, var(--inv-slate-bg) 60%, transparent) 40%,
+    transparent 65%
+  );
+}
+@media (max-width: 960px) {
+  .page--investors[data-inv-palette="slate"] .page-hero-scene::after {
+    background: linear-gradient(
+      180deg,
+      transparent 15%,
+      color-mix(in srgb, var(--inv-slate-bg) 80%, transparent) 35%,
+      color-mix(in srgb, var(--inv-slate-bg) 80%, transparent) 70%,
+      transparent 90%
+    );
+  }
+}
+.page--investors[data-inv-palette="slate"] .page-hero .page-title {
+  color: #1b2434;
+  text-shadow: none;
+}
+.page--investors[data-inv-palette="slate"] .page-hero .page-title .grad-text {
+  color: #e8edf2;
+}
+.page--investors[data-inv-palette="slate"] .page-hero .hero-sub {
+  color: #26303f;
+}
+.page--investors[data-inv-palette="slate"] .page-hero .eyebrow {
+  color: var(--inv-slate-deep);
+}
+.page--investors[data-inv-palette="slate"] .page-hero .btn-solid {
+  background: var(--inv-slate-deep);
+  color: #f0ebe9;
+}
+.page--investors[data-inv-palette="slate"] .page-hero .btn-solid:hover {
+  background: #1b2434;
+  color: #fff;
+}
+body:has(.page--investors[data-inv-palette="slate"])
+  .nav:not(.nav--solid):not(.nav--open):not(.nav--rich)
+  .logo,
+body:has(.page--investors[data-inv-palette="slate"])
+  .nav:not(.nav--solid):not(.nav--open):not(.nav--rich)
+  .nav-label {
+  color: #1b2434;
+  opacity: 1;
+}
+body:has(.page--investors[data-inv-palette="slate"])
+  .nav:not(.nav--solid):not(.nav--open):not(.nav--rich)
+  .btn-outline {
+  color: #1b2434;
+  border-color: #1b2434;
+}
+body:has(.page--investors[data-inv-palette="slate"])
+  .nav:not(.nav--solid):not(.nav--open):not(.nav--rich)
+  .btn-outline:hover {
+  background: #1b2434;
+  color: #fff;
+}
+body:has(.page--investors[data-inv-palette="slate"])
+  .nav:not(.nav--solid):not(.nav--open):not(.nav--rich)
+  .nav-toggle
+  span {
+  background: #1b2434;
+}
+.inv-palette {
+  bottom: 64px;
+}
+@media (max-width: 560px) {
+  .inv-palette {
+    bottom: 58px;
+  }
+}
+
+/* INVESTORS HERO PICTURE BRIGHTNESS (1 = unchanged) */
+.page--investors {
+  --inv-img-blue: 1;
+  --inv-img-slate: 1;
+  --inv-img: var(--inv-img-blue);
+}
+.page--investors[data-inv-palette="slate"] {
+  --inv-img: var(--inv-img-slate);
+}
 .page--investors .investors-scene .page-photo,
-.page--investors .investors-scene .inv-arc-photo { filter: brightness(var(--inv-img)); }
+.page--investors .investors-scene .inv-arc-photo {
+  filter: brightness(var(--inv-img));
+}
 
-/* ---------- INVESTORS STEPS HERO (2026-12-10) ----------
-   Third look on the Hero switch ("Steps"): her stair-step concrete facade, sitting on the right and fading softly
-   into the hero colour on the left. Blue: a whitish see-through layer (investors-steps-blue.*);
-   Slate: toned weathered steel to mist blue (investors-steps-slate.*). Brightness: --inv-img-blue / --inv-img-slate above. */
-.page--investors[data-inv-look="steps"] .investors-scene .page-photo { object-position: right center; }
-.inv-look-swatch--steps { background: repeating-linear-gradient(135deg, var(--inv-hero-bg, #1C4587) 0 3px, #ffffff 3px 5px); }
+/* INVESTORS STEPS HERO */
+.page--investors[data-inv-look="steps"] .investors-scene .page-photo {
+  object-position: right center;
+}
+.inv-look-swatch--steps {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--inv-hero-bg, #1c4587) 0 3px,
+    #ffffff 3px 5px
+  );
+}
 
-/* ---------- INVESTORS PILLARS HERO (2026-12-10) ----------
-   Fourth look on the Hero switch ("Pillars"): her grayscale pillar overlay, on the right, fading into the hero colour.
-   Blue: whitish see-through (investors-pillars-blue.*); Slate: toned weathered steel to mist blue (investors-pillars-slate.*). */
-.page--investors[data-inv-look="pillars"] .investors-scene .page-photo { object-position: right center; }
-.inv-look-swatch--pillars { background: repeating-linear-gradient(90deg, var(--inv-hero-bg, #1C4587) 0 3px, #ffffff 3px 6px); }
+/* INVESTORS PILLARS HERO */
+.page--investors[data-inv-look="pillars"] .investors-scene .page-photo {
+  object-position: right center;
+}
+.inv-look-swatch--pillars {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--inv-hero-bg, #1c4587) 0 3px,
+    #ffffff 3px 6px
+  );
+}

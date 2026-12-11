@@ -1,4 +1,4 @@
-// Slow-drifting orange and gold glows behind the whole site.
+// Background glows
 export default function Ambient() {
   return (
     <div className="ambient" aria-hidden="true">

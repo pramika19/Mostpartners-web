@@ -2,11 +2,15 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App.jsx'
+// order matters for the cascade
 import './styles/global.css'
-// page-only styles, kept in this order after the shared file
+import './styles/home.css'
 import './styles/companies.css'
 import './styles/investors.css'
 import './styles/founders.css'
+import './styles/founders-rich.css'
+import './styles/companies-rich.css'
+import './styles/investors-rich.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

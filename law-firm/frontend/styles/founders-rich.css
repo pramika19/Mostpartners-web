@@ -1,0 +1,66 @@
+/* FOUNDERS RICH GRADIENT HERO (html[data-hero-bg="rich"] only) */
+html[data-hero-bg="rich"] .page--founders {
+  /* Dark base */
+  --fo-rich-base: linear-gradient(
+    180deg,
+    #07090f 0%,
+    #0f0e17 35%,
+    #1c1820 62%,
+    #261c1f 100%
+  );
+  /* Ambient light */
+  --fo-rich-ambient: radial-gradient(
+    1100px 560px at 84% 44%,
+    rgba(255, 97, 44, 0.14),
+    transparent 72%
+  );
+  /* Local glow */
+  --fo-rich-glow: radial-gradient(
+    ellipse 30% 38% at 80% 42%,
+    rgba(255, 168, 110, 0.36),
+    rgba(255, 97, 44, 0.14) 56%,
+    transparent
+  );
+  --fo-rich-tone: radial-gradient(
+    ellipse 70% 80% at 78% 40%,
+    rgba(101, 67, 51, 0.3),
+    transparent 70%
+  );
+  /* Overlay blend */
+  --fo-rich-arch-opacity: 0.5;
+  --fo-rich-arch-blend: soft-light;
+}
+html[data-hero-bg="rich"] .page--founders .founder-scene {
+  background-color: #07090f;
+  background-image:
+    var(--fo-rich-glow), var(--fo-rich-tone), var(--fo-rich-ambient),
+    var(--fo-rich-base);
+  isolation: isolate;
+}
+html[data-hero-bg="rich"] .page--founders .founder-scene .page-photo {
+  opacity: var(--fo-rich-arch-opacity);
+  mix-blend-mode: var(--fo-rich-arch-blend);
+  filter: grayscale(1);
+}
+/* Light hero text */
+html[data-hero-bg="rich"] .page--founders .page-hero .page-title {
+  color: #f0ebe9;
+}
+html[data-hero-bg="rich"] .page--founders .page-hero .page-title .grad-text,
+html[data-hero-bg="rich"] .page--founders .page-hero .eyebrow {
+  color: #ffa86e;
+}
+html[data-hero-bg="rich"] .page--founders .page-hero .hero-sub {
+  color: rgba(240, 235, 233, 0.8);
+}
+/* Menu */
+html[data-hero-bg="rich"] body:has(.page--founders) .nav-group a.active {
+  color: var(--seg-founders);
+}
+/* Navy mountain and band */
+html[data-hero-bg="rich"] .page--founders .c-ridge-fill {
+  fill: #080f1c;
+}
+html[data-hero-bg="rich"] .page--founders .inv-intro--founders {
+  background: #080f1c;
+}

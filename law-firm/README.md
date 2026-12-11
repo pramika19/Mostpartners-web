@@ -7,25 +7,21 @@ React + Vite site. Run `npm install`, then `npm run dev` (local) or `npm run bui
 ```
 frontend/
 ├── index.html            page shell, fonts
-├── main.jsx              starts React
-├── App.jsx               routes: / , /about , /founders , /companies , /investors
-├── styles/global.css     all styling (sections are labelled with comments)
-├── hooks/                small helpers: scroll reveal, parallax
+├── main.jsx              starts React, loads the stylesheets (order matters)
+├── App.jsx               routes: / , /founders , /companies , /investors , /contact (/about redirects home)
+├── pages/                one file per page, with its copy and page-only sections
+│   ├── Home.jsx
+│   ├── Founders.jsx
+│   ├── Companies.jsx
+│   ├── Investors.jsx
+│   └── Contact.jsx
 ├── components/
-│   ├── layout/           on every page: Navbar, Footer, Logo, ScrollRail, Ambient glow, ScrollManager
-│   └── shared/           used by several pages: PageHero, PageScene, Expertise, Timeline,
-│                         GrowTogether (the "Want to grow together?" footer), Architecture, ArchBackdrop
-├── pages/
-│   ├── home/             Home page: Hero (+ CountUp stats), WhoWeAre, ThreeRoutes, TeamsMarquee
-│   ├── about/            About page: About, TeamGrid, team.js (team members)
-│   └── explore/          Founders, Companies and Investors pages (one template)
-│       ├── RoutePage.jsx     the template all three use
-│       ├── routes.js         the text for each of the three pages
-│       ├── Achieve.jsx, HowWeWork.jsx   sections shared by the three
-│       ├── founders/     FounderScene (hero line), AchieveTimeline, OrangeArchitecture
-│       ├── companies/    CityBackdrop, BuildingConstruct
-│       └── investors/    InvestorScene (deal line), DealFlow
-└── public/images/        photos and icons
+│   ├── layout/           on every page: Navbar, Footer, Logo, ScrollRail, Ambient, ScrollManager
+│   └── shared/           used by several pages: PageHero, IntroBand, CompaniesRidge (hero mountain),
+│                         CompaniesHow, GrowTogether, Timeline, SceneImage, ChoicePill
+├── hooks/                scroll reveal, parallax, scroll motion, remembered design switches
+├── styles/               global.css, then companies.css, investors.css, founders.css and the *-rich.css files
+└── public/images/        photos (.avif, each with a -1100 phone size), overlays (.webp) and icons
 ```
 
-To change the words on Founders, Companies or Investors, edit `pages/explore/routes.js`.
+`design-assets/` holds the original pictures the hero overlays were made from; the site does not load them.

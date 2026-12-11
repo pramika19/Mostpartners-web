@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 
-// Starts each page at the top, or at the section named in the link (e.g. /#expertise)
+// Scroll to to or to the #hash section on navigation
 export default function ScrollManager() {
   const { pathname, hash } = useLocation()
   const previousPath = useRef(null)

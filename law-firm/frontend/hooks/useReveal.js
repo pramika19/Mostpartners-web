@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
-// Fades elements marked with data-reveal into view as they scroll in.
+// Reveal [data-reveal] elements on scroll
 export default function useReveal() {
   const { pathname } = useLocation()
 
@@ -15,7 +15,7 @@ export default function useReveal() {
         target.classList.add('is-visible')
         observer.unobserve(target)
 
-        // Cards switch to their hover transitions after the entrance.
+        // cards switch to hover transitions after the entrance
         if (target.matches('.route-card, .expertise-box')) {
           timers.set(target, setTimeout(() => {
             target.classList.add('reveal-done')

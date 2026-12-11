@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 
-// A thin rail on the right edge: an orange dot travels down it as you scroll,
-// and each section's marker lights up once you reach it.
+// Scroll progress rail with section markers
 export default function ScrollRail() {
   const { pathname } = useLocation()
   const [progress, setProgress] = useState(0)

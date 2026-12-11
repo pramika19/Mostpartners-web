@@ -1,0 +1,101 @@
+/* COMPANIES RICH GRADIENT HERO (html[data-hero-bg="rich"] only) */
+html[data-hero-bg="rich"] .page--companies {
+  /* Smoked bronze: #090D18, #23202A, #3E2C27, #966B47, #C69A72 */
+  --co-rich-base: linear-gradient(
+    135deg,
+    #090d18 0%,
+    #171923 35%,
+    #23202a 65%,
+    #3e2c27 100%
+  );
+  --co-rich-ambient: radial-gradient(
+    1100px 560px at 84% 44%,
+    rgba(150, 107, 71, 0.22),
+    transparent 72%
+  );
+  --co-rich-tone: radial-gradient(
+    ellipse at 75% 65%,
+    rgba(150, 107, 71, 0.18) 0%,
+    transparent 75%
+  );
+  --co-rich-glow: radial-gradient(
+    ellipse at 82% 42%,
+    rgba(198, 154, 114, 0.3) 0%,
+    rgba(150, 107, 71, 0.2) 32%,
+    transparent 70%
+  );
+  /* Highlight */
+  --co-rich-spot: radial-gradient(
+    ellipse 26% 34% at 80% 42%,
+    rgba(198, 154, 114, 0.2),
+    transparent 70%
+  );
+  --co-rich-arch-opacity: 0.5;
+  --co-rich-arch-blend: soft-light;
+}
+html[data-hero-bg="rich"] .page--companies .companies-scene {
+  background-color: #090d18;
+  background-image:
+    var(--co-rich-spot), var(--co-rich-glow), var(--co-rich-tone),
+    var(--co-rich-ambient), var(--co-rich-base);
+  isolation: isolate;
+}
+html[data-hero-bg="rich"] .page--companies .companies-scene .page-photo {
+  opacity: var(--co-rich-arch-opacity);
+  mix-blend-mode: var(--co-rich-arch-blend);
+  filter: grayscale(1);
+}
+/* Text wash */
+html[data-hero-bg="rich"] .page--companies .page-hero {
+  --co-hero-bg: #222127;
+}
+/* Light hero text */
+html[data-hero-bg="rich"] .page--companies .page-hero .page-title {
+  color: #f0ebe9;
+}
+html[data-hero-bg="rich"] .page--companies .page-hero .hero-sub {
+  color: rgba(240, 235, 233, 0.8);
+}
+html[data-hero-bg="rich"] .page--companies .page-hero .eyebrow {
+  color: #c5a78c;
+}
+html[data-hero-bg="rich"] .page--companies .page-hero .grad-text {
+  color: #dfc3a8;
+}
+html[data-hero-bg="rich"]
+  .page--companies
+  .page-hero
+  .hero-actions
+  .btn:not(.btn-outline) {
+  background: #dfc3a8;
+  border-color: #dfc3a8;
+  color: #1b1b22;
+}
+html[data-hero-bg="rich"]
+  .page--companies
+  .page-hero
+  .hero-actions
+  .btn:not(.btn-outline):hover {
+  background: #f0ebe9;
+  border-color: #f0ebe9;
+}
+/* Grayscale overlay copies for Tan and Grey */
+.companies-scene .page-photo--rich {
+  display: none;
+}
+html[data-hero-bg="rich"] .page--companies .companies-scene .page-photo--rich {
+  display: block;
+}
+html[data-hero-bg="rich"]
+  .page--companies
+  .companies-scene:has(.page-photo--rich)
+  .page-photo:not(.page-photo--rich) {
+  display: none;
+}
+/* Navy mountain and band */
+html[data-hero-bg="rich"] .page--companies .c-ridge-fill {
+  fill: #080f1c;
+}
+html[data-hero-bg="rich"] .page--companies .inv-intro--companies {
+  background: #080f1c;
+}

@@ -1,0 +1,129 @@
+/* INVESTORS RICH GRADIENT HERO (html[data-hero-bg="rich"] only) */
+html[data-hero-bg="rich"] .page--investors {
+  /* Deep sapphire: #070D19, #101D35, #192D4B, #285AA0, #587FB4 */
+  --inv-rich-base: linear-gradient(
+    135deg,
+    #070d19 0%,
+    #0c1424 35%,
+    #101d35 65%,
+    #192d4b 100%
+  );
+  --inv-rich-ambient: radial-gradient(
+    1100px 560px at 84% 44%,
+    rgba(40, 90, 160, 0.2),
+    transparent 72%
+  );
+  --inv-rich-tone: radial-gradient(
+    ellipse at 90% 65%,
+    rgba(40, 90, 160, 0.2) 0%,
+    transparent 75%
+  );
+  --inv-rich-glow: radial-gradient(
+    ellipse at 82% 42%,
+    rgba(88, 127, 180, 0.3) 0%,
+    rgba(40, 90, 160, 0.25) 35%,
+    transparent 72%
+  );
+  /* Highlight */
+  --inv-rich-spot: radial-gradient(
+    ellipse 26% 34% at 80% 42%,
+    rgba(88, 127, 180, 0.22),
+    transparent 70%
+  );
+  --inv-rich-arch-opacity: 0.5;
+  --inv-rich-arch-blend: soft-light;
+}
+html[data-hero-bg="rich"] .page--investors .investors-scene {
+  background-color: #070d19;
+  background-image:
+    var(--inv-rich-spot), var(--inv-rich-glow), var(--inv-rich-tone),
+    var(--inv-rich-ambient), var(--inv-rich-base);
+  isolation: isolate;
+}
+html[data-hero-bg="rich"] .page--investors .investors-scene .page-photo {
+  opacity: var(--inv-rich-arch-opacity);
+  mix-blend-mode: var(--inv-rich-arch-blend);
+  filter: grayscale(1);
+}
+/* Arc */
+html[data-hero-bg="rich"] .page--investors .investors-scene .inv-arc {
+  opacity: var(--inv-rich-arch-opacity);
+  mix-blend-mode: var(--inv-rich-arch-blend);
+}
+html[data-hero-bg="rich"] .page--investors .investors-scene .inv-arc-photo {
+  filter: grayscale(1);
+}
+/* Grayscale overlay copy for Pillars */
+.investors-scene .page-photo--rich {
+  display: none;
+}
+html[data-hero-bg="rich"] .page--investors .investors-scene .page-photo--rich {
+  display: block;
+}
+html[data-hero-bg="rich"]
+  .page--investors
+  .investors-scene:has(.page-photo--rich)
+  .page-photo:not(.page-photo--rich) {
+  display: none;
+}
+html[data-hero-bg="rich"] .page--investors[data-inv-look="pillars"] {
+  --inv-rich-arch-opacity: 0.72;
+}
+html[data-hero-bg="rich"] .page--investors[data-inv-look="arc"] {
+  --inv-rich-arch-opacity: 0.8;
+}
+/* Slate uses the light text in Rich */
+html[data-hero-bg="rich"] .page--investors .page-hero {
+  --inv-slate-bg: #101827;
+}
+html[data-hero-bg="rich"]
+  .page--investors[data-inv-palette="slate"]
+  .page-hero-scene::before {
+  display: block;
+}
+html[data-hero-bg="rich"]
+  .page--investors[data-inv-palette="slate"]
+  .page-hero
+  .page-title {
+  color: #f0ebe9;
+}
+html[data-hero-bg="rich"]
+  .page--investors[data-inv-palette="slate"]
+  .page-hero
+  .page-title
+  .grad-text {
+  color: var(--trail);
+}
+html[data-hero-bg="rich"]
+  .page--investors[data-inv-palette="slate"]
+  .page-hero
+  .hero-sub {
+  color: rgba(232, 226, 214, 0.82);
+}
+html[data-hero-bg="rich"]
+  .page--investors[data-inv-palette="slate"]
+  .page-hero
+  .eyebrow {
+  color: var(--seg-investors);
+}
+html[data-hero-bg="rich"]
+  .page--investors[data-inv-palette="slate"]
+  .page-hero
+  .btn-solid {
+  background: #f0ebe9;
+  color: #426ad6;
+}
+html[data-hero-bg="rich"]
+  .page--investors[data-inv-palette="slate"]
+  .page-hero
+  .btn-solid:hover {
+  background: var(--inv-champ);
+  color: #080b13;
+}
+/* Navy mountain and band */
+html[data-hero-bg="rich"] .page--investors .c-ridge-fill {
+  fill: #080f1c;
+}
+html[data-hero-bg="rich"] .page--investors .inv-intro--investors {
+  background: #080f1c;
+}

@@ -1,30 +1,38 @@
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { useLayoutEffect } from 'react'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Navbar from './components/layout/Navbar.jsx'
 import Footer from './components/layout/Footer.jsx'
 import Ambient from './components/layout/Ambient.jsx'
 import ScrollManager from './components/layout/ScrollManager.jsx'
 import ScrollRail from './components/layout/ScrollRail.jsx'
 import useReveal from './hooks/useReveal.js'
-import Home from './pages/home/Home.jsx'
-import RoutePage from './pages/explore/RoutePage.jsx'
-import Contact from './pages/contact/Contact.jsx'
+import Home from './pages/Home.jsx'
+import Founders from './pages/Founders.jsx'
+import Companies from './pages/Companies.jsx'
+import Investors from './pages/Investors.jsx'
+import Contact from './pages/Contact.jsx'
 
 export default function App() {
   useReveal()
+  // Home has its own stylesheet (home.css, scoped to html.is-home), progress bar and backdrop
+  const onHome = useLocation().pathname === '/'
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle('is-home', onHome)
+  }, [onHome])
 
   return (
     <>
       <ScrollManager />
-      <Ambient />
-      <ScrollRail />
+      {!onHome && <Ambient />}
+      {!onHome && <ScrollRail />}
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
-        {/* the About page was taken off the site on 2026-11-03; old links land on the home page */}
+        {/* old About links */}
         <Route path="/about" element={<Navigate to="/" replace />} />
-        <Route path="/founders" element={<RoutePage route="founders" />} />
-        <Route path="/companies" element={<RoutePage route="companies" />} />
-        <Route path="/investors" element={<RoutePage route="investors" />} />
+        <Route path="/founders" element={<Founders />} />
+        <Route path="/companies" element={<Companies />} />
+        <Route path="/investors" element={<Investors />} />
         <Route path="/contact" element={<Contact />} />
       </Routes>
       <Footer />
