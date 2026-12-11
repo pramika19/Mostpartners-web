@@ -6634,3 +6634,44 @@ html.is-home body {
     --ridge-lift: clamp(90px, 30vw, 150px);
   }
 }
+
+/* Phone hero: the glows sit still and faint over the portrait picture */
+@media (max-width: 767px) and (orientation: portrait) {
+  .is-home .hero-glow__sun {
+    animation: none;
+    opacity: 0.18;
+    transform: none;
+  }
+  .is-home .hero-glow__haze {
+    animation: none;
+    opacity: 0.12;
+    transform: none;
+  }
+  .is-home .hero-climbers-sun {
+    animation: none;
+    opacity: 0.28;
+    transform: none;
+  }
+}
+
+/* Phone footer: text and button stack lower than on desktop, below where the
+   dark wash fades and right over the photo's bright horizon, so the wash
+   stays deep further down and lifts just above the hikers */
+@media (max-width: 767px) {
+  .is-home .aud-grow > .footer-ridge .footer-ridge__bg {
+    filter: saturate(0.85) contrast(1.06) brightness(0.84);
+  }
+  .is-home .aud-grow > .footer-ridge::before {
+    background: linear-gradient(
+      180deg,
+      var(--navy-deep) 0%,
+      rgba(8, 11, 19, 0.94) 14%,
+      rgba(8, 11, 19, 0.84) 32%,
+      rgba(8, 11, 19, 0.72) 50%,
+      rgba(8, 11, 19, 0.56) 62%,
+      rgba(8, 11, 19, 0.3) 72%,
+      rgba(8, 11, 19, 0.08) 80%,
+      transparent 86%
+    );
+  }
+}
