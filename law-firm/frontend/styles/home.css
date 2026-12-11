@@ -6136,14 +6136,10 @@ html.is-home[data-excta="most"] .home-expertise__next-a {
   color: #f0ebe9;
 }
 
-/* Hero stats centred under their dropping lines (homeMotion sets --stat-shift) */
 .is-home .hero-stat {
   translate: var(--stat-shift, 0) 0;
 }
 
-/* The shared body rule (overflow-x: hidden) turns body into a scroll box,
-   which stops the Three Routes cards from staying in place while they open.
-   Home clips sideways overflow on html instead, like the reference. */
 html.is-home body {
   overflow-x: visible;
 }
@@ -6573,11 +6569,9 @@ html.is-home body {
   }
 }
 
-/* Phone hero: the portrait mountain picture fills the hero behind the text,
-   its mountains meeting the ridge, hikers and trail as on desktop */
+
 @media (max-width: 767px) and (orientation: portrait) {
-  /* the ridge sits higher than the bottom of the first screen; the gap
-     above the old ridge was sized for the earlier photo */
+  /* the ridge sits higher than the bottom of the first screen */
   .is-home .h-hero {
     --ridge-gap: clamp(40px, 14vw, 72px);
     grid-template-rows:
@@ -6616,8 +6610,7 @@ html.is-home body {
   }
 }
 
-/* Phone footer: the mountain photo is cropped like the web footer (its lower
-   slopes, not the bright sky over the horizon) */
+/* Phone footer*/
 @media (max-width: 767px) {
   .is-home .aud-grow > .footer-ridge .footer-ridge__bg {
     top: auto;
@@ -6654,9 +6647,6 @@ html.is-home body {
   }
 }
 
-/* Phone footer: text and button stack lower than on desktop, below where the
-   dark wash fades and right over the photo's bright horizon, so the wash
-   stays deep further down and lifts just above the hikers */
 @media (max-width: 767px) {
   .is-home .aud-grow > .footer-ridge .footer-ridge__bg {
     filter: saturate(0.85) contrast(1.06) brightness(0.84);
