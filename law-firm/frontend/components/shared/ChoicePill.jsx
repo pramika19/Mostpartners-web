@@ -1,4 +1,4 @@
-// Design switch pill (Companies and Investors heroes)
+// Design switch pill
 export default function ChoicePill({ className, label, aria, options, value, onChange }) {
   return (
     <div className={`inv-tone ${className}`} role="radiogroup" aria-label={aria}>

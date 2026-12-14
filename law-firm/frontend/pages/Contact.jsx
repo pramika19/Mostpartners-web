@@ -1,12 +1,19 @@
 import { useState } from 'react'
 import SceneImage from '../components/shared/SceneImage.jsx'
 import GrowTogether from '../components/shared/GrowTogether.jsx'
+import ChoicePill from '../components/shared/ChoicePill.jsx'
+import useStoredChoice from '../hooks/useStoredChoice.js'
 
 const EMAIL = 'bemost@mostpartners.com'
 const ROLES = ['Founder', 'Company', 'Investor', 'Other']
+const FORM_LAYOUTS = [
+  { id: 'borderless', label: 'Borderless' },
+  { id: 'card', label: 'Card' },
+]
 
 export default function Contact() {
   const [role, setRole] = useState('Founder')
+  const [formLayout, setFormLayout] = useStoredChoice('contact-form', FORM_LAYOUTS.map((o) => o.id), 'borderless')
   const [form, setForm] = useState({ name: '', email: '', company: '', message: '' })
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
 
@@ -42,7 +49,7 @@ export default function Contact() {
         </a>
       </section>
 
-      <section className="ct-form-section" id="ct-form">
+      <section className="ct-form-section" id="ct-form" data-layout={formLayout}>
         <div className="container ct-form-grid">
           <div className="ct-form-head" data-reveal>
             <p className="eyebrow">— Get in touch —</p>
@@ -72,7 +79,7 @@ export default function Contact() {
             <fieldset className="ct-roles">
               <legend className="ct-label">I am a</legend>
               {ROLES.map((r) => (
-                <button type="button" key={r} className={`ct-chip ${role === r ? 'is-on' : ''}`} aria-pressed={role === r} onClick={() => setRole(r)}>{r}</button>
+                <button type="button" key={r} className={`ct-chip ct-chip--${r.toLowerCase()} ${role === r ? 'is-on' : ''}`} aria-pressed={role === r} onClick={() => setRole(r)}>{r}</button>
               ))}
             </fieldset>
             <div className="ct-row">
@@ -85,6 +92,10 @@ export default function Contact() {
           </form>
         </div>
       </section>
+
+      <div className="aud-looks">
+        <ChoicePill className="aud-layout" label="Form" aria="Contact form layout" options={FORM_LAYOUTS} value={formLayout} onChange={setFormLayout} />
+      </div>
 
       {/* button jumps back to the form */}
       <GrowTogether

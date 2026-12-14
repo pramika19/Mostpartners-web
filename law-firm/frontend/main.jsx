@@ -2,15 +2,12 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App.jsx'
-// order matters for the cascade
+// Stylesheet order matters
 import './styles/global.css'
 import './styles/home.css'
-import './styles/companies.css'
-import './styles/investors.css'
-import './styles/founders.css'
-import './styles/founders-rich.css'
-import './styles/companies-rich.css'
-import './styles/investors-rich.css'
+import './styles/audience.css'
+import './styles/audience-rich.css'
+import './styles/audience-sections.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

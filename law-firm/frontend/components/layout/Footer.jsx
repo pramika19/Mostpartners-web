@@ -2,7 +2,8 @@ import { Link, useLocation } from 'react-router-dom'
 import Logo, { LogoMark } from './Logo.jsx'
 
 export default function Footer() {
-  if (useLocation().pathname === '/') return <HomeFooter />
+  const path = useLocation().pathname
+  if (['/', '/founders', '/companies', '/investors'].includes(path)) return <HomeFooter />
 
   return (
     <footer className="footer">
@@ -31,7 +32,7 @@ export default function Footer() {
   )
 }
 
-// Home footer
+// Footer of Home and the audience pages
 function HomeFooter() {
   return (
     <footer className="site-footer">

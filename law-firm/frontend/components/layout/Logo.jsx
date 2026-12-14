@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 
-// MOST Partners wordmark (original geometry, viewBox 0 0 160 58); colour follows CSS `color`
+// MOST Partners wordmark
 export function LogoMark({ className = 'logo-svg', title = 'MOST Partners' }) {
   return (
     <svg className={className} viewBox="0 0 160 58" fill="currentColor" role="img" aria-label={title}>

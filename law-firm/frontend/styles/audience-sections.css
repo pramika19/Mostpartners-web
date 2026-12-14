@@ -1,0 +1,540 @@
+/* Audience sections: What We Help You Achieve and How We Work layouts */
+/* Section colours (--as-*): Original, then Rich */
+html.is-founders body.page--founders {
+  --as-ink: #1c1419;
+  --as-copy: rgba(28, 20, 25, 0.76);
+  --as-muted: rgba(28, 20, 25, 0.5);
+  --as-accent: #c46b35;
+  --as-accent-rgb: 196, 107, 53;
+  --as-glow-rgb: 224, 132, 75;
+  --as-glow-a: 0.26;
+  --as-rule: rgba(28, 20, 25, 0.12);
+  --as-tint-a: 0.06;
+  --as-veil-rgb: 255, 255, 255;
+  --as-veil-a: 0.42;
+}
+html.is-companies body.page--companies {
+  --as-ink: #1c1419;
+  --as-copy: rgba(28, 20, 25, 0.76);
+  --as-muted: rgba(28, 20, 25, 0.5);
+  --as-accent: #8f6446;
+  --as-accent-rgb: 143, 100, 70;
+  --as-glow-rgb: 180, 139, 103;
+  --as-glow-a: 0.3;
+  --as-rule: rgba(28, 20, 25, 0.12);
+  --as-tint-a: 0.07;
+  --as-veil-rgb: 255, 255, 255;
+  --as-veil-a: 0.42;
+}
+/* Companies Grey waves */
+html.is-companies:not([data-hero-bg="rich"])
+  body.page--companies:has(main[data-look="waves"]) {
+  --as-ink: #1d1f24;
+  --as-copy: rgba(29, 31, 36, 0.76);
+  --as-muted: rgba(29, 31, 36, 0.5);
+  --as-accent: #4f5462;
+  --as-accent-rgb: 79, 84, 98;
+  --as-glow-rgb: 110, 116, 130;
+  --as-glow-a: 0.36;
+  --as-rule: rgba(29, 31, 36, 0.14);
+  --as-tint-a: 0.085;
+}
+html.is-investors body.page--investors {
+  --as-ink: #141a26;
+  --as-copy: rgba(20, 26, 38, 0.76);
+  --as-muted: rgba(20, 26, 38, 0.5);
+  --as-accent: #2f5f9e;
+  --as-accent-rgb: 47, 95, 158;
+  --as-glow-rgb: 114, 157, 202;
+  --as-glow-a: 0.3;
+  --as-rule: rgba(20, 26, 38, 0.12);
+  --as-tint-a: 0.06;
+  --as-veil-rgb: 255, 255, 255;
+  --as-veil-a: 0.42;
+}
+/* Rich Gradient */
+html:is(.is-founders, .is-companies, .is-investors)[data-hero-bg="rich"]
+  body:is(.page--founders, .page--companies, .page--investors) {
+  --as-ink: #f4ece7;
+  --as-copy: rgba(226, 222, 220, 0.78);
+  --as-muted: rgba(226, 222, 220, 0.5);
+  --as-rule: rgba(240, 235, 233, 0.11);
+  --as-tint-a: 0.075;
+  --as-veil-rgb: 8, 13, 24;
+  --as-veil-a: 0.5;
+}
+html.is-founders[data-hero-bg="rich"] body.page--founders {
+  --as-accent: #ffa86e;
+  --as-accent-rgb: 255, 168, 110;
+  --as-glow-rgb: 255, 97, 44;
+  --as-glow-a: 0.2;
+}
+html.is-companies[data-hero-bg="rich"] body.page--companies {
+  --as-accent: #c69a72;
+  --as-accent-rgb: 198, 154, 114;
+  --as-glow-rgb: 161, 124, 96;
+  --as-glow-a: 0.28;
+}
+html.is-investors[data-hero-bg="rich"] body.page--investors {
+  --as-accent: #91b8e2;
+  --as-accent-rgb: 145, 184, 226;
+  --as-glow-rgb: 82, 121, 173;
+  --as-glow-a: 0.3;
+}
+/* What We Help You Achieve: Matrix */
+.aud-help[data-layout="matrix"] {
+  overflow-x: clip;
+}
+ul.aom {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 22px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Matrix glow */
+.aom::before {
+  content: "";
+  position: absolute;
+  inset: -14% -6%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      55% 70% at 22% 35%,
+      rgba(var(--as-glow-rgb), calc(var(--as-glow-a) * 0.55)),
+      transparent 72%
+    ),
+    radial-gradient(
+      50% 65% at 82% 72%,
+      rgba(var(--as-glow-rgb), calc(var(--as-glow-a) * 0.4)),
+      transparent 72%
+    );
+}
+.aom__item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  padding: clamp(18px, 2vw, 28px);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: rgba(var(--as-accent-rgb), var(--as-tint-a));
+  transition: background-color 300ms ease;
+}
+.aom__item::before {
+  content: "";
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--as-accent);
+}
+.aom__item:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  background: rgba(var(--as-accent-rgb), calc(var(--as-tint-a) * 1.5));
+}
+.aom__item:hover {
+  background: rgba(var(--as-accent-rgb), calc(var(--as-tint-a) * 1.85));
+}
+.aom__item p {
+  margin: 0;
+  color: color-mix(in srgb, var(--as-ink) 86%, transparent);
+  font:
+    400 var(--fs-body, 16px) / var(--lh-body, 1.6) "Outfit",
+    "Outfit Fallback",
+    system-ui,
+    sans-serif;
+  text-wrap: pretty;
+}
+@media (max-width: 767px) {
+  ul.aom {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .aom__item {
+    padding: 18px 16px;
+  }
+  .aom__item:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aom__item {
+    transition:
+      background-color 300ms ease,
+      opacity 600ms ease calc(var(--aom-i) * 90ms),
+      translate 600ms ease calc(var(--aom-i) * 90ms);
+  }
+  .aom:not(.is-in) .aom__item {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+/* How We Work: Split */
+:root:is(.is-founders, .is-companies, .is-investors)
+  .aud-work[data-layout="split"] {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  column-gap: clamp(48px, 7vw, 120px);
+  overflow-x: clip;
+}
+:root:is(.is-founders, .is-companies, .is-investors)
+  .aud-work[data-layout="split"]
+  .aud-work__head {
+  margin: 0;
+}
+:root:is(.is-founders, .is-companies, .is-investors)
+  .aud-work[data-layout="split"]
+  .aud-work__title {
+  max-width: 11em;
+  color: var(--as-ink);
+}
+:root:is(.is-founders, .is-companies, .is-investors)
+  .aud-work[data-layout="split"]
+  .aud-work__head::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 1px;
+  margin-top: 24px;
+  background: var(--as-accent);
+}
+ol.aws {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Soft light behind the principles */
+.aws::before {
+  content: "";
+  position: absolute;
+  inset: -16% -10%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgba(var(--as-veil-rgb), var(--as-veil-a)),
+    rgba(var(--as-veil-rgb), calc(var(--as-veil-a) * 0.6)) 55%,
+    transparent
+  );
+}
+.aws__principle {
+  margin: 0;
+  padding: clamp(20px, 2.5vw, 36px) 0;
+  border-bottom: 1px solid rgba(var(--as-accent-rgb), 0.22);
+}
+.aws__principle:first-child {
+  padding-top: 0;
+}
+.aws__principle:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+h3.aws__name {
+  margin: 0 0 10px;
+  color: var(--as-ink);
+  font:
+    500 var(--fs-h4, 20px) / var(--lh-h4, 1.3) "Urbanist",
+    "Urbanist Fallback",
+    system-ui,
+    sans-serif;
+  letter-spacing: var(--ls-heading, 0);
+  text-wrap: balance;
+}
+p.aws__copy {
+  margin: 0;
+  color: var(--as-copy);
+  font:
+    400 var(--fs-small, 14px) / var(--lh-small, 1.6) "Outfit",
+    "Outfit Fallback",
+    system-ui,
+    sans-serif;
+  text-wrap: pretty;
+}
+@media (max-width: 767px) {
+  :root:is(.is-founders, .is-companies, .is-investors)
+    .aud-work[data-layout="split"] {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+  }
+  :root:is(.is-founders, .is-companies, .is-investors)
+    .aud-work[data-layout="split"]
+    .aud-work__head::after {
+    width: 48px;
+    margin-top: 18px;
+  }
+  .aws__principle {
+    padding: 22px 0;
+  }
+}
+/* Split reveal */
+@media (prefers-reduced-motion: no-preference) {
+  :root:is(.is-founders, .is-companies, .is-investors)
+    .aud-work[data-layout="split"]
+    .aud-work__head {
+    transition:
+      opacity 600ms ease,
+      translate 600ms ease;
+  }
+  :root:is(.is-founders, .is-companies, .is-investors)
+    .aud-work[data-layout="split"]:has(.aws:not(.is-in))
+    .aud-work__head {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  .aws__principle {
+    transition:
+      opacity 600ms ease calc(200ms + var(--aws-i) * 120ms),
+      translate 600ms ease calc(200ms + var(--aws-i) * 120ms);
+  }
+  .aws:not(.is-in) .aws__principle {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+/* What We Help You Achieve: Selector */
+.aos {
+  display: grid;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  gap: clamp(28px, 4vw, 72px);
+  align-items: stretch;
+}
+.aos .aos__index {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--as-rule);
+}
+.aos .aos__row {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--as-rule);
+}
+.aos__btn {
+  display: grid;
+  grid-template-columns: 2.6em minmax(0, 1fr) 1.2em;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin: 0;
+  padding: clamp(13px, 1.25vw, 17px) 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--as-ink);
+  font:
+    500 clamp(16px, 1.25vw, 19px) / 1.3 "Urbanist",
+    "Urbanist Fallback",
+    system-ui,
+    sans-serif;
+  letter-spacing: var(--ls-heading, 0);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 260ms ease,
+    box-shadow 260ms ease;
+}
+.aos__btn:hover {
+  background: rgba(var(--as-accent-rgb), 0.06);
+}
+.aos__btn:focus-visible {
+  outline: 2px solid var(--as-accent);
+  outline-offset: -2px;
+}
+.aos__row.is-active .aos__btn {
+  background: linear-gradient(
+    90deg,
+    rgba(var(--as-accent-rgb), 0.16),
+    rgba(var(--as-accent-rgb), 0.04)
+  );
+  box-shadow: inset 2px 0 0 var(--as-accent);
+}
+.aos__num {
+  color: var(--as-muted);
+  font:
+    500 var(--fs-small, 13px) / 1 "Outfit",
+    "Outfit Fallback",
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.08em;
+  transition: color 260ms ease;
+}
+.aos__mark {
+  justify-self: end;
+  color: var(--as-muted);
+  font:
+    400 18px / 1 "Outfit",
+    "Outfit Fallback",
+    system-ui,
+    sans-serif;
+  transition:
+    color 260ms ease,
+    transform 260ms ease;
+}
+.aos__mark::before {
+  content: "+";
+}
+.aos__row.is-active :is(.aos__num, .aos__mark) {
+  color: var(--as-accent);
+}
+.aos__row.is-active .aos__mark::before {
+  content: "\2192";
+}
+/* Selector detail panel */
+.aos__panel {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  padding: clamp(24px, 2.6vw, 44px);
+  border-top: 1px solid rgba(var(--as-accent-rgb), 0.35);
+  background:
+    radial-gradient(
+      ellipse 78% 72% at 86% 12%,
+      rgba(var(--as-glow-rgb), var(--as-glow-a)),
+      rgba(var(--as-glow-rgb), 0) 70%
+    ),
+    radial-gradient(
+      ellipse 60% 60% at 0% 100%,
+      rgba(var(--as-glow-rgb), calc(var(--as-glow-a) * 0.35)),
+      rgba(var(--as-glow-rgb), 0) 70%
+    ),
+    linear-gradient(180deg, rgba(var(--as-accent-rgb), 0.05), transparent 80%);
+}
+.aos__detail {
+  display: flex;
+  flex-direction: column;
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity 280ms ease,
+    transform 380ms ease,
+    visibility 0s linear 280ms;
+}
+.aos__detail.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 400ms ease 80ms,
+    transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1) 80ms,
+    visibility 0s;
+}
+.aos__eyebrow {
+  color: var(--as-accent);
+  font:
+    500 var(--fs-small, 13px) / 1.2 "Outfit",
+    "Outfit Fallback",
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.aos__title {
+  margin: auto 0 12px;
+  color: var(--as-ink);
+  font:
+    500 var(--fs-h3, 28px) / var(--lh-h3, 1.2) "Urbanist",
+    "Urbanist Fallback",
+    system-ui,
+    sans-serif;
+  letter-spacing: var(--ls-heading, 0);
+}
+.aos__text {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--as-copy);
+  font:
+    400 var(--fs-body, 16px) / var(--lh-body, 1.6) "Outfit",
+    "Outfit Fallback",
+    system-ui,
+    sans-serif;
+}
+.aos__drawer {
+  display: none;
+}
+/* Selector on phones: accordion */
+@media (max-width: 767px) {
+  .aos {
+    display: block;
+  }
+  .aos__panel {
+    display: none;
+  }
+  .aos__btn {
+    padding: 15px 6px;
+    font-size: 17px;
+  }
+  .aos__row.is-active .aos__mark::before {
+    content: "\2212";
+  }
+  .aos__drawer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 380ms ease;
+  }
+  .aos__row.is-active .aos__drawer {
+    grid-template-rows: 1fr;
+  }
+  .aos__drawer-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .aos__drawer .aos__text {
+    padding: 2px 6px 20px calc(2.6em + 20px);
+    opacity: 0;
+    transition: opacity 380ms ease;
+  }
+  .aos__row.is-active .aos__drawer .aos__text {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aos__detail,
+  .aos__detail.is-active {
+    transform: none;
+    transition: none;
+  }
+  .aos__drawer,
+  .aos__drawer .aos__text {
+    transition: none;
+  }
+}
+/* Design switch pills holder */
+.aud-looks {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.aud-looks .inv-tone {
+  position: static;
+}
+.inv-tone.aud-layout {
+  position: static;
+}
+.aud-layout .inv-tone-swatch {
+  display: none;
+}
+@media (max-width: 560px) {
+  .aud-looks {
+    left: 12px;
+    bottom: 12px;
+  }
+}

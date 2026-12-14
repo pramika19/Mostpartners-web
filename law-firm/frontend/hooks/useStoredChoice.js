@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-// Design switch remembered in this browser
+// Remembered design switch; unknown saved values fall back
 export default function useStoredChoice(key, options, fallback) {
   const [value, setValue] = useState(() => {
     try {

@@ -1,230 +1,185 @@
-import { useEffect, useRef, useState } from 'react'
-import PageHero from '../components/shared/PageHero.jsx'
-import IntroBand from '../components/shared/IntroBand.jsx'
-import CompaniesRidge from '../components/shared/CompaniesRidge.jsx'
-import Timeline from '../components/shared/Timeline.jsx'
-import GrowTogether from '../components/shared/GrowTogether.jsx'
+import { useEffect } from 'react'
+import { Link } from 'react-router-dom'
+import startAudienceMotion from '../hooks/audienceMotion.js'
+import GrowthJourney, { growthLine } from '../components/shared/GrowthJourney.jsx'
+import useStoredChoice from '../hooks/useStoredChoice.js'
+import OutcomeSelector from '../components/shared/OutcomeSelector.jsx'
+import OutcomeMatrix from '../components/shared/OutcomeMatrix.jsx'
+import WorkSplit from '../components/shared/WorkSplit.jsx'
+import LayoutPills, { ACHIEVE_IDS, WORK_IDS } from '../components/shared/LayoutPills.jsx'
+import useInView from '../hooks/useInView.js'
 
-// Page copy
-const PAGE = {
-  eyebrow: 'For founders',
-  title: ['Legal support that', 'grows with your business.'],
-  sub: 'From the first line of your shareholder agreement to your Series A and beyond, we stay beside you at every stage of the climb.',
-  intro: {
-    title: 'As a founder, your focus is on building your product, raising capital, and growing your team.',
-    text: 'From incorporation and founder agreements to funding rounds, hiring, and your first steps abroad, we help you lay the right legal foundations so you can move fast without costly mistakes.',
-  },
-  achieveIntro: 'The legal groundwork that lets you focus on building, raising and hiring.',
-  achieve: [
-    { title: 'Launch on solid ground', text: 'The right structure, cap table and founder agreements from day one.' },
-    { title: 'Raise with confidence', text: 'Term sheets, SAFEs and priced rounds negotiated on fair terms.' },
-    { title: 'Protect what you build', text: 'IP ownership, trademarks and confidentiality locked in early.' },
-    { title: 'Hire and keep talent', text: 'Employment contracts and option plans that motivate your team.' },
-    { title: 'Avoid costly mistakes', text: 'Clear advice before small issues become expensive ones.' },
-    { title: 'Scale across borders', text: 'Entity setup and compliance as you expand to new markets.' },
-  ],
-  how: [
-    { title: 'Discovery call', text: 'We learn your business, your goals and what keeps you up at night.' },
-    { title: 'Legal roadmap', text: 'A clear plan of what you need now, next, and at your next round.' },
-    { title: 'Fixed-scope packages', text: 'Predictable pricing for the milestones that matter most.' },
-    { title: 'On-call partner', text: 'Direct access to a partner when decisions can’t wait.' },
-    { title: 'Growing together', text: 'As you scale, our support scales with you, from seed to exit.' },
-  ],
+// Audience page; audienceMotion.js runs the motion
+
+const IMG = `${import.meta.env.BASE_URL}images/`
+const NB = '\u00a0' // non-breaking space
+
+// Pictures (CSS vars on main); the 1024 hero serves all widths for now
+const ART = {
+  '--pg-art': `url("${IMG}hero-founders-stairs-1024.webp")`,
+  '--pg-art-1024': `url("${IMG}hero-founders-stairs-1024.webp")`,
+  '--pg-grow-sky': `url("${IMG}grow-sky-founders.jpg")`,
+  '--pg-hww-light': `url("${IMG}hww-founders-arch-light.webp")`,
+  '--pg-hww-dark': `url("${IMG}hww-founders-arch-dark.webp")`,
 }
 
-// Hero: steps overlay on --fo-hero-bg (founders.css)
-function FounderScene() {
-  return (
-    <div className="page-scene founder-scene" aria-hidden="true">
-      <img className="page-photo" src={`${import.meta.env.BASE_URL}images/founders-steps-overlay.webp`}
-        width="2048" height="1144" loading="eager" fetchPriority="high" decoding="async" alt="" />
-    </div>
-  )
-}
-
-// Outcomes: horizontal timeline that fills as you scroll
-function AchieveTimeline({ intro, items }) {
-  const ref = useRef(null)
-  const [p, setP] = useState(0)
-
-  useEffect(() => {
-    let frame = 0
-    const update = () => {
-      const el = ref.current
-      if (!el) return
-      const r = el.getBoundingClientRect()
-      const vh = window.innerHeight
-      setP(Math.min(1, Math.max(0, (vh * 0.95 - r.top) / (vh * 0.75))))
-    }
-    const onScroll = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update) }
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-    }
-  }, [])
-
-  return (
-    <section className="section achieve achieve--timeline">
-      <div className="container">
-        <div className="section-head achieve-head">
-          <p className="eyebrow" data-reveal>— Outcomes —</p>
-          <h2 className="h-display" data-reveal style={{ '--d': '0.1s' }}>
-            What we help you <span className="grad-text">achieve</span>
-          </h2>
-          <p className="lead" data-reveal style={{ '--d': '0.2s' }}>{intro}</p>
-        </div>
-        <div className="htl" ref={ref} style={{ '--p': p }}>
-          <div className="htl-track" aria-hidden="true"><span className="htl-fill" /><span className="htl-head" /></div>
-          <ol className="htl-items">
-            {items.map((it, i) => (
-              <li key={it.title} className={`htl-item ${i % 2 ? 'is-below' : 'is-above'} ${p >= (i + 0.5) / items.length ? 'is-on' : ''}`}>
-                <span className="htl-dot" aria-hidden="true" />
-                <div className="htl-card">
-                  <span className="htl-num">{String(i + 1).padStart(2, '0')}</span>
-                  <h3>{it.title}</h3>
-                  <p>{it.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-// How we work
-function HowWeWork({ steps }) {
-  return (
-    <section className="section how">
-      <div className="container who-grid">
-        <div className="who-intro">
-          <p className="eyebrow" data-reveal>— Our process —</p>
-          <h2 className="h-display" data-reveal style={{ '--d': '0.1s' }}>
-            How we work with <span className="grad-text">founders</span>
-          </h2>
-          <p className="lead" data-reveal style={{ '--d': '0.2s' }}>
-            A clear, partner-led process, so you always know what happens next and why.
-          </p>
-        </div>
-        <Timeline items={steps} />
-      </div>
-    </section>
-  )
-}
-
-// Expertise: Venn diagram of Build, Protect and Grow
-const CIRCLES = [
-  { id: 'build', name: 'Build', cx: 215, cy: 230, lx: 215, ly: 38, anchor: 'middle' },
-  { id: 'protect', name: 'Protect', cx: 385, cy: 230, lx: 385, ly: 38, anchor: 'middle' },
-  { id: 'grow', name: 'Grow', cx: 300, cy: 375, lx: 300, ly: 582, anchor: 'middle' },
-]
-const R = 170
-
-const AREAS = [
-  { name: 'Idea', in: ['build'], x: 140, y: 200, text: 'Testing the concept, early structuring and the first legal steps' },
-  { name: 'Company', in: ['build', 'protect'], x: 300, y: 158, text: "Company formation, founders' agreements, cap table planning" },
-  { name: 'Contracts', in: ['protect'], x: 460, y: 200, text: 'Commercial agreements, terms and conditions, partnerships' },
-  { name: 'Team', in: ['build', 'grow'], x: 200, y: 336, text: 'Hiring, employment contracts, ESOP and incentive plans' },
-  { name: 'Exit', in: ['build', 'protect', 'grow'], x: 300, y: 276, text: 'M&A, secondary sales and getting ready for an exit' },
-  { name: 'IP', in: ['protect', 'grow'], x: 400, y: 336, text: 'Trademarks, IP assignment and protecting your technology' },
-  { name: 'Funding', in: ['grow'], x: 240, y: 460, text: 'Funding rounds, VC term sheets and investor documents' },
-  { name: 'Expansion', in: ['grow'], x: 360, y: 460, text: 'Entering new markets and cross-border structuring' },
+// What We Help You Achieve: label = Selector title, text = original copy
+const ACHIEVE = [
+  { label: 'Company formation', text: <>Choose the right legal structure and form your company {NB}correctly</> },
+  { label: 'Fundraising', text: <>Raise funding and negotiate fair, predictable {NB}terms</> },
+  { label: 'Commercial contracts', text: <>Sign clients, partners, and suppliers with well-built, balanced {NB}contracts</> },
+  { label: 'Hiring and talent', text: <>Hire and incentivise the right team (employment, contractors,{NB}ESOPs)</> },
+  { label: 'IP and technology', text: <>Protect your IP, technology, and {NB}product</> },
+  { label: 'International expansion', text: <>Expand into new markets and work with foreign {NB}partners</> },
+  { label: 'Strategic transactions', text: <>Prepare for exits, acquisitions, reorganisations and strategic {NB}transactions</> },
 ]
 
-const where = (a) => a.in.map((id) => CIRCLES.find((c) => c.id === id).name).join(' + ')
+// How We Work with Founders, in page order
+const WORK_STEPS = [
+  { name: 'Practical, business-ready guidance', copy: 'Clear, actionable, and free from unnecessary complexity.' },
+  { name: 'Deal-savvy support', copy: 'From lawyers who understand investors, term sheets, and deal dynamics.' },
+  { name: 'Consistent partnership', copy: 'We stay by your side as your company grows, evolves, and enters new stages.' },
+  { name: 'Cross-border expertise', copy: 'Supporting founders navigating the Polish, US, and UK markets, from fundraising to expansion.' },
+]
 
-function ExpertiseVenn() {
-  const [active, setActive] = useState(1)
-  const [list, setList] = useState(false)
-  const area = AREAS[active]
-  const step = (d) => setActive((i) => (i + d + AREAS.length) % AREAS.length)
+// Our Expertise, in page order
+const EXPERTISE_STEPS = [
+  { num: '01', copy: "Company formation, founders' agreements, cap table planning" },
+  { num: '02', copy: <>Funding rounds (<span className="nowrap">pre-seed</span>, seed, Series A, B, C and so on)</> },
+  { num: '03', copy: <>Commercial contracts and customer/<wbr />supplier agreements</> },
+  { num: '04', copy: 'Hiring documentation, contractor agreements, ESOPs' },
+  { num: '05', copy: 'IP strategy, licensing, technology agreements' },
+  { num: '06', copy: 'Cross-border expansion and subsidiaries' },
+  { num: '07', copy: 'M &A, exits, and due diligence support' },
+]
 
-  return (
-    <section className="section expertise expertise--venn" id="expertise">
-      <div className="container venn-wrap">
-        <div className="venn-intro" data-reveal>
-          <p className="eyebrow">— What we do —</p>
-          <h2 className="h-display">Our <span className="grad-text">Expertise</span></h2>
-          <p className="lead">
-            Whether you are forming your first company, hiring talent, protecting IP, raising capital,
-            acquiring a business, or building partnerships, we help build the legal foundations that
-            support your strategy.
-          </p>
-        </div>
-
-        <div className="venn-side">
-          <div className="venn-detail" data-hidden={list} aria-live="polite">
-            <p className="venn-count">{String(active + 1).padStart(2, '0')} / {String(AREAS.length).padStart(2, '0')}</p>
-            <h3 key={area.name}>{area.name}</h3>
-            <p className="venn-where">{where(area)}</p>
-            <p className="venn-text">{area.text}</p>
-          </div>
-          <div className="venn-controls">
-            {!list && (
-              <>
-                <button type="button" className="venn-arrow" onClick={() => step(-1)} aria-label="Previous area">←</button>
-                <button type="button" className="venn-arrow" onClick={() => step(1)} aria-label="Next area">→</button>
-              </>
-            )}
-            <button type="button" className="venn-toggle" onClick={() => setList((v) => !v)}>
-              {list ? 'Show as diagram' : 'Show as a list'}
-            </button>
-          </div>
-        </div>
-
-        <div className="venn-stage" data-reveal>
-          {list ? (
-            <ul className="venn-list">
-              {AREAS.map((a) => (
-                <li key={a.name}>
-                  <span className="venn-list-name">{a.name}</span>
-                  <span className="venn-where">{where(a)}</span>
-                  <span className="venn-list-text">{a.text}</span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <svg className="venn" viewBox="0 0 600 590" role="group" aria-label="Areas of expertise">
-              {CIRCLES.map((c) => (
-                <circle key={c.id} className={`venn-circle venn-circle--${c.id}`} data-on={area.in.includes(c.id)}
-                  cx={c.cx} cy={c.cy} r={R} pathLength="1" />
-              ))}
-              {CIRCLES.map((c) => (
-                <text key={c.id} className="venn-name" data-on={area.in.includes(c.id)} x={c.lx} y={c.ly} textAnchor={c.anchor}>{c.name}</text>
-              ))}
-              {AREAS.map((a, i) => (
-                <g key={a.name} className="venn-dot" data-on={i === active} tabIndex={0} role="button"
-                  aria-label={a.name} onClick={() => setActive(i)}
-                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActive(i) } }}>
-                  <circle className="venn-hit" cx={a.x} cy={a.y} r="26" />
-                  <circle className="venn-ring" cx={a.x} cy={a.y} r="11" />
-                  <circle className="venn-core" cx={a.x} cy={a.y} r="5" />
-                  <text x={a.x} y={a.y + 30} textAnchor="middle">{a.name}</text>
-                </g>
-              ))}
-            </svg>
-          )}
-          <p className="venn-caption">Areas of expertise</p>
-        </div>
-      </div>
-    </section>
-  )
-}
+const WORK_LINE = growthLine([0.15, 0.383, 0.617, 0.85], [0.92, 0.06], 3, 0.06)
+const EXPERTISE_LINE = growthLine([0.12, 0.247, 0.373, 0.5, 0.627, 0.753, 0.88], [0.95, 0.05], 7, 0.03)
 
 export default function Founders() {
+  useEffect(() => startAudienceMotion(), [])
+  const [achieveLayout, setAchieveLayout] = useStoredChoice('achieve-view', ACHIEVE_IDS, 'matrix')
+  const [workLayout, setWorkLayout] = useStoredChoice('work-view', WORK_IDS, 'split')
+
   return (
-    <main className="page--founders">
-      <PageHero eyebrow={PAGE.eyebrow} title={PAGE.title} sub={PAGE.sub} edge={<CompaniesRidge hiker />} scene={<FounderScene />} parallax={false} />
-      <IntroBand page="founders" title={PAGE.intro.title} text={PAGE.intro.text} />
-      <AchieveTimeline intro={PAGE.achieveIntro} items={PAGE.achieve} />
-      <HowWeWork steps={PAGE.how} />
-      <ExpertiseVenn />
-      <GrowTogether image="footer-founders" variant="sunset" />
-    </main>
+    <>
+      <div className="scroll-progress" aria-hidden="true" />
+      <main id="main" tabIndex={-1} className="audience-page" style={ART}>
+
+      <div className="pg-scene">
+          <section className="hero" aria-labelledby="hero-title">
+              <div className="pg-sky" aria-hidden="true" />
+
+              <div className="pg-photo" aria-hidden="true" />
+              <div className="hero-noise" aria-hidden="true" />
+              <div className="scene-ground" aria-hidden="true" />
+              <svg className="pg-ridge" viewBox="0 0 1443 658" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                  <path className="pg-ridge__land" d="M0 0C2.5 1.16667 7.7 3.7 8.5 4.5C9.5 5.5 10.5 8 12 9C13.5 10 16.5 13.5 17 15C17.5 16.5 20 19 21.5 20C23 21 30 25.5 30.5 27C30.9 28.2 31 29.8333 31 30.5L33.5 32.5L35.5 33L39 37V39L47 43.5L47.5 46.5C50.6667 47.8333 57.2 50.7 58 51.5C58.8 52.3 58.6667 53.5 58.5 54H62C63.3333 55 66.1 57.2 66.5 58C67 59 67.5 59.5 68.5 59.5C69.5 59.5 70.5 59.5 72 60.5C73.5 61.5 77 63 79 63C81 63 84 63.5 85.5 64C87 64.5 88.5 65.5 90.5 65.5C92.5 65.5 94.5 67.5 94.5 69.5C94.5 71.1 95.8333 73.1667 96.5 74C97 74.8333 97.8 76.9 97 78.5C96 80.5 98 82 97 83.5C96 85 94 86.5 94 87.5C94 88.5 95.5 89 96.5 90.5C97.5 92 97.5 92.5 97.5 94C97.5 95.5 97 98.5 97.5 98.5H103C103.5 98.6667 104.6 99.2 105 100C105.5 101 106 102 106 103C106 104 105 107 107.5 108C110 109 111 109.5 111.5 111L112 112.5C113.833 112.667 117.9 113.2 119.5 114C121.5 115 123 113.5 124.5 114C126 114.5 130.5 120 131.5 123.5C134.5 123.5 138.5 125.5 140 126C141.5 126.5 141 124 142.5 124C144 124 151 124.5 156.5 127C162 129.5 161.5 127.5 164.5 129C166.9 130.2 168.833 132.833 169.5 134V135.5C169.5 136.5 171.5 136.5 172 137C172.5 137.5 175 139.5 175 142C175 144 175.667 144.833 176 145C176.333 145.667 177.1 147.4 177.5 149C180 150 181.5 152.5 181.5 153.5C181.5 154.5 180 155 180 156C180 157 180 157.5 181.5 158.5C183 159.5 188.5 166 189.5 168.5C190.5 171 191 171.5 192.5 173C193.7 174.2 193.667 176.5 193.5 177.5C193.5 177.833 193.7 178.7 194.5 179.5C195.5 180.5 197.5 181.5 197.5 182.5V184C198.667 184 201.4 184.3 203 185.5C205 187 204.5 187 207.5 187.5C209.9 187.9 211.833 189.667 212.5 190.5C213.667 190.333 216.1 190.2 216.5 191C217 192 217.5 192 219.5 193C221.5 194 224 197 224.5 199C224.9 200.6 225 202 225 202.5H228.5C230.667 204.167 235.2 207.9 236 209.5C236.8 211.1 238 214.167 238.5 215.5L242.5 220V225.5L241.5 226L238.5 225.5C239 226.167 240.2 227.7 241 228.5C241.8 229.3 242 230.167 242 230.5C243 230.833 245.3 232.1 246.5 234.5C252 234.5 254.5 234 256.5 234.5C258.5 235 263.5 236 264 237.5C264.4 238.7 266.167 242.333 267 244H281.5C282.667 244.667 285.2 246.1 286 246.5C287 247 291.5 250.5 291.5 253C291.5 255 291.833 255.833 292 256L295.5 261L295 262.5C295.5 263.333 296.6 265.2 297 266C297.5 267 298.5 266.5 299.5 267C300.5 267.5 304.5 270 305.5 273.5C306.5 277 307 278 309 281.5C310.6 284.3 311.333 286.667 311.5 287.5H313C314 288.167 316 290 316 292C316 294.5 316.5 301 319 304C321.5 307 325 308.5 326 310.5C327 312.5 327.5 315.5 327 316C326.5 316.5 325 319 322 320C321.6 320.8 322.167 321.667 322.5 322C323 322.333 323.9 323.4 323.5 325C325.9 325.8 326.833 327.333 327 328L329 330.5V332.5C330.167 332.167 332.7 331.6 333.5 332C334.3 332.4 335.167 333.167 335.5 333.5L336 335C336.833 334.667 338.9 334.4 340.5 336C342.5 338 346.5 342 347.5 342C348.5 342 350.5 341.5 352.5 342C354.5 342.5 357 343.5 357.5 345C358 346.5 360.5 351 363.5 351C366.5 351 369.5 349.5 371 350.5C372.5 351.5 375 355 381.5 357.5C388 360 392.5 361.5 394 364C394.5 365.5 394.5 364.5 396 366C397.5 367.5 401 374 404 375C406.4 375.8 407.667 378.667 408 380C407.833 382.167 408.2 387 411 389C416 388.5 421 390.5 424.5 395C425.5 396 426 395 427 394C427.8 393.2 430.333 392.333 431.5 392C432.167 392 433.8 392.1 435 392.5C436.5 393 436.74 390.5 439 391.5C441.26 392.5 447.5 396.5 449.5 401C451.9 401 453.167 402 453.5 402.5C456.833 405.833 462 412.333 465 413C469.5 414 473 412.5 474.5 411.5C475.667 410.333 478.7 408.5 481.5 410.5C485 413 489.5 415.5 491.5 417.5C492.5 418.5 494 416.5 495.5 416.5C497 416.5 505 416 510 421.5C515 427 514 425 516 425.5C518 426 519 426 521 427C521.8 427.4 522.667 427.167 523 427C523 426.833 523.3 426.5 524.5 426.5C525.7 426.5 527 426.833 527.5 427L527 428.5C527.5 428.167 528.8 427.4 530 427L533 426C533.5 425.5 534.8 424.3 536 423.5C537.2 422.7 540.5 421.833 542 421.5L545 419.5H550L551.5 420.5L554.5 421C556 419.833 559.7 417.4 562.5 417C565.3 416.6 568.333 416.833 569.5 417L574.5 417.5C576.167 417.5 579.8 417.3 581 416.5C582.2 415.7 582.833 414.833 583 414.5C583.667 414 585.6 413 588 413C591 413 594.5 410 596 410C597.5 410 598.5 411 602.5 410C606.5 409 604 408 606 406C608.667 403.167 614.5 397.4 616.5 397C619 396.5 621.5 397.5 624 396.5C626.5 395.5 629 390 632.5 390C636 390 640 390 640.5 389C641 388 644.5 380.5 646 380C647.5 379.5 657.5 374.5 660 374.5C662.5 374.5 665.5 376.5 668.5 375.5C671.5 374.5 676.5 370.5 678.5 370.5H685C687.167 366.833 693 359.5 699 359.5H707.5C707.333 358.5 707.7 356.5 710.5 356.5C714 356.5 723 353.5 724.5 350.5C726 347.5 728 344.5 730 344C731.5 342.5 732.5 341.5 733.5 341.5C734.5 341.5 742 336 742.5 333C743 330 742.5 323.5 743.5 321.5C744.5 319.5 747 314 752.5 315.5C754.323 315.997 756.266 316.395 758.059 316.705C761.6 317.2 765.4 316.1 769 314.9C775.5 312.8 782.4 312.2 789 313.6C793.8 314.6 797.1 317 800.5 320.1C805.2 324.3 809.8 326.2 815.5 326.9C821.9 327.7 827.6 326.4 833.5 328.6C838.4 330.4 842.2 332.1 846 333.5C847.5 333.667 851 334 853 334C855.5 334 861 337 862 340C867 340 870 339.5 872.5 341.5C875 343.5 877.5 346 879.5 347C881.5 348 885 353 885.5 355.5C885.9 357.5 886 361 886 362.5C888.167 363.333 892.7 365.2 893.5 366C894.3 366.8 895.5 369 896 370C897.167 371 899.5 373.6 899.5 376C899.5 378.4 899.833 380.667 900 381.5C901.333 382.333 904.2 384.5 905 386.5C906 379.5 906 375.5 906 373C906 371 909.333 365.5 911 363C910.667 359.333 910.3 351.4 911.5 349C910.3 345.8 911 343.667 911.5 343L914 340V339L917 335.5C916.5 333.5 915.7 329.1 916.5 327.5C917.5 325.5 917.5 323.5 921.5 322.5C921 315.5 921 314.5 921.5 313.5C922 312.5 930 308.5 936.5 309C943 309.5 943 311 946.5 311C950 311 953 308.5 954.5 309C956 309.5 957.5 311 960 313.5C963.5 314 965 317.5 966 318.5C967.333 318.667 970.2 318.6 971 317C972 315 974 313.5 976.5 315L981.5 318C981.833 316.167 982.6 312.3 983 311.5C982.2 310.3 983.333 308.667 984 308C983.833 307.333 983.9 305.9 985.5 305.5C987 302.5 987 302.5 989 302.5C990.6 302.5 993.333 302.833 994.5 303C994.5 302.5 994.7 301.2 995.5 300C996.5 298.5 996.5 297 998 297H1007.5C1010.5 297 1012.5 299 1015.5 300C1018.5 301 1018 299.5 1020 299C1022 298.5 1023.5 298 1025.5 298H1030.5L1032 300.5C1034.83 302.333 1041.2 306.4 1044 308C1047.5 310 1050 311.5 1052 313.5C1054 315.5 1065 320 1068 321.5C1071 323 1073 322.5 1074 323.5C1075 324.5 1086.5 335 1092 336.5C1097.5 338 1109.5 335.5 1113 336C1115.8 336.4 1119.17 336.833 1120.5 337C1121.33 336.667 1123.2 336.1 1124 336.5C1124.8 336.9 1125.67 337 1126 337C1126.17 336.5 1126.7 335.4 1127.5 335C1128.5 334.5 1128.5 333 1130.5 333.5C1132.1 333.9 1134.5 334.333 1135.5 334.5C1138.17 334.833 1144.3 335.3 1147.5 334.5C1151.5 333.5 1155 332 1158 332.5C1160.4 332.9 1165.33 334 1167.5 334.5C1171.83 332.833 1181.1 329.2 1183.5 328C1185.9 326.8 1188.83 326.833 1190 327L1193 326L1200 327C1202.33 326.833 1207.4 326.6 1209 327C1211 327.5 1267.5 337 1274 338C1280.5 339 1282 336.5 1288 338.5C1294 340.5 1302 341.5 1308.5 342C1315 342.5 1322.5 341.5 1326 342C1329.5 342.5 1332 340.5 1336.5 342C1341 343.5 1360 350 1369 355C1376.2 359 1382 358.333 1384 357.5C1388.67 355.833 1398.7 352.3 1401.5 351.5C1404.3 350.7 1408.67 351.167 1410.5 351.5C1416.5 354.667 1431.3 363.9 1442.5 375.5H1443V658H0V0Z" />
+
+                  <g className="pg-ridge__wanderer" transform="translate(682.85 259.92) scale(0.28)" fill="currentColor">
+                      <path d="M 53.50 356.50 C 54.51 355.74 59.47 353.69 61.25 352.50 C 63.03 351.31 66.34 348.41 67.75 347.00 C 69.16 345.59 71.69 342.78 72.50 341.25 C 73.31 339.72 73.50 336.09 74.25 334.75 C 75.00 333.41 77.88 331.69 78.50 330.50 C 79.12 329.31 79.16 328.16 79.25 325.25 C 79.34 322.34 79.34 309.88 79.25 307.25 C 79.16 304.62 78.62 307.06 78.50 304.25 C 78.38 301.44 78.12 288.69 78.25 284.75 C 78.38 280.81 79.62 276.25 79.50 272.75 C 79.38 269.25 77.06 260.56 77.25 256.75 C 77.44 252.94 80.34 247.31 81.00 242.25 C 81.66 237.19 81.47 223.00 82.50 216.25 C 83.53 209.50 88.41 192.00 89.25 188.25 C 90.09 184.50 89.72 187.34 89.25 186.25 C 88.78 185.16 85.97 181.09 85.50 179.50 C 85.03 177.91 85.25 175.16 85.50 173.50 C 85.75 171.84 87.03 168.66 87.50 166.25 C 87.97 163.84 89.22 156.31 89.25 154.25 C 89.28 152.19 88.38 150.50 87.75 149.75 C 87.12 149.00 89.28 148.38 84.25 148.25 C 79.22 148.12 52.31 149.12 47.50 148.75 C 42.69 148.38 45.97 146.53 45.75 145.25 C 45.53 143.97 45.66 139.81 45.75 138.50 C 45.84 137.19 45.53 135.84 46.50 134.75 C 47.47 133.66 52.19 130.31 53.50 129.75 C 54.81 129.19 56.12 129.78 57.00 130.25 C 57.88 130.72 59.50 132.78 60.50 133.50 C 61.50 134.22 63.78 135.72 65.00 136.00 C 66.22 136.28 68.53 136.06 70.25 135.75 C 71.97 135.44 77.16 134.03 78.75 133.50 C 80.34 132.97 82.31 131.97 83.00 131.50 C 83.69 131.03 84.06 130.66 84.25 129.75 C 84.44 128.84 84.84 126.34 84.50 124.25 C 84.16 122.16 81.62 115.78 81.50 113.00 C 81.38 110.22 83.25 104.91 83.50 102.00 C 83.75 99.09 83.22 92.16 83.50 89.75 C 83.78 87.34 85.50 84.34 85.75 82.75 C 86.00 81.16 85.03 78.28 85.50 77.00 C 85.97 75.72 88.91 73.44 89.50 72.50 C 90.09 71.56 90.31 70.16 90.25 69.50 C 90.19 68.84 89.91 67.81 89.00 67.25 C 88.09 66.69 84.06 65.59 83.00 65.00 C 81.94 64.41 81.53 64.41 80.50 62.50 C 79.47 60.59 75.41 52.88 74.75 49.75 C 74.09 46.62 74.97 40.09 75.25 37.50 C 75.53 34.91 76.56 30.47 77.00 29.00 C 77.44 27.53 78.12 26.56 78.75 25.75 C 79.38 24.94 80.53 23.41 82.00 22.50 C 83.47 21.59 89.06 19.09 90.50 18.50 C 91.94 17.91 91.69 17.78 93.50 17.75 C 95.31 17.72 102.59 17.62 105.00 18.25 C 107.41 18.88 111.47 21.34 112.75 22.75 C 114.03 24.16 114.81 27.22 115.25 29.50 C 115.69 31.78 116.38 38.81 116.25 41.00 C 116.12 43.19 114.28 46.00 114.25 47.00 C 114.22 48.00 114.88 48.78 116.00 49.00 C 117.12 49.22 121.78 48.69 123.25 48.75 C 124.72 48.81 126.53 49.03 127.75 49.50 C 128.97 49.97 130.38 52.31 133.00 52.50 C 135.62 52.69 145.25 50.81 148.75 51.00 C 152.25 51.19 158.88 53.28 161.00 54.00 C 163.12 54.72 164.72 55.97 165.75 56.75 C 166.78 57.53 168.06 58.59 169.25 60.25 C 170.44 61.91 174.19 67.47 175.25 70.00 C 176.31 72.53 177.59 78.00 177.75 80.50 C 177.91 83.00 175.97 87.59 176.50 90.00 C 177.03 92.41 180.91 96.62 182.00 99.75 C 183.09 102.88 184.59 112.47 185.25 115.00 C 185.91 117.53 187.00 117.94 187.25 120.00 C 187.50 122.06 187.12 128.97 187.25 131.50 C 187.38 134.03 188.41 138.09 188.25 140.25 C 188.09 142.41 186.38 146.50 186.00 148.75 C 185.62 151.00 185.53 156.72 185.25 158.25 C 184.97 159.78 184.34 160.59 183.75 161.00 C 183.16 161.41 181.72 160.97 180.50 161.50 C 179.28 162.03 175.66 164.56 174.00 165.25 C 172.34 165.94 169.34 166.72 167.25 167.00 C 165.16 167.28 158.78 167.28 157.25 167.50 C 155.72 167.72 155.38 168.03 155.00 168.75 C 154.62 169.47 154.16 172.12 154.25 173.25 C 154.34 174.38 155.53 176.53 155.75 177.75 C 155.97 178.97 156.41 181.06 156.00 183.00 C 155.59 184.94 152.94 191.38 152.50 193.25 C 152.06 195.12 151.62 192.53 152.50 198.00 C 153.38 203.47 158.28 231.31 159.50 237.00 C 160.72 242.69 161.06 241.53 162.25 243.50 C 163.44 245.47 167.41 250.06 169.00 252.75 C 170.59 255.44 173.72 261.56 175.00 265.00 C 176.28 268.44 178.53 277.25 179.25 280.25 C 179.97 283.25 180.25 287.12 180.75 289.00 C 181.25 290.88 182.81 293.47 183.25 295.25 C 183.69 297.03 183.62 301.19 184.25 303.25 C 184.88 305.31 187.56 310.12 188.25 311.75 C 188.94 313.38 189.27 314.98 189.80 316.30 C 190.33 317.62 191.97 321.09 192.50 322.30 C 193.03 323.51 194.50 325.41 194.00 326.00 C 193.50 326.59 190.46 327.06 188.50 327.00 C 186.54 326.94 181.24 325.81 178.30 325.50 C 175.36 325.19 167.16 324.84 165.00 324.50 C 162.84 324.16 161.38 323.29 161.00 322.80 C 160.62 322.31 161.41 321.33 162.00 320.60 C 162.59 319.88 164.95 318.00 165.70 317.00 C 166.45 316.00 167.74 313.85 168.00 312.60 C 168.26 311.35 168.19 309.01 167.75 307.00 C 167.31 304.99 166.16 300.38 164.50 296.50 C 162.84 292.62 156.25 280.03 154.50 276.00 C 152.75 271.97 152.25 266.88 150.50 264.25 C 148.75 261.62 142.25 256.81 140.50 255.00 C 138.75 253.19 138.16 253.62 136.50 249.75 C 134.84 245.88 128.78 227.75 127.25 224.00 C 125.72 220.25 124.94 220.44 124.25 219.75 C 123.56 219.06 122.50 218.16 121.75 218.50 C 121.00 218.84 119.31 220.50 118.25 222.50 C 117.19 224.50 114.75 231.34 113.25 234.50 C 111.75 237.66 107.59 244.84 106.25 247.75 C 104.91 250.66 103.09 254.97 102.50 257.75 C 101.91 260.53 101.47 266.00 101.50 270.00 C 101.53 274.00 102.81 285.88 102.75 289.75 C 102.69 293.62 101.66 298.25 101.00 301.00 C 100.34 303.75 97.91 309.47 97.50 311.75 C 97.09 314.03 97.97 316.72 97.75 319.25 C 97.53 321.78 95.97 329.78 95.75 332.00 C 95.53 334.22 95.77 335.75 96.00 337.00 C 96.23 338.25 97.10 340.66 97.60 342.00 C 98.10 343.34 99.95 346.54 100.00 347.70 C 100.05 348.86 99.06 350.57 98.00 351.30 C 96.94 352.03 93.62 352.84 91.50 353.50 C 89.38 354.16 83.88 355.79 81.00 356.60 C 78.12 357.41 71.19 359.39 68.50 360.00 C 65.81 360.61 61.21 361.43 59.50 361.50 C 57.79 361.57 55.59 360.96 54.80 360.60 C 54.01 360.24 53.36 359.11 53.20 358.60 C 53.04 358.09 52.49 357.26 53.50 356.50 Z" />
+                      <path d="M 184.2 157.5 Q 185.0 164.0 182.4 172.0" fill="none" stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" />
+                      <path d="M 52.44 144 L 31.02 377" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+                  </g>
+              </svg>
+
+              <div className="hz-trail pg-trail" aria-hidden="true">
+                  <svg className="hz-trail__svg js-draw" viewBox="0 0 1443 658" preserveAspectRatio="none" focusable="false">
+                      <path className="hz-trail__path" d="M746.0 364.3 749.0 366.0 752.0 368.1 755.0 369.7 758.0 371.2 761.0 372.8 764.0 374.1 767.0 375.0 770.0 376.8 773.0 377.9 776.0 379.3 779.0 380.2 782.0 381.9 785.0 384.3 788.0 386.0 791.0 387.1 794.0 390.0 797.0 391.7 800.0 393.0 803.0 395.1 806.0 395.8 809.0 396.7 812.0 399.8 815.0 402.1 818.0 404.9 821.0 407.1 824.0 409.8 827.0 411.9 830.0 413.7 833.0 415.0 836.0 415.9 839.0 416.9 842.0 418.9 845.0 420.2 848.0 421.2 851.0 423.0 854.0 426.1 857.0 426.9 860.0 427.6 863.0 428.2 866.0 428.2 869.0 426.0 872.0 424.5 875.0 425.5 878.0 426.6 881.0 428.0 884.0 429.4 887.0 431.0 890.0 433.3 893.0 433.9 896.0 433.1 899.0 433.5 902.0 433.7 905.0 433.6 908.0 434.6 911.0 435.5 914.0 436.4 917.0 437.2 920.0 439.2 923.0 440.2 926.0 441.9 929.0 441.8 932.0 441.4 935.0 440.8 938.0 439.3 941.0 439.1 944.0 438.7 947.0 438.0 950.0 437.2 953.0 436.7 956.0 436.3 959.0 435.7 962.0 436.2 965.0 436.3 968.0 434.5 971.0 432.0 974.0 429.3 977.0 428.0 980.0 426.2 983.0 426.4 986.0 426.9 989.0 426.7 992.0 426.9 995.0 425.7 998.0 426.6 1001.0 425.5 1004.0 425.1 1007.0 424.2 1010.0 420.9 1013.0 417.5 1016.0 414.6 1019.0 413.3 1022.0 412.3 1025.0 410.8 1028.0 410.4 1031.0 410.3 1034.0 410.8 1037.0 410.6 1040.0 409.2 1043.0 407.3 1046.0 405.4 1049.0 403.7 1052.0 400.1 1055.0 396.8 1058.0 394.1 1061.0 389.7 1064.0 387.1 1067.0 383.2 1070.0 380.0 1073.0 378.8 1076.0 378.1 1079.0 377.1 1082.0 374.8 1085.0 373.1 1088.0 371.0 1091.0 368.5 1094.0 365.3 1097.0 361.9 1100.0 358.0 1103.0 357.1 1106.0 355.9 1109.0 350.5 1112.0 348.8 1115.0 347.1 1118.0 345.4 1121.0 342.3 1124.0 338.9 1127.0 335.5 1130.0 332.3 1133.0 330.2 1136.0 326.9 1139.0 323.8 1142.0 319.3 1145.0 316.2 1148.0 313.4 1151.0 311.1 1154.0 310.0 1157.0 307.3 1160.0 304.7 1163.0 301.8 1166.0 298.5 1169.0 293.6 1172.0 291.5 1175.0 289.9 1178.0 288.1 1181.0 285.8 1184.0 282.7 1187.0 279.2 1190.0 275.6 1193.0 272.2 1196.0 268.1 1199.0 264.1 1202.0 261.3 1205.0 258.8 1208.0 256.2 1211.0 252.9 1214.0 248.4 1217.0 245.0 1220.0 241.9 1223.0 238.8 1226.0 235.7 1229.0 233.0 1232.0 230.8 1235.0 228.6 1238.0 226.2 1241.0 223.9 1244.0 221.4 1247.0 218.5 1250.0 215.6 1253.0 212.7 1256.0 211.9 1259.0 211.5 1262.0 209.7 1265.0 206.8 1268.0 204.6 1271.0 204.5 1274.0 203.5 1277.0 200.8 1280.0 198.3 1283.0 196.5 1286.0 194.9 1289.0 192.8 1292.0 189.7 1295.0 186.6 1298.0 184.1 1301.0 182.0 1304.0 179.4 1307.0 174.6 1310.0 170.9 1313.0 169.0 1316.0 166.8 1319.0 162.6 1322.0 158.2 1325.0 155.8 1328.0 153.9 1331.0 152.1 1334.0 150.0 1337.0 147.6 1340.0 145.2 1343.0 142.7 1346.0 140.5 1349.0 139.2 1352.0 139.0 1355.0 138.9 1358.0 138.2 1361.0 137.0 1364.0 134.9 1367.0 132.6 1370.0 129.9 1373.0 127.0 1376.0 124.0 1379.0 122.1 1382.0 120.9 1385.0 119.2 1388.0 116.8 1391.0 114.5 1394.0 112.1 1397.0 109.8 1400.0 107.8 1402.9 106.0 1405.7 104.2 1408.6 105.2 1411.5 104.7 1414.3 103.5 1417.2 101.8 1420.1 100.3 1422.9 98.1 1425.8 95.1 1428.7 93.4 1431.5 91.9 1434.4 90.9 1437.3 91.3 1440.1 90.0 1443.0 89.1" />
+                  </svg>
+                  <span className="hz-trail__point" style={{ '--x': '52.67%', '--y': '56.57%' }} />
+                  <span className="hz-trail__point" style={{ '--x': '81.91%', '--y': '43.27%' }} />
+                  <span className="hz-trail__point" style={{ '--x': '94.39%', '--y': '20.71%' }} />
+              </div>
+              <span className="scene-spine scene-spine--hero" aria-hidden="true" />
+              <div className="hero-content">
+                  <p className="pg-eyebrow reveal">for founders</p>
+                  <h1 className="hero-title reveal" id="hero-title">
+                      Legal Support That Grows <br />with Your{NB}Business.
+
+                  </h1>
+                  <p className="hero-tagline reveal">
+        We make sure the legal side keeps pace {NB}– giving you clarity, confidence, and space to focus on what you are {NB}building.
+      </p>
+                  <a className="primary-cta pg-btn reveal" href="#what-we-help">
+                      <span>Learn more</span>
+                      <svg viewBox="0 0 20 20" aria-hidden="true">
+                          <path d="M10 4v12M6 12l4 4 4-4" />
+                      </svg>
+                  </a>
+              </div>
+          </section>
+          <section className="scene-intro" aria-label="For founders – introduction">
+              <span className="scene-spine scene-spine--intro" aria-hidden="true" />
+              <div className="scene-intro__inner">
+                  <p className="scene-intro__lead io-reveal">
+        As a founder, you make decisions quickly and carry the weight of building something from {NB}zero.
+      </p>
+                  <p className="scene-intro__body io-reveal">
+        From day one, we help you set the right foundations, attract talent, close clients, raise capital, and scale {NB}globally. Whether you are just getting started or preparing for your next round, we are with you at every {NB}stage.
+      </p>
+              </div>
+          </section>
+      </div>
+
+      <section className="aud-help" id="what-we-help" data-layout={achieveLayout} aria-labelledby="aud-help-title">
+          <header className="aud-help__head">
+              <h2 className="aud-help__title" id="aud-help-title">What We Help You Achieve</h2>
+              <p className="aud-help__lede">Just a glimpse of how legal pulls its weight when scaling fast and across borders {NB}– pick the ones that {NB}matter.</p>
+          </header>
+          {achieveLayout === 'matrix' ? (
+              <OutcomeMatrix items={ACHIEVE} />
+          ) : achieveLayout === 'selector' ? (
+              <OutcomeSelector items={ACHIEVE} />
+          ) : (
+              <ul className="aud-help__grid">
+                  {ACHIEVE.map((item) => (
+                      <li className="aud-help__item" key={item.label}>
+                          <span className="aud-help__rule" aria-hidden="true" />
+                          <p>{item.text}</p>
+                      </li>
+                  ))}
+              </ul>
+          )}
+      </section>
+
+      <section className="aud-work aud-work--founders" data-layout={workLayout} aria-labelledby="aud-work-title">
+          <header className="aud-work__head">
+              <h2 className="aud-work__title" id="aud-work-title">How We Work with Founders</h2>
+          </header>
+          {workLayout === 'split' ? <WorkSplit steps={WORK_STEPS} /> : <GrowthJourney line={WORK_LINE} steps={WORK_STEPS} variant="work" />}
+      </section>
+
+      <section className="aud-expertise aud-expertise--journey" aria-labelledby="aud-expertise-title">
+          <div className="aud-expertise__copy">
+              <h2 className="aud-expertise__title" id="aud-expertise-title">Our Expertise</h2>
+              <p>
+        Whether you are forming your first company, hiring talent, protecting IP, raising capital, acquiring a business, or building partnerships, we help build the legal foundations that support your {NB}strategy.
+      </p>
+          </div>
+          <GrowthJourney line={EXPERTISE_LINE} steps={EXPERTISE_STEPS} variant="expertise" />
+      </section>
+
+      <section className="aud-grow" aria-labelledby="aud-grow-title">
+          <div className="aud-grow__inner">
+              <h2 className="aud-grow__title" id="aud-grow-title">Want to Grow {NB}Together?</h2>
+              <Link className="aud-grow__btn pg-btn btn--solid" to="/contact">
+                  <span>Contact us</span>
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                      <path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+              </Link>
+          </div>
+          <div className="footer-ridge" aria-hidden="true">
+
+              <div className="grow-sky" />
+              <img className="footer-ridge__overlay" src={`${IMG}footer.svg`} width="1440" height="437" alt="" loading="lazy" decoding="async" />
+          </div>
+      </section>
+      <div className="aud-looks">
+          <LayoutPills achieve={achieveLayout} setAchieve={setAchieveLayout} work={workLayout} setWork={setWorkLayout} />
+      </div>
+      </main>
+    </>
   )
 }

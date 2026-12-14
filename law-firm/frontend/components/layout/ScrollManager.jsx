@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 
-// Scroll to to or to the #hash section on navigation
+// Scroll to the top or to the #hash section on navigation
 export default function ScrollManager() {
   const { pathname, hash } = useLocation()
   const previousPath = useRef(null)

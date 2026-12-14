@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import Logo, { LogoMark } from './Logo.jsx'
 import useStoredChoice from '../../hooks/useStoredChoice.js'
 
-// Hero background switch (Original / Rich Gradient) on these pages; Rich sets html[data-hero-bg="rich"]
+// Hero background switch (Original / Rich Gradient)
 const AUDIENCE = ['/founders', '/companies', '/investors']
 
 export default function Navbar() {
@@ -13,9 +13,6 @@ export default function Navbar() {
   const onAudience = AUDIENCE.includes(path)
   const [heroBg, pickHeroBg] = useStoredChoice('hero-bg', ['original', 'rich'], 'original')
   const rich = onAudience && heroBg === 'rich'
-  const onFounders = path === '/founders'
-  // dark menu over the light Founders and Companies heroes (not in Rich)
-  const onCompaniesTop = path === '/companies' && !scrolled && !open && !rich
 
   useEffect(() => {
     const root = document.documentElement
@@ -33,9 +30,19 @@ export default function Navbar() {
   const close = () => setOpen(false)
 
   if (path === '/') return <HomeNav />
+  const heroSwitch = (
+    <div className="hero-bg-switch" role="radiogroup" aria-label="Hero background">
+      <button type="button" role="radio" aria-checked={heroBg === 'original'} onClick={() => pickHeroBg('original')}>Original</button>
+      <button type="button" role="radio" aria-checked={heroBg === 'rich'} onClick={() => pickHeroBg('rich')}>Rich<span className="hero-bg-long"> Gradient</span></button>
+    </div>
+  )
+
+  if (path === '/founders') return <HomeNav page="founders" btn="pg-btn" heroSwitch={heroSwitch} />
+  if (path === '/companies') return <HomeNav key="companies" page="companies" btn="pg-btn" heroSwitch={heroSwitch} />
+  if (path === '/investors') return <HomeNav key="investors" page="investors" btn="pg-btn" heroSwitch={heroSwitch} />
 
   return (
-    <header className={`nav ${scrolled ? 'nav--solid' : ''} ${open ? 'nav--open' : ''} ${onFounders && !scrolled && !rich ? 'nav--ink' : ''} ${onCompaniesTop ? 'nav--co-light' : ''} ${rich ? 'nav--rich' : ''}`}>
+    <header className={`nav ${scrolled ? 'nav--solid' : ''} ${open ? 'nav--open' : ''}`}>
       <div className="nav-inner">
         <Logo />
         <nav className="nav-links" aria-label="Main">
@@ -45,12 +52,6 @@ export default function Navbar() {
             <NavLink to="/companies" onClick={close}>Companies</NavLink>
             <NavLink to="/investors" onClick={close}>Investors</NavLink>
           </div>
-          {onAudience && (
-            <div className="hero-bg-switch" role="radiogroup" aria-label="Hero background">
-              <button type="button" role="radio" aria-checked={heroBg === 'original'} onClick={() => pickHeroBg('original')}>Original</button>
-              <button type="button" role="radio" aria-checked={heroBg === 'rich'} onClick={() => pickHeroBg('rich')}>Rich<span className="hero-bg-long"> Gradient</span></button>
-            </div>
-          )}
           <NavLink to="/contact" className="btn btn-outline" onClick={close}>Contact us</NavLink>
         </nav>
         <button
@@ -72,11 +73,11 @@ const ArrowRight = () => (
   </svg>
 )
 
-// Home menu, as in the reference page. homeMotion.js runs the scroll state
-// and the phone menu dialog, so these props never change after mounting.
-function HomeNav() {
+// Menu of Home and the audience pages (their motion scripts run it)
+function HomeNav({ page, btn = 'h-btn', heroSwitch = null }) {
+  const here = (key) => (key === page ? 'page' : undefined)
   const wordmark = (label) => (
-    <Link className="wordmark" to="/" aria-label="MOST Partners home" aria-current="page">
+    <Link className="wordmark" to="/" aria-label="MOST Partners home" aria-current={page ? undefined : 'page'}>
       <LogoMark className="wordmark__logo" title={label} />
     </Link>
   )
@@ -87,11 +88,12 @@ function HomeNav() {
         {wordmark('MOST Partners')}
         <nav className="top-nav__menu top-nav__menu--right" aria-labelledby="nav-explore-as">
           <span className="top-nav__lead" id="nav-explore-as">explore as</span>
-          <Link to="/founders">Founders</Link>
-          <Link to="/companies">Companies</Link>
-          <Link to="/investors">Investors</Link>
+          <Link to="/founders" aria-current={here('founders')}>Founders</Link>
+          <Link to="/companies" aria-current={here('companies')}>Companies</Link>
+          <Link to="/investors" aria-current={here('investors')}>Investors</Link>
         </nav>
-        <Link className="nav-cta h-btn" to="/contact">Contact us</Link>
+        {heroSwitch}
+        <Link className={`nav-cta ${btn}`} to="/contact">Contact us</Link>
         <button className="icon-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
           <span /><span />
         </button>
@@ -110,7 +112,7 @@ function HomeNav() {
               <ul className="mobile-menu__audience" aria-labelledby="mobile-menu-explore">
                 {['founders', 'companies', 'investors'].map((key) => (
                   <li key={key}>
-                    <Link className={`mobile-menu__route mobile-menu__route--${key}`} to={`/${key}`}>
+                    <Link className={`mobile-menu__route mobile-menu__route--${key}`} to={`/${key}`} aria-current={here(key)}>
                       {key[0].toUpperCase() + key.slice(1)}
                     </Link>
                   </li>
@@ -119,7 +121,8 @@ function HomeNav() {
             </div>
           </nav>
           <div className="mobile-menu__foot">
-            <Link className="mobile-menu__cta h-btn btn--solid" to="/contact">
+            {heroSwitch}
+            <Link className={`mobile-menu__cta ${btn} btn--solid`} to="/contact">
               <span>Contact us</span>
               <ArrowRight />
             </Link>

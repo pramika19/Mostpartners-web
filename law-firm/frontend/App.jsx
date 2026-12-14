@@ -14,17 +14,28 @@ import Contact from './pages/Contact.jsx'
 
 export default function App() {
   useReveal()
-  // Home has its own stylesheet (home.css, scoped to html.is-home), progress bar and backdrop
-  const onHome = useLocation().pathname === '/'
+  // Page classes on html and body; styles are scoped to them
+  const path = useLocation().pathname
+  const onHome = path === '/'
+  const audience = ['founders', 'companies', 'investors'].find((key) => path === `/${key}`)
   useLayoutEffect(() => {
-    document.documentElement.classList.toggle('is-home', onHome)
-  }, [onHome])
+    const root = document.documentElement
+    root.classList.toggle('is-home', onHome)
+    root.classList.toggle('is-audience', !!audience)
+    ;['founders', 'companies', 'investors'].forEach((key) => {
+      root.classList.toggle(`is-${key}`, audience === key)
+      document.body.classList.toggle(`page--${key}`, audience === key)
+    })
+    document.body.classList.toggle('page', !!audience)
+    document.body.classList.toggle('page--audience', !!audience)
+  }, [onHome, audience])
+  const reference = onHome || !!audience
 
   return (
     <>
       <ScrollManager />
-      {!onHome && <Ambient />}
-      {!onHome && <ScrollRail />}
+      {!reference && <Ambient />}
+      {!reference && <ScrollRail />}
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />

@@ -1,0 +1,395 @@
+@media (max-width: 1023px) {
+  .is-audience .top-nav > .hero-bg-switch {
+    display: none;
+  }
+}
+/* Rich Gradient: hero background switch */
+.is-audience .mobile-menu__foot .hero-bg-switch {
+  justify-self: start;
+  margin-bottom: 8px;
+}
+.is-audience:not([data-hero-bg="rich"])
+  .top-nav:not(.is-scrolled)
+  > .hero-bg-switch {
+  color: #1d1f24;
+  border-color: rgba(29, 31, 36, 0.3);
+}
+.is-audience:not([data-hero-bg="rich"])
+  .top-nav:not(.is-scrolled)
+  > .hero-bg-switch
+  button[aria-checked="true"] {
+  background: rgba(29, 31, 36, 0.12);
+  color: #000;
+}
+.is-audience:not([data-hero-bg="rich"])
+  .top-nav:not(.is-scrolled)
+  > .hero-bg-switch
+  button:hover {
+  color: #000;
+}
+/* Rich hero: Founders */
+html.is-founders[data-hero-bg="rich"] .page--founders {
+  --fo-rich-base: linear-gradient(
+    180deg,
+    #07090f 0%,
+    #0f0e17 35%,
+    #1c1820 62%,
+    #261c1f 100%
+  );
+  --fo-rich-ambient: radial-gradient(
+    1100px 560px at 84% 44%,
+    rgba(255, 97, 44, 0.14),
+    transparent 72%
+  );
+  --fo-rich-glow: radial-gradient(
+    ellipse 30% 38% at 80% 42%,
+    rgba(255, 168, 110, 0.36),
+    rgba(255, 97, 44, 0.14) 56%,
+    transparent
+  );
+  --fo-rich-tone: radial-gradient(
+    ellipse 70% 80% at 78% 40%,
+    rgba(101, 67, 51, 0.3),
+    transparent 70%
+  );
+  --fo-rich-arch-opacity: 0.5;
+  --fo-rich-arch-blend: soft-light;
+}
+/* Rich hero: Companies */
+html.is-companies[data-hero-bg="rich"] .page--companies {
+  --pg-rich-base: linear-gradient(
+    135deg,
+    #090d18 0%,
+    #171923 35%,
+    #23202a 65%,
+    #3e2c27 100%
+  );
+  --pg-rich-ambient: radial-gradient(
+    1100px 560px at 84% 44%,
+    rgba(150, 107, 71, 0.22),
+    transparent 72%
+  );
+  --pg-rich-glow: radial-gradient(
+    ellipse 26% 34% at 80% 42%,
+    rgba(198, 154, 114, 0.3),
+    rgba(150, 107, 71, 0.16) 56%,
+    transparent
+  );
+  --pg-rich-tone: radial-gradient(
+    ellipse 70% 80% at 78% 40%,
+    rgba(150, 107, 71, 0.18),
+    transparent 75%
+  );
+  --pg-rich-arch-opacity: 0.5;
+  --pg-rich-arch-blend: soft-light;
+}
+/* Rich hero: Investors */
+html.is-investors[data-hero-bg="rich"] .page--investors {
+  --pg-rich-base: linear-gradient(
+    135deg,
+    #070d19 0%,
+    #0c1424 35%,
+    #101d35 65%,
+    #192d4b 100%
+  );
+  --pg-rich-ambient: radial-gradient(
+    1100px 560px at 84% 44%,
+    rgba(40, 90, 160, 0.2),
+    transparent 72%
+  );
+  --pg-rich-glow: radial-gradient(
+    ellipse 26% 34% at 80% 42%,
+    rgba(88, 127, 180, 0.3),
+    rgba(40, 90, 160, 0.18) 56%,
+    transparent
+  );
+  --pg-rich-tone: radial-gradient(
+    ellipse 70% 80% at 85% 60%,
+    rgba(40, 90, 160, 0.2),
+    transparent 75%
+  );
+  --pg-rich-arch-opacity: 0.5;
+  --pg-rich-arch-blend: soft-light;
+}
+html.is-audience[data-hero-bg="rich"] .page--audience .pg-sky,
+html.is-audience[data-hero-bg="rich"] .page--audience .pg-photo {
+  background-color: #07090f;
+}
+html.is-founders[data-hero-bg="rich"] .page--founders .pg-sky,
+html.is-founders[data-hero-bg="rich"] .page--founders .pg-photo {
+  background-image:
+    var(--fo-rich-glow), var(--fo-rich-tone), var(--fo-rich-ambient),
+    var(--fo-rich-base);
+}
+html.is-companies[data-hero-bg="rich"] .page--companies .pg-sky,
+html.is-companies[data-hero-bg="rich"] .page--companies .pg-photo {
+  background-image:
+    var(--pg-rich-glow), var(--pg-rich-tone), var(--pg-rich-ambient),
+    var(--pg-rich-base);
+}
+html.is-investors[data-hero-bg="rich"] .page--investors .pg-sky,
+html.is-investors[data-hero-bg="rich"] .page--investors .pg-photo {
+  background-image:
+    var(--pg-rich-glow), var(--pg-rich-tone), var(--pg-rich-ambient),
+    var(--pg-rich-base);
+}
+html.is-audience[data-hero-bg="rich"] .page--audience .pg-photo::after {
+  filter: grayscale(1);
+}
+html.is-founders[data-hero-bg="rich"] .page--founders .pg-photo::after {
+  opacity: var(--fo-rich-arch-opacity);
+  mix-blend-mode: var(--fo-rich-arch-blend);
+}
+html.is-companies[data-hero-bg="rich"] .page--companies .pg-photo::after {
+  opacity: var(--pg-rich-arch-opacity);
+  mix-blend-mode: var(--pg-rich-arch-blend);
+}
+html.is-investors[data-hero-bg="rich"] .page--investors .pg-photo::after {
+  opacity: var(--pg-rich-arch-opacity);
+  mix-blend-mode: var(--pg-rich-arch-blend);
+}
+/* Rich hero mountain and intro band */
+html.is-audience[data-hero-bg="rich"] .page--audience .pg-scene {
+  --pg-land: #080f1c;
+  --scene-ground: #080f1c;
+}
+html.is-founders[data-hero-bg="rich"]
+  .page--founders
+  .hero-content
+  .pg-eyebrow {
+  color: #ffa86e;
+}
+html.is-companies[data-hero-bg="rich"]
+  .page--companies
+  .hero-content
+  .pg-eyebrow {
+  color: #c69a72;
+}
+html.is-investors[data-hero-bg="rich"]
+  .page--investors
+  .hero-content
+  .pg-eyebrow {
+  color: #9dbdf2;
+}
+/* Rich hero text and menu */
+html.is-audience[data-hero-bg="rich"] .page--audience .hero-title {
+  color: #f0ebe9;
+}
+html.is-audience[data-hero-bg="rich"] .page--audience .hero-tagline {
+  color: rgba(240, 235, 233, 0.8);
+}
+html.is-audience[data-hero-bg="rich"] .page--audience .primary-cta {
+  color: #f0ebe9;
+  border-color: rgba(240, 235, 233, 0.45);
+}
+html.is-audience[data-hero-bg="rich"] .page--audience .primary-cta:hover,
+html.is-audience[data-hero-bg="rich"]
+  .page--audience
+  .primary-cta:focus-visible {
+  color: #14161f;
+  background: #f0ebe9;
+  border-color: #f0ebe9;
+}
+html.is-audience[data-hero-bg="rich"]
+  .page--audience
+  .top-nav:not(.is-scrolled) {
+  background: none;
+}
+html.is-audience[data-hero-bg="rich"]
+  .page--audience
+  .top-nav:not(.is-scrolled)
+  .wordmark,
+html.is-audience[data-hero-bg="rich"]
+  .page--audience
+  .top-nav:not(.is-scrolled)
+  .top-nav__menu
+  a,
+html.is-audience[data-hero-bg="rich"]
+  .page--audience
+  .top-nav:not(.is-scrolled)
+  .top-nav__lead {
+  color: #f0ebe9;
+}
+html.is-audience[data-hero-bg="rich"]
+  .page--audience
+  .top-nav:not(.is-scrolled)
+  .nav-cta {
+  color: #f0ebe9;
+  border-color: rgba(240, 235, 233, 0.45);
+}
+/* Rich content sections: Founders */
+html.is-founders[data-hero-bg="rich"]
+  .page--founders
+  :is(.aud-work--founders, .aud-expertise--journey) {
+  --jn-bg: #0b111e;
+  --jn-title: #f4ece7;
+  --jn-lede: rgba(226, 222, 220, 0.74);
+  --jn-num: #ffa86e;
+  --jn-name: #f4ece7;
+  --jn-copy: rgba(214, 214, 220, 0.72);
+  --jn-line: #f39a62;
+  --jn-line-glow: rgba(255, 150, 90, 0.55);
+  --jn-dot: #ff7a3d;
+  --jn-dot-ring: rgba(255, 122, 61, 0.2);
+  --jn-dot-glow: rgba(255, 130, 70, 0.6);
+  --jn-link: rgba(255, 168, 110, 0.45);
+  --jn-light-on: 0;
+  --jn-rich-on: 1;
+}
+html.is-founders[data-hero-bg="rich"] .page--founders .aud-work--founders {
+  --jn-bg: #0f121c;
+}
+html.is-founders[data-hero-bg="rich"]
+  body.page--founders
+  .aud-expertise.aud-expertise--journey {
+  --pg-xc: #ffa86e;
+  --pg-xc-rgb: 255, 168, 110;
+  --pg-xg-rgb: 255, 97, 44;
+  --pg-xg-a: 0.36;
+  --pg-xg-soft: 0.14;
+}
+/* Rich content sections: Companies */
+html.is-companies[data-hero-bg="rich"]
+  .page--companies
+  :is(.aud-work--companies, .aud-expertise--journey) {
+  --jn-title: #f4ece7;
+  --jn-lede: rgba(226, 222, 220, 0.74);
+  --jn-num: #c69a72;
+  --jn-name: #f4ece7;
+  --jn-copy: rgba(214, 214, 220, 0.72);
+  --jn-line: #c69a72;
+  --jn-line-glow: rgba(198, 154, 114, 0.55);
+  --jn-dot: #d59a66;
+  --jn-dot-ring: rgba(213, 154, 102, 0.2);
+  --jn-dot-glow: rgba(198, 154, 114, 0.6);
+  --jn-link: rgba(198, 154, 114, 0.45);
+}
+html.is-companies[data-hero-bg="rich"]
+  .page--companies
+  :is(.aud-work--companies, .aud-expertise--journey) {
+  --jn-bg: #12131b;
+}
+html.is-companies[data-hero-bg="rich"] .page--companies {
+  --pg-sec-glow-rgb: var(--pg-rich-glow-rgb);
+  --pg-glow-a: 0.2;
+  --pg-arch-tint: #c9a98a;
+  --pg-arch-op: 0.08;
+}
+/* Rich content sections: Investors */
+html.is-investors[data-hero-bg="rich"]
+  .page--investors
+  :is(.aud-work--investors, .aud-expertise--journey) {
+  --jn-title: #f4ece7;
+  --jn-lede: rgba(226, 222, 220, 0.74);
+  --jn-num: #8fb3ee;
+  --jn-name: #f4ece7;
+  --jn-copy: rgba(214, 214, 220, 0.72);
+  --jn-line: #6f9be0;
+  --jn-line-glow: rgba(88, 127, 180, 0.6);
+  --jn-dot: #5b8ee0;
+  --jn-dot-ring: rgba(91, 142, 224, 0.2);
+  --jn-dot-glow: rgba(111, 155, 224, 0.6);
+  --jn-link: rgba(111, 155, 224, 0.45);
+}
+html.is-investors[data-hero-bg="rich"]
+  .page--investors
+  :is(.aud-work--investors, .aud-expertise--journey) {
+  --jn-bg: #0c1322;
+}
+html.is-investors[data-hero-bg="rich"] .page--investors,
+html.is-investors[data-hero-bg="rich"]
+  .page--investors
+  :is(.aud-help, .aud-work, .aud-expertise) {
+  --pg-sec-glow-rgb: var(--pg-rich-glow-rgb);
+  --pg-glow-a: 0.2;
+  --pg-arch-tint: #8fb3ee;
+  --pg-arch-op: 0.08;
+}
+html.is-founders[data-hero-bg="rich"] .page--founders .aud-help {
+  isolation: isolate;
+  background: linear-gradient(180deg, #080f1c 0%, #0f121c 100%);
+}
+html.is-companies[data-hero-bg="rich"] .page--companies .aud-help {
+  --pg-help-bg: linear-gradient(180deg, #080f1c 0%, #12131b 100%);
+  --pg-help-title: #f4ece7;
+  --pg-help-lede: rgba(226, 222, 220, 0.74);
+  --pg-help-copy: rgba(226, 222, 220, 0.8);
+  --pg-help-rule: rgba(198, 154, 114, 0.55);
+}
+html.is-investors[data-hero-bg="rich"] .page--investors .aud-help {
+  --pg-help-bg: linear-gradient(180deg, #080f1c 0%, #0c1322 100%);
+  --pg-help-title: #eef2f8;
+  --pg-help-lede: rgba(222, 228, 238, 0.74);
+  --pg-help-copy: rgba(222, 228, 238, 0.8);
+  --pg-help-rule: rgba(111, 155, 224, 0.55);
+}
+html.is-founders[data-hero-bg="rich"] .page--founders .aud-help::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 70% 85% at 84% 30%,
+      rgba(206, 116, 68, 0.2),
+      rgba(206, 116, 68, 0) 72%
+    ),
+    radial-gradient(
+      ellipse 60% 75% at 6% 92%,
+      rgba(206, 116, 68, 0.12),
+      rgba(206, 116, 68, 0) 70%
+    );
+  mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
+}
+html.is-founders[data-hero-bg="rich"]
+  .page--founders
+  :is(.aud-help__title, .aud-help__item) {
+  color: #f4ece7;
+}
+html.is-founders[data-hero-bg="rich"] .page--founders .aud-help__lede {
+  color: rgba(226, 222, 220, 0.74);
+}
+html.is-founders[data-hero-bg="rich"] .page--founders .aud-help__item p {
+  color: rgba(226, 222, 220, 0.8);
+}
+html.is-founders[data-hero-bg="rich"] .page--founders .aud-help__rule {
+  background: rgba(255, 168, 110, 0.55);
+}
+html.is-companies[data-hero-bg="rich"] .page--companies main {
+  --pg-art: var(--pg-art-tan);
+}
+html.is-companies[data-hero-bg="rich"] .page--companies {
+  --pg-art-pos: 100% 50%;
+  --pg-fade: none;
+}
+html.is-companies[data-hero-bg="rich"] .pg-look {
+  display: none;
+}
+html.is-investors[data-hero-bg="rich"] .page--investors .pg-photo::after {
+  background-image: var(--pg-art-rich);
+}
+html.is-investors[data-hero-bg="rich"]
+  .page--investors:has(main[data-inv-look="pillars"]) {
+  --pg-rich-arch-opacity: 0.72;
+}
+html:is(.is-companies, .is-investors)[data-hero-bg="rich"]
+  body.page--audience
+  .aud-expertise.aud-expertise--journey {
+  --pg-xg-a: 0.42;
+  --pg-xg-soft: 0.18;
+}
+html.is-companies[data-hero-bg="rich"]
+  body.page--companies
+  .aud-expertise.aud-expertise--journey {
+  --pg-xc: #c5a184;
+  --pg-xc-rgb: 197, 161, 132;
+  --pg-xg-rgb: 161, 124, 96;
+}
+html.is-investors[data-hero-bg="rich"]
+  body.page--investors
+  .aud-expertise.aud-expertise--journey {
+  --pg-xc: #91b8e2;
+  --pg-xc-rgb: 145, 184, 226;
+  --pg-xg-rgb: 82, 121, 173;
+}
