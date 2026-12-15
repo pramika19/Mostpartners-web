@@ -1,63 +1,87 @@
-import { useRef } from 'react'
-import useInView from '../../hooks/useInView.js'
+import { useEffect, useRef } from 'react'
+import TERRAIN from './terrain.js'
 
-// Growth line in a 1000 x 100 box: "wide" for desktop, "tall" (straight rail) for phones.
-// It eases near each milestone and bends away from the text.
-export function growthLine(x, ends, seed, bendSize) {
-  const n = x.length
-  const y = x.map((_, i) => ends[0] - 0.08 - ((ends[0] - ends[1] - 0.16) * i) / (n - 1))
-  const knots = [[0, ends[0]], ...x.map((t, i) => [t, y[i]]), [1, ends[1]]]
-  const hash = (k) => {
-    const s = Math.sin(k * 127.1 + seed * 311.7) * 43758.5453
-    return s - Math.floor(s)
-  }
-  const noise = (t) => {
-    const i = Math.floor(t)
-    const f = t - i
-    const u = f * f * (3 - 2 * f)
-    return (hash(i) * (1 - u) + hash(i + 1) * u) * 2 - 1
-  }
-  const OCTAVES = [[9, 0.026], [23, 0.013], [57, 0.0065], [140, 0.0032], [330, 0.0015]]
-  const edge = (t) => OCTAVES.reduce((sum, [f, a], k) => sum + a * noise(t * f + k * 17.3), 0)
-  const calm = (t) =>
-    Math.min(...x.map((m) => {
-      const d = Math.min(1, Math.abs(t - m) / 0.035)
-      return d * d * (3 - 2 * d)
-    }))
-  const yAt = (t) => {
-    let k = 0
-    while (k < knots.length - 2 && t > knots[k + 1][0]) k += 1
-    const [[t0, y0], [t1, y1]] = [knots[k], knots[k + 1]]
-    const u = (t - t0) / (t1 - t0)
-    const base = y0 + (y1 - y0) * (0.5 * u + 0.5 * u * u * (3 - 2 * u))
-    // steps alternate below (even) and above (odd)
-    let bend
-    if (k === 0) bend = -0.6 * Math.sin(Math.PI * u)
-    else if (k === knots.length - 2) bend = ((k - 1) % 2 ? 0.6 : -0.6) * Math.sin(Math.PI * u)
-    else bend = ((k - 1) % 2 ? 1 : -1) * Math.sin(2 * Math.PI * u)
-    return base + bendSize * bend + edge(t) * calm(t)
-  }
-  const N = 420
-  const line = (pts) => 'M' + pts.map(([px, py]) => `${px.toFixed(1)} ${py.toFixed(2)}`).join('L')
-  const wide = Array.from({ length: N + 1 }, (_, i) => [(i / N) * 1000, yAt(i / N) * 100])
-  // phone rail: straight, centred under the dots
-  const tall = [[500, 0], [500, 100]]
-  // area under the wide line
-  return { x, y, wide: line(wide), tall: line(tall), ground: line(wide) + 'L1000 100L0 100Z' }
+// Our Expertise: the reference ridge, scaled to the 1000 x 100 box (top = highest point)
+const RIDGE = (() => {
+  const n = TERRAIN.trim().split(/\s+/).map(Number)
+  const pts = []
+  for (let i = 0; i < n.length; i += 2) pts.push([Math.min(n[i] / 2000, 1), (n[i + 1] - 250) / 410])
+  return pts
+})()
+const ridgeAt = (t) => {
+  let k = 0
+  while (k < RIDGE.length - 2 && t > RIDGE[k + 1][0]) k += 1
+  const [[t0, y0], [t1, y1]] = [RIDGE[k], RIDGE[k + 1]]
+  return y0 + ((y1 - y0) * (Math.min(Math.max(t, t0), t1) - t0)) / (t1 - t0)
 }
 
-// How We Work and Our Expertise curve
-export default function GrowthJourney({ line, steps, variant }) {
-  // reveal when How We Work is switched to Curve later
+// Terrain line with checkpoints at x (0-1); y is read off the ridge so the dots sit on it
+export function terrainLine(x) {
+  const wide = 'M' + RIDGE.map(([px, py]) => `${(px * 1000).toFixed(1)} ${(py * 100).toFixed(2)}`).join('L')
+  return { x, y: x.map(ridgeAt), at: ridgeAt, wide, tall: 'M500 0L500 100', ground: wide + 'L1000 100L0 100Z' }
+}
+
+// Desktop: lengthen a step's connector when the ridge rises (or drops) under its text
+function useClearance(ref, line) {
+  useEffect(() => {
+    const root = ref.current
+    if (!root) return undefined
+    const svg = root.querySelector('.jn__line')
+    const wide = window.matchMedia('(min-width: 1024px)')
+    const AIR = 18
+    let width = 0
+    let raf = 0
+    const fit = () => {
+      const steps = root.querySelectorAll('.jn__step')
+      steps.forEach((li) => li.style.removeProperty('--jn-gap'))
+      if (!wide.matches) return
+      const box = svg.getBoundingClientRect()
+      if (!box.width) return
+      steps.forEach((li, i) => {
+        const r = li.getBoundingClientRect()
+        const above = li.classList.contains('jn__step--above')
+        const node = box.top + line.y[i] * box.height
+        const base = above ? node - r.bottom : r.top - node
+        let lo = Infinity
+        let hi = -Infinity
+        for (let px = r.left - 8; px <= r.right + 8; px += 4) {
+          const y = box.top + line.at((px - box.left) / box.width) * box.height
+          lo = Math.min(lo, y)
+          hi = Math.max(hi, y)
+        }
+        const need = (above ? node - lo : hi - node) + AIR
+        if (need > base + 0.5) li.style.setProperty('--jn-gap', `${need.toFixed(1)}px`)
+      })
+    }
+    const queue = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(fit)
+    }
+    const ro = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width === width) return
+      width = entry.contentRect.width
+      queue()
+    })
+    ro.observe(root)
+    document.fonts?.ready.then(queue)
+    wide.addEventListener('change', queue)
+    return () => {
+      cancelAnimationFrame(raf)
+      ro.disconnect()
+      wide.removeEventListener('change', queue)
+    }
+  }, [ref, line])
+}
+
+// Our Expertise terrain
+export default function GrowthJourney({ line, steps }) {
   const ref = useRef(null)
-  useInView(ref, 'is-in', variant === 'work')
+  useClearance(ref, line)
   return (
-    <div className={`jn jn--${variant}`} ref={ref}>
-      {variant === 'expertise' && (
-        <svg className="jn__ground" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path d={line.ground} />
-        </svg>
-      )}
+    <div className="jn jn--expertise" ref={ref}>
+      <svg className="jn__ground" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d={line.ground} />
+      </svg>
       <svg className="jn__line" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path className="jn__path jn__path--wide" d={line.wide} />
         <path className="jn__path jn__path--tall" d={line.tall} />

@@ -6,10 +6,15 @@ const IMG = `${import.meta.env.BASE_URL}images/`
 const ART = {
   '--ct-photo': `url("${IMG}background.webp")`,
   '--ct-photo-1920': `url("${IMG}background-1920.webp")`,
+  '--ct-arch': `url("${IMG}hww-companies-areas.webp")`,
 }
 
-// Audience choice sent with the enquiry (optional)
-const AUDIENCES = ['Founders', 'Companies', 'Investors']
+// Audience choice sent with the enquiry (optional); icons drawn on a 28 x 28 grid
+const AUDIENCES = [
+  { name: 'Founders', icon: <><path d="M3 19 10 5l5 9 3-5 7 10H3Z" /><path d="m7 11 3 3 3-3" /></> },
+  { name: 'Companies', icon: <path d="M3 23V9h6V3h9v20M9 23V9m9 3h7v11H3M12 7h3m-3 4h3m-3 4h3m-3 4h3M5.5 13h1m-1 4h1M21 16h1m-1 4h1" /> },
+  { name: 'Investors', icon: <><rect x="3" y="15" width="5" height="8" /><rect x="11" y="9" width="5" height="14" /><rect x="19" y="3" width="5" height="20" /></> },
+]
 
 // Stars: x, y, size, alpha, duration, delay
 const STARS = [
@@ -203,7 +208,7 @@ export default function Contact() {
         <section className="contact-band" id="contact" aria-labelledby="contact-band-title">
           <div className="contact-band__inner">
             <div className="contact-band__intro" data-reveal>
-              <p className="contact-band__eyebrow">— let’s connect —</p>
+              <p className="contact-band__eyebrow"><span aria-hidden="true">—</span> let’s connect <span aria-hidden="true">—</span></p>
               <h2 className="contact-band__title" id="contact-band-title">
                 Let’s <span>build</span>
                 <br />
@@ -248,10 +253,11 @@ export default function Contact() {
                 <fieldset className="contact-audience">
                   <legend className="contact-audience__legend">I’m reaching out as a…</legend>
                   <div className="contact-audience__options">
-                    {AUDIENCES.map((name) => (
+                    {AUDIENCES.map(({ name, icon }) => (
                       <label key={name} className={`contact-audience__option contact-audience__option--${name.toLowerCase()}`}>
+                        <svg className="contact-audience__icon" viewBox="0 0 28 28" aria-hidden="true">{icon}</svg>
                         <input type="radio" name="audience" value={name} />
-                        <span>{name}</span>
+                        <span className="contact-audience__name">{name}</span>
                       </label>
                     ))}
                   </div>

@@ -2156,10 +2156,18 @@ html.is-contact {
   }
 }
 .is-contact .contact-band {
-  --btn-fill: #fff;
-  --btn-on-fill: var(--navy-deep);
-  --btn-fill-hover: #fff;
+  --btn-fill: #060d18;
+  --btn-on-fill: var(--orange-soft);
+  --btn-fill-hover: #060d18;
   --focus-ring: #a8380b;
+  /* page colours: Founders soft orange, Companies latte, Investors slate */
+  --ct-orange-rgb: 255, 176, 119;
+  --ct-latte-rgb: 199, 166, 138;
+  --ct-slate-rgb: 152, 170, 189;
+  --ct-glow-a: 0.26;
+  --ct-arch-op: 0.08;
+  /* small label text: deeper shade of the soft orange so it stays readable */
+  --ct-label: #9a5424;
 }
 .is-contact .contact-form__submit.ct-btn {
   width: 100%;
@@ -2659,11 +2667,17 @@ html.is-contact {
 .is-contact .contact-band__form {
   min-width: 0;
   padding-left: clamp(36px, 4.4vw, 80px);
-  border-left: 1px solid rgba(28, 20, 25, 0.1);
+  background: linear-gradient(
+      180deg,
+      rgba(var(--ct-orange-rgb), 0.85),
+      rgba(var(--ct-orange-rgb), 0.35) 55%,
+      rgba(var(--ct-orange-rgb), 0)
+    )
+    0 0 / 1px 100% no-repeat;
 }
 .is-contact .contact-band__eyebrow {
   margin: 0 0 var(--eyebrow-gap);
-  color: var(--orange);
+  color: var(--ct-label);
   font:
     500 var(--fs-eyebrow) / var(--lh-eyebrow) "Montserrat",
     "Montserrat Fallback",
@@ -2684,8 +2698,8 @@ html.is-contact {
     sans-serif;
   letter-spacing: var(--ls-heading);
 }
-.is-contact .contact-band__title span {
-  color: var(--orange);
+.is-contact :is(.contact-band__eyebrow, .contact-band__title) span {
+  color: var(--orange-soft);
 }
 .is-contact .contact-band__lede {
   max-width: 30em;
@@ -2715,7 +2729,7 @@ html.is-contact {
   width: 22px;
   height: 22px;
   margin-top: 1px;
-  color: var(--orange);
+  color: var(--orange-soft);
 }
 .is-contact .contact-channels__label {
   display: block;
@@ -2743,7 +2757,7 @@ html.is-contact {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
-  text-decoration-color: var(--orange);
+  text-decoration-color: var(--orange-soft);
   transition:
     color 220ms ease,
     text-decoration-color 220ms ease;
@@ -2760,7 +2774,7 @@ html.is-contact {
   width: 40px;
   height: 40px;
   margin-top: 30px;
-  border: 1px solid rgba(28, 20, 25, 0.2);
+  border: 1px solid rgba(var(--ct-orange-rgb), 0.7);
   border-radius: 50%;
   color: var(--ct-ink);
   transition:
@@ -2773,8 +2787,8 @@ html.is-contact {
 }
 .is-contact .contact-social:hover,
 .is-contact .contact-social:focus-visible {
-  background-color: rgba(255, 97, 44, 0.1);
-  border-color: var(--orange);
+  background-color: rgba(var(--ct-orange-rgb), 0.16);
+  border-color: var(--orange-soft);
 }
 .is-contact :is(a.contact-channels__value, .contact-social):focus-visible {
   outline: 2px solid var(--focus-ring);
@@ -2806,15 +2820,25 @@ html.is-contact {
 }
 .is-contact .contact-audience__option {
   --tone: #d17e5f;
-  --tint: 209, 126, 95;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 0 14px;
-  border: 1px solid rgba(var(--tint), 0.32);
+  --tint: var(--ct-orange-rgb);
+  --icon: var(--orange-soft);
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  align-content: space-between;
+  column-gap: 10px;
+  row-gap: 14px;
+  min-height: 92px;
+  padding: 14px 14px 13px 16px;
+  border: 1px solid rgba(var(--tint), 0.38);
   border-radius: 4px;
-  background: rgba(var(--tint), 0.06);
+  background: linear-gradient(
+    150deg,
+    rgba(var(--tint), 0.13),
+    rgba(var(--tint), 0.04) 70%
+  );
+  background-color: rgba(255, 255, 255, 0.3);
   color: var(--ct-ink);
   font:
     500 15px / 1.2 "Outfit",
@@ -2824,24 +2848,40 @@ html.is-contact {
     sans-serif;
   cursor: pointer;
   transition:
-    background-color 220ms ease,
-    border-color 220ms ease;
+    background-color 260ms ease,
+    border-color 260ms ease;
 }
-/* Page colours: Companies latte, Investors slate */
+/* Page colours: Founders warm orange, Companies latte, Investors slate */
 .is-contact .contact-audience__option--companies {
   --tone: #8f6446;
-  --tint: 199, 166, 138;
+  --tint: var(--ct-latte-rgb);
+  --icon: #a17c60;
 }
 .is-contact .contact-audience__option--investors {
   --tone: #4d6a8c;
-  --tint: 152, 170, 189;
+  --tint: var(--ct-slate-rgb);
+  --icon: #8195b0;
+}
+.is-contact .contact-audience__icon {
+  grid-area: 1 / 1;
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: var(--icon);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.is-contact .contact-audience__name {
+  grid-area: 2 / 1 / 3 / 4;
+  align-self: end;
 }
 .is-contact .contact-audience__option:hover {
-  background-color: rgba(var(--tint), 0.11);
-  border-color: rgba(var(--tint), 0.6);
+  background-color: rgba(var(--tint), 0.1);
+  border-color: rgba(var(--tint), 0.7);
 }
 .is-contact .contact-audience__option:has(input:checked) {
-  background-color: rgba(var(--tint), 0.17);
+  background-color: rgba(var(--tint), 0.16);
   border-color: var(--tone);
 }
 .is-contact .contact-audience__option:has(input:focus-visible) {
@@ -2849,11 +2889,12 @@ html.is-contact {
   outline-offset: 2px;
 }
 .is-contact .contact-audience__option input {
-  flex: none;
+  grid-area: 1 / 3;
+  align-self: start;
   width: 14px;
   height: 14px;
-  margin: 0;
-  border: 1.5px solid rgba(var(--tint), 0.85);
+  margin: 2px 0 0;
+  border: 1.5px solid rgba(var(--tint), 0.9);
   border-radius: 50%;
   background: transparent;
   appearance: none;
@@ -2893,7 +2934,7 @@ html.is-contact {
   }
   .is-contact .contact-band__form {
     padding-left: 0;
-    border-left: 0;
+    background: none;
   }
 }
 @media (max-width: 1023px) {
@@ -2931,16 +2972,20 @@ html.is-contact {
     gap: 8px;
   }
   .is-contact .contact-audience__option {
-    gap: 8px;
-    padding: 0 10px;
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    row-gap: 10px;
+    min-height: 80px;
+    padding: 11px 10px 11px 12px;
     font-size: 14px;
   }
+  .is-contact .contact-audience__icon {
+    width: 24px;
+    height: 24px;
+  }
 }
-
 @media (max-width: 399px) {
   .is-contact .contact-audience__option {
-    gap: 6px;
-    padding: 0 8px;
+    padding-inline: 10px 9px;
     font-size: 13.5px;
   }
   .is-contact .contact-audience__option input {
@@ -2948,21 +2993,100 @@ html.is-contact {
     height: 12px;
   }
 }
-/* Submit: white, soft orange light inside on hover */
+/* Submit: dark navy, soft orange text, warm border and glow on hover */
 .is-contact .contact-band .contact-form__submit {
-  border-color: rgba(28, 20, 25, 0.14);
+  border-color: #060d18;
 }
 .is-contact .contact-band .contact-form__submit:not(:disabled):hover,
 .is-contact .contact-band .contact-form__submit:not(:disabled):focus-visible,
 .is-contact .contact-band .contact-form__submit:not(:disabled):active {
-  background-image: radial-gradient(
-    ellipse 70% 140% at 50% 100%,
-    rgba(255, 97, 44, 0.16),
-    rgba(255, 97, 44, 0.05) 60%,
-    transparent 100%
+  border-color: rgba(var(--ct-orange-rgb), 0.6);
+  box-shadow:
+    0 0 0 3px rgba(var(--ct-orange-rgb), 0.1),
+    0 14px 30px -18px rgba(var(--ct-orange-rgb), 0.75);
+}
+
+/* Contact section depth: page-colour glows + faint architecture on the left */
+.is-contact .contact-band {
+  isolation: isolate;
+  background:
+    radial-gradient(
+      ellipse 46% 62% at 4% 42%,
+      rgba(var(--ct-orange-rgb), var(--ct-glow-a)),
+      rgba(var(--ct-orange-rgb), 0) 100%
+    ),
+    radial-gradient(
+      ellipse 52% 48% at 52% 104%,
+      rgba(var(--ct-latte-rgb), calc(var(--ct-glow-a) * 1.15)),
+      rgba(var(--ct-latte-rgb), 0) 100%
+    ),
+    radial-gradient(
+      ellipse 46% 56% at 98% -4%,
+      rgba(var(--ct-slate-rgb), calc(var(--ct-glow-a) * 1.15)),
+      rgba(var(--ct-slate-rgb), 0) 100%
+    ),
+    #f0ebe9;
+}
+.is-contact .contact-band::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  width: min(100%, 1100px);
+  opacity: var(--ct-arch-op);
+  background: linear-gradient(35deg, var(--orange-soft), #a17c60 45%, #8195b0);
+  mask-image:
+    linear-gradient(90deg, #000 20%, transparent 78%),
+    linear-gradient(0deg, #000 10%, transparent 72%), var(--ct-arch);
+  mask-size:
+    100% 100%,
+    100% 100%,
+    auto 115%;
+  mask-position:
+    0 0,
+    0 0,
+    0 100%;
+  mask-repeat: no-repeat;
+  mask-composite: intersect;
+  pointer-events: none;
+}
+/* Hero journey line runs on into the section and fades out */
+.is-contact .page--contact .contact-band::before {
+  height: clamp(120px, 13vw, 210px);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 168, 110, 0.55),
+    rgba(var(--ct-orange-rgb), 0.22) 55%,
+    rgba(var(--ct-orange-rgb), 0)
   );
-  border-color: rgba(255, 97, 44, 0.45);
-  box-shadow: 0 14px 30px -20px rgba(255, 97, 44, 0.55);
+}
+@media (max-width: 1023px) {
+  .is-contact .page--contact .contact-band::before {
+    height: 96px;
+  }
+  .is-contact .contact-band {
+    --ct-glow-a: 0.2;
+    --ct-arch-op: 0.05;
+  }
+}
+/* Fields: soft orange underline on focus */
+.is-contact .contact-band {
+  --ct-focus: #a8380b;
+}
+.is-contact .contact-form__field input,
+.is-contact .contact-form__field textarea {
+  transition:
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+.is-contact .contact-band .contact-form__field :is(input, textarea):focus,
+.is-contact
+  .contact-band
+  .contact-form__field
+  :is(input, textarea):focus-visible {
+  outline: none;
+  border-bottom-color: var(--orange-soft);
+  box-shadow: 0 1px 0 0 var(--orange-soft);
 }
 
 /* Footer (same as Home) */

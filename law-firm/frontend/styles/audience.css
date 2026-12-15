@@ -3229,11 +3229,7 @@ html.is-companies:not([data-hero-bg="rich"])
   --jn-rich-on: 0;
   --jn-theme: 600ms ease;
   --jn-draw: 2600ms;
-  --jn-h: clamp(230px, 23vw, 330px);
-  --jn-gap: clamp(40px, 3.6vw, 56px);
-  --jn-w: min(290px, 20vw);
   --jn-dot-size: var(--marker-size, 11px);
-  --jn-dot-y: calc(var(--fs-h4) * var(--lh-h4) / 2);
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -3293,11 +3289,7 @@ html.is-companies:not([data-hero-bg="rich"])
   --jn-link: rgba(var(--aud-accent-rgb), 0.5);
   --jn-theme: 600ms ease;
   --jn-draw: 2600ms;
-  --jn-h: clamp(230px, 23vw, 330px);
-  --jn-gap: clamp(40px, 3.6vw, 56px);
-  --jn-w: min(290px, 20vw);
   --jn-dot-size: var(--marker-size, 11px);
-  --jn-dot-y: calc(var(--fs-h4) * var(--lh-h4) / 2);
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -3371,11 +3363,7 @@ html.is-companies:not([data-hero-bg="rich"])
   --jn-link: rgba(var(--aud-accent-rgb), 0.5);
   --jn-theme: 600ms ease;
   --jn-draw: 2600ms;
-  --jn-h: clamp(230px, 23vw, 330px);
-  --jn-gap: clamp(40px, 3.6vw, 56px);
-  --jn-w: min(290px, 20vw);
   --jn-dot-size: var(--marker-size, 11px);
-  --jn-dot-y: calc(var(--fs-h4) * var(--lh-h4) / 2);
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -3442,7 +3430,7 @@ html.is-companies:not([data-hero-bg="rich"])
   --jn-w: min(250px, 20vw);
 }
 .is-companies .page--companies .aud-expertise--journey {
-  --jn-w: min(250px, 18.5vw);
+  --jn-w: min(250px, 17.5vw);
 }
 .is-investors .page--investors .aud-expertise--journey {
   --jn-w: min(250px, 20vw);
@@ -3657,19 +3645,7 @@ html.is-companies:not([data-hero-bg="rich"])
   }
 }
 @media (max-width: 1023px) {
-  .is-founders
-    .page--founders
-    :is(.aud-work--founders, .aud-expertise--journey) {
-    --jn-rail: 30px;
-  }
-  .is-companies
-    .page--companies
-    :is(.aud-work--companies, .aud-expertise--journey) {
-    --jn-rail: 30px;
-  }
-  .is-investors
-    .page--investors
-    :is(.aud-work--investors, .aud-expertise--journey) {
+  .is-audience .page--audience .aud-expertise--journey {
     --jn-rail: 30px;
   }
   .is-audience .jn {
@@ -3768,8 +3744,8 @@ html.is-companies:not([data-hero-bg="rich"])
 .is-investors .pg-look-swatch--pillars {
   background: repeating-linear-gradient(90deg, #98aabd 0 3px, #ffffff 3px 6px);
 }
-/* Hero line colour: Orange */
-:is(.is-companies, .is-investors) main[data-line="orange"] .hz-trail {
+/* Hero line: orange (Original) */
+html:is(.is-companies, .is-investors):not([data-hero-bg="rich"]) .hz-trail {
   --trail-line: rgba(255, 168, 110, 0.95);
   --trail-glow: rgba(255, 168, 110, 0.46);
   --marker-core: #ff612c;
@@ -4003,5 +3979,121 @@ html.is-companies:not([data-hero-bg="rich"])
   to {
     opacity: 0.54;
     transform: translate(1.8%, -1%) scale(1.14);
+  }
+}
+/* ORANGE ACCENTS (Original): the brand orange read on html, before the pages recolour --orange */
+html.is-audience {
+  --brand-orange: var(--orange);
+}
+html.is-audience:not([data-hero-bg="rich"]) .page--audience .aud-help__rule {
+  background: color-mix(in srgb, var(--brand-orange) 50%, transparent);
+}
+/* Our Expertise numbers: brand orange in every theme and palette */
+html.is-audience body.page--audience .aud-expertise--journey .jn__num {
+  color: var(--brand-orange);
+}
+/* HOW WE WORK SIGNATURE LINE (Original): the heading dash grows into a journey line */
+.aws-sig {
+  display: none;
+}
+html.is-audience:not([data-hero-bg="rich"]) .page--audience .aud-work__head {
+  position: relative;
+}
+/* the line takes over from the dash; the dash keeps its space so nothing moves */
+html.is-audience:not([data-hero-bg="rich"])
+  .aud-work:is(.aud-work--founders, .aud-work--companies, .aud-work--investors)
+  .aud-work__head::after {
+  background: transparent;
+}
+html.is-audience:not([data-hero-bg="rich"]) .page--audience .aws-sig {
+  --sig-h: clamp(40px, 4vw, 60px);
+  --sig-draw: 1700ms;
+  --sig-delay: 350ms;
+  position: absolute;
+  top: calc(100% - 0.5px);
+  left: 0;
+  display: block;
+  width: calc(100% + clamp(48px, 7vw, 120px) - 28px);
+  height: var(--sig-h);
+  pointer-events: none;
+}
+.aws-sig svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.aws-sig path {
+  fill: none;
+  stroke: url(#aws-sig-ink);
+  stroke-width: 1;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.aws-sig__point {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff612c;
+  box-shadow:
+    0 0 0 3px rgba(255, 97, 44, 0.1),
+    0 0 10px rgba(255, 97, 44, 0.3);
+  transform: translate(-50%, -50%);
+}
+.aws-sig__point::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 140, 90, 0.32),
+    transparent
+  );
+  opacity: 0.6;
+}
+@media (max-width: 767px) {
+  html.is-audience:not([data-hero-bg="rich"]) .page--audience .aws-sig {
+    --sig-h: 14px;
+    width: min(78%, 300px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aws-sig path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset var(--sig-draw) cubic-bezier(0.45, 0, 0.25, 1)
+      var(--sig-delay);
+  }
+  .aws-sig__point {
+    opacity: 0;
+    scale: 0.4;
+    transition:
+      opacity 500ms ease
+        calc(var(--sig-delay) + var(--at) * var(--sig-draw) - 150ms),
+      scale 600ms cubic-bezier(0.2, 0.9, 0.3, 1.3)
+        calc(var(--sig-delay) + var(--at) * var(--sig-draw) - 150ms);
+  }
+  .aud-work:has(.aws.is-in) .aws-sig path {
+    stroke-dashoffset: 0;
+  }
+  .aud-work:has(.aws.is-in) .aws-sig__point {
+    opacity: 1;
+    scale: 1;
+  }
+  .aud-work:has(.aws.is-in) .aws-sig__point::after {
+    animation: aws-sig-glow 5s ease-in-out
+      calc(var(--sig-delay) + var(--sig-draw)) infinite alternate;
+  }
+}
+@keyframes aws-sig-glow {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
   }
 }

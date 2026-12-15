@@ -3,12 +3,11 @@ import { Link } from 'react-router-dom'
 import ChoicePill from '../components/shared/ChoicePill.jsx'
 import useStoredChoice from '../hooks/useStoredChoice.js'
 import OutcomeSelector from '../components/shared/OutcomeSelector.jsx'
-import OutcomeMatrix from '../components/shared/OutcomeMatrix.jsx'
 import WorkSplit from '../components/shared/WorkSplit.jsx'
-import LayoutPills, { ACHIEVE_IDS, WORK_IDS } from '../components/shared/LayoutPills.jsx'
-import useInView from '../hooks/useInView.js'
+import WorkSignature from '../components/shared/WorkSignature.jsx'
+import LayoutPills, { ACHIEVE_IDS } from '../components/shared/LayoutPills.jsx'
 import startAudienceMotion from '../hooks/audienceMotion.js'
-import GrowthJourney, { growthLine } from '../components/shared/GrowthJourney.jsx'
+import GrowthJourney, { terrainLine } from '../components/shared/GrowthJourney.jsx'
 
 // Audience page; audienceMotion.js runs the motion
 
@@ -29,25 +28,23 @@ const LOOKS = [
   { id: 'tan-waves', label: 'Tan waves', swatch: '#c7a68a' },
   { id: 'waves', label: 'Grey waves', swatch: '#8d8d90' },
 ]
-// Hero glowing line: page colour or the Founders orange
-const LINES = [
-  { id: 'page', label: 'Soft', swatch: '#e5ceb7' },
-  { id: 'orange', label: 'Orange', swatch: '#ffa86e' },
-]
-const ACHIEVE_INTRO = 'Strong legal foundations that keep your organisation moving forward.'
+const ACHIEVE_INTRO = 'From operations and hiring to capital raises and cross-border expansion.'
 // What We Help You Achieve: label = Selector title, text = original copy
 const ACHIEVE = [
-  { label: 'Structure for scale', text: 'Group structures and governance designed for the company you are becoming.' },
-  { label: 'Contracts that work', text: 'Commercial terms that protect you without slowing down sales.' },
-  { label: 'Compliant operations', text: 'GDPR, employment and regulatory compliance handled with care.' },
-  { label: 'Protected IP', text: 'Your brand, software and know-how secured in every market.' },
-  { label: 'Motivated teams', text: 'Incentive and equity programmes that attract and retain talent.' },
-  { label: 'New markets', text: 'Cross-border expansion across Europe, the US and the UK.' },
+  { label: 'Foundations for scale', text: 'Build strong legal foundations for operations and scale' },
+  { label: 'Investment readiness', text: 'Become investment-ready with clean structures, compliant processes, and clear governance' },
+  { label: 'Raising capital', text: 'Raise capital (equity, debt, and venture debt) with investor-aligned documentation' },
+  { label: 'Clear contracts', text: 'Sign clients, partners, and suppliers with clear, well-structured contracts' },
+  { label: 'Growing teams', text: 'Manage employment, contractor relationships, and incentive programs as your team grows' },
+  { label: 'Products and partnerships', text: 'Support product launches, partnerships, and platform development' },
+  { label: 'IP and brand', text: 'Protect IP, technology, and brand assets' },
+  { label: 'Cross-border expansion', text: 'Navigate cross-border expansion and compliance' },
+  { label: 'M&A and reorganisations', text: 'Execute M&A, strategic transactions, and reorganisations' },
 ]
 
 // How We Work with Companies, in page order
 const WORK_STEPS = [
-  { name: 'Clear, scalable legal frameworks', copy: 'That support operations, investment readiness, and organisational growth.' },
+  { name: 'Clear, scalable legal frameworks', copy: 'That supports operations, investment readiness, and organisational growth.' },
   { name: 'Commercial and product-minded guidance', copy: 'Aligned with your business model.' },
   { name: 'Cross-border capability', copy: 'Across Poland, the UK, the US, and other key markets.' },
   { name: 'Collaboration with internal teams', copy: 'Leadership, finance, HR, and in-house legal.' },
@@ -67,20 +64,17 @@ const EXPERTISE_STEPS = [
   { num: '09', name: 'M&A, corporate transactions, and due diligence' },
 ]
 
-const WORK_LINE = growthLine([0.12, 0.31, 0.5, 0.69, 0.88], [0.93, 0.05], 5, 0.045)
-const EXPERTISE_LINE = growthLine([0.115, 0.2113, 0.3075, 0.4038, 0.5, 0.5963, 0.6925, 0.7888, 0.885], [0.95, 0.05], 11, 0.02)
+const EXPERTISE_LINE = terrainLine([0.115, 0.2113, 0.3075, 0.4038, 0.5, 0.5963, 0.6925, 0.7888, 0.885])
 
 export default function Companies() {
   const [look, setLook] = useStoredChoice('companies-look', ['tan-waves', 'waves'], 'tan-waves')
-  const [line, setLine] = useStoredChoice('companies-line', ['page', 'orange'], 'page')
-  const [achieveLayout, setAchieveLayout] = useStoredChoice('achieve-view', ACHIEVE_IDS, 'matrix')
-  const [workLayout, setWorkLayout] = useStoredChoice('work-view', WORK_IDS, 'split')
+  const [achieveLayout, setAchieveLayout] = useStoredChoice('achieve-view', ACHIEVE_IDS, 'selector')
   useEffect(() => startAudienceMotion(), [])
 
   return (
     <>
       <div className="scroll-progress" aria-hidden="true" />
-      <main id="main" tabIndex={-1} className="audience-page" data-look={look} data-line={line} style={ART}>
+      <main id="main" tabIndex={-1} className="audience-page" data-look={look} style={ART}>
 
       <div className="pg-scene">
           <section className="hero" aria-labelledby="hero-title">
@@ -98,7 +92,7 @@ export default function Companies() {
                       <path className="hz-trail__path" d="M0.0 398.7 3.0 397.8 6.0 397.0 9.0 396.2 12.0 395.5 15.0 394.8 18.0 394.3 21.0 393.8 24.0 393.4 27.0 393.2 30.0 392.4 33.0 391.6 36.0 391.1 39.0 390.7 42.0 390.4 45.0 390.3 48.0 390.1 51.0 390.0 54.0 389.8 57.0 389.7 60.0 389.4 63.0 389.1 66.0 388.7 69.0 388.1 72.0 387.3 75.0 386.4 78.0 385.3 81.0 384.2 84.0 383.0 87.0 381.8 90.0 380.7 93.0 379.6 96.0 378.7 99.0 377.9 102.0 377.3 105.0 376.8 108.0 376.5 111.0 376.2 114.0 376.1 117.0 375.9 120.0 375.8 123.0 375.6 126.0 375.4 129.0 375.2 132.0 374.9 135.0 374.6 138.0 374.4 141.0 374.1 144.0 373.8 147.0 373.5 150.0 373.3 153.0 373.1 156.0 372.9 159.0 372.8 162.0 372.7 165.0 372.7 168.0 372.6 171.0 372.6 174.0 372.5 177.0 372.3 180.0 372.1 183.0 371.8 186.0 371.4 189.0 370.9 192.0 370.2 195.0 369.4 198.0 368.5 201.0 367.6 204.0 366.6 207.0 365.7 210.0 364.8 213.0 364.0 216.0 363.3 219.0 362.8 222.0 362.3 225.0 361.9 228.0 361.6 231.0 361.4 234.0 361.3 237.0 361.4 240.0 361.4 243.0 361.6 246.0 361.7 249.0 361.9 252.0 362.0 255.0 362.0 258.0 362.1 261.0 362.1 264.0 362.2 267.0 362.5 270.0 362.8 273.0 363.2 276.0 363.8 279.0 364.4 282.0 365.1 285.0 365.9 288.0 366.7 291.0 367.5 294.0 368.4 297.0 369.1 300.0 369.8 303.0 370.2 306.0 370.6 309.0 370.9 312.0 371.1 315.0 371.2 318.0 371.3 321.0 371.3 324.0 371.2 327.0 370.9 330.0 370.6 333.0 370.1 336.0 369.6 339.0 369.1 342.0 368.5 345.0 367.9 348.0 367.1 351.0 366.3 354.0 365.5 357.0 364.5 360.0 363.5 363.0 362.3 366.0 360.9 369.0 359.3 372.0 357.5 375.0 355.6 378.0 353.5 381.0 351.3 384.0 349.0 387.0 346.8 390.0 344.7 393.0 342.9 396.0 341.3 399.0 340.1 402.0 338.9 405.0 337.9 408.0 336.9 411.0 336.2 414.0 335.5 417.0 334.9 420.0 334.5 423.0 334.5 426.0 334.4 429.0 334.4 432.0 334.6 435.0 335.3 438.0 336.1 441.0 336.8 444.0 337.6 447.0 338.6 450.0 339.5 453.0 340.3 456.0 341.0 459.0 341.6 462.0 342.3 465.0 343.1 468.0 344.1 471.0 345.0 474.0 345.9 477.0 346.7 480.0 347.2 483.0 347.7 486.0 348.1 489.0 348.2 492.0 347.8 495.0 347.6 498.0 347.7 501.0 348.3 504.0 349.1 507.0 351.1 510.0 353.8 513.0 357.1 516.0 360.2 519.0 363.2 522.0 366.0 525.0 368.7 528.0 371.5 531.0 373.9 534.0 376.2 537.0 378.4 540.0 380.5 543.0 382.4 546.0 384.1 549.0 385.8 552.0 387.1 555.0 387.9 558.0 387.9 561.0 387.4 564.0 385.7 567.0 383.3 570.0 380.5 573.0 377.9 576.0 375.7 579.0 373.6 582.0 371.6 585.0 369.7 588.0 368.3 591.0 367.2 594.0 366.1 597.0 365.1 600.0 364.2 603.0 363.3 606.0 362.2 609.0 361.0 612.0 359.6 615.0 358.2 618.0 356.5 621.0 354.7 624.0 352.8 627.0 350.8 630.0 348.8 633.0 346.9 636.0 345.1 639.0 343.4 642.0 341.8 645.0 340.3 648.0 338.9 651.0 337.6 654.0 336.4 657.0 335.2 660.0 334.0 663.0 332.8 666.0 331.6 669.0 330.6 672.0 329.9 675.0 330.1 678.0 330.6 681.0 331.3 684.0 332.1 687.0 333.0 690.0 334.2 693.0 335.7 696.0 337.2 699.0 338.9 702.0 340.6 705.0 342.3 708.0 344.1 711.0 346.0 714.0 347.9 717.0 349.8 720.0 351.8 723.0 353.9 726.0 356.1 729.0 358.4 732.0 360.0 735.0 361.5 738.0 363.0 741.0 364.4 746.0 364.3 749.0 366.0 752.0 368.1 755.0 369.7 758.0 371.2 761.0 372.8 764.0 374.1 767.0 375.0 770.0 376.8 773.0 377.9 776.0 379.3 779.0 380.2 782.0 381.9 785.0 384.3 788.0 386.0 791.0 387.1 794.0 390.0 797.0 391.7 800.0 393.0 803.0 395.1 806.0 395.8 809.0 396.7 812.0 399.8 815.0 402.1 818.0 404.9 821.0 407.1 824.0 409.8 827.0 411.9 830.0 413.7 833.0 415.0 836.0 415.9 839.0 416.9 842.0 418.9 845.0 420.2 848.0 421.2 851.0 423.0 854.0 426.1 857.0 426.9 860.0 427.6 863.0 428.2 866.0 428.2 869.0 426.0 872.0 424.5 875.0 425.5 878.0 426.6 881.0 428.0 884.0 429.4 887.0 431.0 890.0 433.3 893.0 433.9 896.0 433.1 899.0 433.5 902.0 433.7 905.0 433.6 908.0 434.6 911.0 435.5 914.0 436.4 917.0 437.2 920.0 439.2 923.0 440.2 926.0 441.9 929.0 441.8 932.0 441.4 935.0 440.8 938.0 439.3 941.0 439.1 944.0 438.7 947.0 438.0 950.0 437.2 953.0 436.7 956.0 436.3 959.0 435.7 962.0 436.2 965.0 436.3 968.0 434.5 971.0 432.0 974.0 429.3 977.0 428.0 980.0 426.2 983.0 426.4 986.0 426.9 989.0 426.7 992.0 426.9 995.0 425.7 998.0 426.6 1001.0 425.5 1004.0 425.1 1007.0 424.2 1010.0 420.9 1013.0 417.5 1016.0 414.6 1019.0 413.3 1022.0 412.3 1025.0 410.8 1028.0 410.4 1031.0 410.3 1034.0 410.8 1037.0 410.6 1040.0 409.2 1043.0 407.3 1046.0 405.4 1049.0 403.7 1052.0 400.1 1055.0 396.8 1058.0 394.1 1061.0 389.7 1064.0 387.1 1067.0 383.2 1070.0 380.0 1073.0 378.8 1076.0 378.1 1079.0 377.1 1082.0 374.8 1085.0 373.1 1088.0 371.0 1091.0 368.5 1094.0 365.3 1097.0 361.9 1100.0 358.0 1103.0 357.1 1106.0 355.9 1109.0 350.5 1112.0 348.8 1115.0 347.1 1118.0 345.4 1121.0 342.3 1124.0 338.9 1127.0 335.5 1130.0 332.3 1133.0 330.2 1136.0 326.9 1139.0 323.8 1142.0 319.3 1145.0 316.2 1148.0 313.4 1151.0 311.1 1154.0 310.0 1157.0 307.3 1160.0 304.7 1163.0 301.8 1166.0 298.5 1169.0 293.6 1172.0 291.5 1175.0 289.9 1178.0 288.1 1181.0 285.8 1184.0 282.7 1187.0 279.2 1190.0 275.6 1193.0 272.2 1196.0 268.1 1199.0 264.1 1202.0 261.3 1205.0 258.8 1208.0 256.2 1211.0 252.9 1214.0 248.4 1217.0 245.0 1220.0 241.9 1223.0 238.8 1226.0 235.7 1229.0 233.0 1232.0 230.8 1235.0 228.6 1238.0 226.2 1241.0 223.9 1244.0 221.4 1247.0 218.5 1250.0 215.6 1253.0 212.7 1256.0 211.9 1259.0 211.5 1262.0 209.7 1265.0 206.8 1268.0 204.6 1271.0 204.5 1274.0 203.5 1277.0 200.8 1280.0 198.3 1283.0 196.5 1286.0 194.9 1289.0 192.8 1292.0 189.7 1295.0 186.6 1298.0 184.1 1301.0 182.0 1304.0 179.4 1307.0 174.6 1310.0 170.9 1313.0 169.0 1316.0 166.8 1319.0 162.6 1322.0 158.2 1325.0 155.8 1328.0 153.9 1331.0 152.1 1334.0 150.0 1337.0 147.6 1340.0 145.2 1343.0 142.7 1346.0 140.5 1349.0 139.2 1352.0 139.0 1355.0 138.9 1358.0 138.2 1361.0 137.0 1364.0 134.9 1367.0 132.6 1370.0 129.9 1373.0 127.0 1376.0 124.0 1379.0 122.1 1382.0 120.9 1385.0 119.2 1388.0 116.8 1391.0 114.5 1394.0 112.1 1397.0 109.8 1400.0 107.8 1402.9 106.0 1405.7 104.2 1408.6 105.2 1411.5 104.7 1414.3 103.5 1417.2 101.8 1420.1 100.3 1422.9 98.1 1425.8 95.1 1428.7 93.4 1431.5 91.9 1434.4 90.9 1437.3 91.3 1440.1 90.0 1443.0 89.1" />
                   </svg>
                   <span className="hz-trail__point" style={{ '--x': '20.79%', '--y': '56.20%' }} />
-                  <span className="hz-trail__point" style={{ '--x': '52.67%%', '--y': '56.57%%' }} />
+                  <span className="hz-trail__point" style={{ '--x': '52.67%', '--y': '56.57%' }} />
                   <span className="hz-trail__point" style={{ '--x': '81.91%', '--y': '43.27%' }} />
                   <span className="hz-trail__point" style={{ '--x': '94.39%', '--y': '20.71%' }} />
               </div>
@@ -106,13 +100,13 @@ export default function Companies() {
               <div className="hero-content">
                   <p className="pg-eyebrow reveal">For companies</p>
                   <h1 className="hero-title reveal" id="hero-title">
-                      Legal foundations that <br />support your growth.
+                      Legal foundations that support <br />your organisation’s growth.
                   </h1>
-                  <p className="hero-tagline reveal">Structure, contracts and compliance built for organisations scaling across teams, products and markets.</p>
-                  <a className="primary-cta pg-btn reveal" href="#contact">
-                      <span>Book a consultation</span>
+                  <p className="hero-tagline reveal">We help you build the structures, processes, and protections that keep your organisation running smoothly, investment-ready, and prepared for what comes {NB}next.</p>
+                  <a className="primary-cta pg-btn reveal" href="#what-we-help">
+                      <span>Learn more</span>
                       <svg viewBox="0 0 20 20" aria-hidden="true">
-                          <path d="M5 10h10M11 6l4 4-4 4" />
+                          <path d="M10 4v12M6 12l4 4 4-4" />
                       </svg>
                   </a>
               </div>
@@ -120,8 +114,8 @@ export default function Companies() {
           <section className="scene-intro" aria-label="For companies – introduction">
               <span className="scene-spine scene-spine--intro" aria-hidden="true" />
               <div className="scene-intro__inner">
-                  <p className="scene-intro__lead io-reveal">As a company, your focus is on building, scaling, and staying ahead in your market.</p>
-                  <p className="scene-intro__body io-reveal">From commercial contracts and employment to group structuring, financing, and international expansion, we help you build strong legal foundations, reduce risk, and keep your business moving forward.</p>
+                  <p className="scene-intro__lead io-reveal">As your company grows, the legal challenges grow with it {NB}– more clients, more people, more markets, more complexity.</p>
+                  <p className="scene-intro__body io-reveal">Whether you are strengthening operations, expanding internationally, raising capital (equity or debt), or navigating complex commercial or strategic transactions, we ensure your legal setup supports clarity, stability, and sustainable growth.</p>
               </div>
           </section>
       </div>
@@ -131,9 +125,7 @@ export default function Companies() {
               <h2 className="aud-help__title" id="aud-help-title">What we help you achieve</h2>
               <p className="aud-help__lede">{ACHIEVE_INTRO}</p>
           </header>
-          {achieveLayout === 'matrix' ? (
-              <OutcomeMatrix items={ACHIEVE} />
-          ) : achieveLayout === 'selector' ? (
+          {achieveLayout === 'selector' ? (
               <OutcomeSelector items={ACHIEVE} />
           ) : (
               <ul className="aud-help__grid">
@@ -148,11 +140,12 @@ export default function Companies() {
           )}
       </section>
 
-      <section className="aud-work aud-work--companies" data-layout={workLayout} aria-labelledby="aud-work-title">
+      <section className="aud-work aud-work--companies" aria-labelledby="aud-work-title">
           <header className="aud-work__head">
               <h2 className="aud-work__title" id="aud-work-title">How we work with companies</h2>
+              <WorkSignature />
           </header>
-          {workLayout === 'split' ? <WorkSplit steps={WORK_STEPS} /> : <GrowthJourney line={WORK_LINE} steps={WORK_STEPS} variant="work" />}
+          <WorkSplit steps={WORK_STEPS} />
       </section>
 
       <section className="aud-expertise aud-expertise--journey" aria-labelledby="aud-expertise-title">
@@ -160,7 +153,7 @@ export default function Companies() {
               <h2 className="aud-expertise__title" id="aud-expertise-title">Our Expertise</h2>
               <p>Our work is designed to support opportunity, strengthen decisions, and enable sustainable success.</p>
           </div>
-          <GrowthJourney line={EXPERTISE_LINE} steps={EXPERTISE_STEPS} variant="expertise" />
+          <GrowthJourney line={EXPERTISE_LINE} steps={EXPERTISE_STEPS} />
       </section>
 
       <section className="aud-grow" id="contact" aria-labelledby="aud-grow-title">
@@ -180,9 +173,8 @@ export default function Companies() {
           </div>
       </section>
       <div className="aud-looks">
-          <LayoutPills achieve={achieveLayout} setAchieve={setAchieveLayout} work={workLayout} setWork={setWorkLayout} />
+          <LayoutPills achieve={achieveLayout} setAchieve={setAchieveLayout} />
           <ChoicePill className="pg-look" label="Hero" aria="Hero background" options={LOOKS} value={look} onChange={setLook} />
-          <ChoicePill className="pg-line" label="Line" aria="Glowing line colour" options={LINES} value={line} onChange={setLine} />
       </div>
       </main>
     </>

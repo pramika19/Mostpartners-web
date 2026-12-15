@@ -1,13 +1,12 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import startAudienceMotion from '../hooks/audienceMotion.js'
-import GrowthJourney, { growthLine } from '../components/shared/GrowthJourney.jsx'
+import GrowthJourney, { terrainLine } from '../components/shared/GrowthJourney.jsx'
 import useStoredChoice from '../hooks/useStoredChoice.js'
 import OutcomeSelector from '../components/shared/OutcomeSelector.jsx'
-import OutcomeMatrix from '../components/shared/OutcomeMatrix.jsx'
 import WorkSplit from '../components/shared/WorkSplit.jsx'
-import LayoutPills, { ACHIEVE_IDS, WORK_IDS } from '../components/shared/LayoutPills.jsx'
-import useInView from '../hooks/useInView.js'
+import WorkSignature from '../components/shared/WorkSignature.jsx'
+import LayoutPills, { ACHIEVE_IDS } from '../components/shared/LayoutPills.jsx'
 
 // Audience page; audienceMotion.js runs the motion
 
@@ -53,13 +52,11 @@ const EXPERTISE_STEPS = [
   { num: '07', copy: 'M &A, exits, and due diligence support' },
 ]
 
-const WORK_LINE = growthLine([0.15, 0.383, 0.617, 0.85], [0.92, 0.06], 3, 0.06)
-const EXPERTISE_LINE = growthLine([0.12, 0.247, 0.373, 0.5, 0.627, 0.753, 0.88], [0.95, 0.05], 7, 0.03)
+const EXPERTISE_LINE = terrainLine([0.12, 0.247, 0.373, 0.5, 0.627, 0.753, 0.88])
 
 export default function Founders() {
   useEffect(() => startAudienceMotion(), [])
-  const [achieveLayout, setAchieveLayout] = useStoredChoice('achieve-view', ACHIEVE_IDS, 'matrix')
-  const [workLayout, setWorkLayout] = useStoredChoice('work-view', WORK_IDS, 'split')
+  const [achieveLayout, setAchieveLayout] = useStoredChoice('achieve-view', ACHIEVE_IDS, 'selector')
 
   return (
     <>
@@ -127,9 +124,7 @@ export default function Founders() {
               <h2 className="aud-help__title" id="aud-help-title">What We Help You Achieve</h2>
               <p className="aud-help__lede">Just a glimpse of how legal pulls its weight when scaling fast and across borders {NB}– pick the ones that {NB}matter.</p>
           </header>
-          {achieveLayout === 'matrix' ? (
-              <OutcomeMatrix items={ACHIEVE} />
-          ) : achieveLayout === 'selector' ? (
+          {achieveLayout === 'selector' ? (
               <OutcomeSelector items={ACHIEVE} />
           ) : (
               <ul className="aud-help__grid">
@@ -143,11 +138,12 @@ export default function Founders() {
           )}
       </section>
 
-      <section className="aud-work aud-work--founders" data-layout={workLayout} aria-labelledby="aud-work-title">
+      <section className="aud-work aud-work--founders" aria-labelledby="aud-work-title">
           <header className="aud-work__head">
               <h2 className="aud-work__title" id="aud-work-title">How We Work with Founders</h2>
+              <WorkSignature />
           </header>
-          {workLayout === 'split' ? <WorkSplit steps={WORK_STEPS} /> : <GrowthJourney line={WORK_LINE} steps={WORK_STEPS} variant="work" />}
+          <WorkSplit steps={WORK_STEPS} />
       </section>
 
       <section className="aud-expertise aud-expertise--journey" aria-labelledby="aud-expertise-title">
@@ -157,7 +153,7 @@ export default function Founders() {
         Whether you are forming your first company, hiring talent, protecting IP, raising capital, acquiring a business, or building partnerships, we help build the legal foundations that support your {NB}strategy.
       </p>
           </div>
-          <GrowthJourney line={EXPERTISE_LINE} steps={EXPERTISE_STEPS} variant="expertise" />
+          <GrowthJourney line={EXPERTISE_LINE} steps={EXPERTISE_STEPS} />
       </section>
 
       <section className="aud-grow" aria-labelledby="aud-grow-title">
@@ -177,7 +173,7 @@ export default function Founders() {
           </div>
       </section>
       <div className="aud-looks">
-          <LayoutPills achieve={achieveLayout} setAchieve={setAchieveLayout} work={workLayout} setWork={setWorkLayout} />
+          <LayoutPills achieve={achieveLayout} setAchieve={setAchieveLayout} />
       </div>
       </main>
     </>

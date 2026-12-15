@@ -9,7 +9,6 @@ html.is-founders body.page--founders {
   --as-glow-rgb: 224, 132, 75;
   --as-glow-a: 0.26;
   --as-rule: rgba(28, 20, 25, 0.12);
-  --as-tint-a: 0.06;
   --as-veil-rgb: 255, 255, 255;
   --as-veil-a: 0.42;
 }
@@ -22,7 +21,6 @@ html.is-companies body.page--companies {
   --as-glow-rgb: 180, 139, 103;
   --as-glow-a: 0.3;
   --as-rule: rgba(28, 20, 25, 0.12);
-  --as-tint-a: 0.07;
   --as-veil-rgb: 255, 255, 255;
   --as-veil-a: 0.42;
 }
@@ -37,7 +35,6 @@ html.is-companies:not([data-hero-bg="rich"])
   --as-glow-rgb: 110, 116, 130;
   --as-glow-a: 0.36;
   --as-rule: rgba(29, 31, 36, 0.14);
-  --as-tint-a: 0.085;
 }
 html.is-investors body.page--investors {
   --as-ink: #141a26;
@@ -48,7 +45,6 @@ html.is-investors body.page--investors {
   --as-glow-rgb: 114, 157, 202;
   --as-glow-a: 0.3;
   --as-rule: rgba(20, 26, 38, 0.12);
-  --as-tint-a: 0.06;
   --as-veil-rgb: 255, 255, 255;
   --as-veil-a: 0.42;
 }
@@ -59,7 +55,6 @@ html:is(.is-founders, .is-companies, .is-investors)[data-hero-bg="rich"]
   --as-copy: rgba(226, 222, 220, 0.78);
   --as-muted: rgba(226, 222, 220, 0.5);
   --as-rule: rgba(240, 235, 233, 0.11);
-  --as-tint-a: 0.075;
   --as-veil-rgb: 8, 13, 24;
   --as-veil-a: 0.5;
 }
@@ -81,103 +76,13 @@ html.is-investors[data-hero-bg="rich"] body.page--investors {
   --as-glow-rgb: 82, 121, 173;
   --as-glow-a: 0.3;
 }
-/* What We Help You Achieve: Matrix */
-.aud-help[data-layout="matrix"] {
-  overflow-x: clip;
-}
-ul.aom {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(12px, 1.4vw, 22px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-/* Matrix glow */
-.aom::before {
-  content: "";
-  position: absolute;
-  inset: -14% -6%;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      55% 70% at 22% 35%,
-      rgba(var(--as-glow-rgb), calc(var(--as-glow-a) * 0.55)),
-      transparent 72%
-    ),
-    radial-gradient(
-      50% 65% at 82% 72%,
-      rgba(var(--as-glow-rgb), calc(var(--as-glow-a) * 0.4)),
-      transparent 72%
-    );
-}
-.aom__item {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin: 0;
-  padding: clamp(18px, 2vw, 28px);
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  background: rgba(var(--as-accent-rgb), var(--as-tint-a));
-  transition: background-color 300ms ease;
-}
-.aom__item::before {
-  content: "";
-  flex: 0 0 6px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--as-accent);
-}
-.aom__item:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-  background: rgba(var(--as-accent-rgb), calc(var(--as-tint-a) * 1.5));
-}
-.aom__item:hover {
-  background: rgba(var(--as-accent-rgb), calc(var(--as-tint-a) * 1.85));
-}
-.aom__item p {
-  margin: 0;
-  color: color-mix(in srgb, var(--as-ink) 86%, transparent);
-  font:
-    400 var(--fs-body, 16px) / var(--lh-body, 1.6) "Outfit",
-    "Outfit Fallback",
-    system-ui,
-    sans-serif;
-  text-wrap: pretty;
-}
-@media (max-width: 767px) {
-  ul.aom {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-  }
-  .aom__item {
-    padding: 18px 16px;
-  }
-  .aom__item:last-child:nth-child(odd) {
-    grid-column: auto;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .aom__item {
-    transition:
-      background-color 300ms ease,
-      opacity 600ms ease calc(var(--aom-i) * 90ms),
-      translate 600ms ease calc(var(--aom-i) * 90ms);
-  }
-  .aom:not(.is-in) .aom__item {
-    opacity: 0;
-    translate: 0 10px;
-  }
-}
 /* How We Work: Split */
 :root:is(.is-founders, .is-companies, .is-investors)
-  .aud-work[data-layout="split"] {
+  .aud-work:is(
+    .aud-work--founders,
+    .aud-work--companies,
+    .aud-work--investors
+  ) {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   align-items: center;
@@ -185,18 +90,18 @@ ul.aom {
   overflow-x: clip;
 }
 :root:is(.is-founders, .is-companies, .is-investors)
-  .aud-work[data-layout="split"]
+  .aud-work:is(.aud-work--founders, .aud-work--companies, .aud-work--investors)
   .aud-work__head {
   margin: 0;
 }
 :root:is(.is-founders, .is-companies, .is-investors)
-  .aud-work[data-layout="split"]
+  .aud-work:is(.aud-work--founders, .aud-work--companies, .aud-work--investors)
   .aud-work__title {
   max-width: 11em;
   color: var(--as-ink);
 }
 :root:is(.is-founders, .is-companies, .is-investors)
-  .aud-work[data-layout="split"]
+  .aud-work:is(.aud-work--founders, .aud-work--companies, .aud-work--investors)
   .aud-work__head::after {
   content: "";
   display: block;
@@ -263,12 +168,20 @@ p.aws__copy {
 }
 @media (max-width: 767px) {
   :root:is(.is-founders, .is-companies, .is-investors)
-    .aud-work[data-layout="split"] {
+    .aud-work:is(
+      .aud-work--founders,
+      .aud-work--companies,
+      .aud-work--investors
+    ) {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 32px;
   }
   :root:is(.is-founders, .is-companies, .is-investors)
-    .aud-work[data-layout="split"]
+    .aud-work:is(
+      .aud-work--founders,
+      .aud-work--companies,
+      .aud-work--investors
+    )
     .aud-work__head::after {
     width: 48px;
     margin-top: 18px;
@@ -280,14 +193,22 @@ p.aws__copy {
 /* Split reveal */
 @media (prefers-reduced-motion: no-preference) {
   :root:is(.is-founders, .is-companies, .is-investors)
-    .aud-work[data-layout="split"]
+    .aud-work:is(
+      .aud-work--founders,
+      .aud-work--companies,
+      .aud-work--investors
+    )
     .aud-work__head {
     transition:
       opacity 600ms ease,
       translate 600ms ease;
   }
   :root:is(.is-founders, .is-companies, .is-investors)
-    .aud-work[data-layout="split"]:has(.aws:not(.is-in))
+    .aud-work:is(
+      .aud-work--founders,
+      .aud-work--companies,
+      .aud-work--investors
+    ):has(.aws:not(.is-in))
     .aud-work__head {
     opacity: 0;
     translate: 0 10px;
