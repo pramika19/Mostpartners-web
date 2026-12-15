@@ -8,6 +8,7 @@ import './styles/home.css'
 import './styles/audience.css'
 import './styles/audience-rich.css'
 import './styles/audience-sections.css'
+import './styles/contact.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

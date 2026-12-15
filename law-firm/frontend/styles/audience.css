@@ -1789,6 +1789,7 @@ html.is-companies:not([data-hero-bg="rich"])
   background: none;
   box-shadow: none;
   color: var(--aud-ink);
+  gap: clamp(16px, 1.8vw, 28px);
 }
 .is-audience .page--audience .aud-help__rule {
   position: absolute;

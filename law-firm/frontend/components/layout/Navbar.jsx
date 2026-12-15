@@ -1,14 +1,12 @@
-import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
-import Logo, { LogoMark } from './Logo.jsx'
+import { useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { LogoMark } from './Logo.jsx'
 import useStoredChoice from '../../hooks/useStoredChoice.js'
 
 // Hero background switch (Original / Rich Gradient)
 const AUDIENCE = ['/founders', '/companies', '/investors']
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
   const path = useLocation().pathname
   const onAudience = AUDIENCE.includes(path)
   const [heroBg, pickHeroBg] = useStoredChoice('hero-bg', ['original', 'rich'], 'original')
@@ -19,15 +17,6 @@ export default function Navbar() {
     if (rich) root.dataset.heroBg = 'rich'
     else delete root.dataset.heroBg
   }, [rich])
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  const close = () => setOpen(false)
 
   if (path === '/') return <HomeNav />
   const heroSwitch = (
@@ -40,31 +29,8 @@ export default function Navbar() {
   if (path === '/founders') return <HomeNav page="founders" btn="pg-btn" heroSwitch={heroSwitch} />
   if (path === '/companies') return <HomeNav key="companies" page="companies" btn="pg-btn" heroSwitch={heroSwitch} />
   if (path === '/investors') return <HomeNav key="investors" page="investors" btn="pg-btn" heroSwitch={heroSwitch} />
-
-  return (
-    <header className={`nav ${scrolled ? 'nav--solid' : ''} ${open ? 'nav--open' : ''}`}>
-      <div className="nav-inner">
-        <Logo />
-        <nav className="nav-links" aria-label="Main">
-          <div className="nav-group">
-            <span className="nav-label">Explore as <span className="dash" /></span>
-            <NavLink to="/founders" onClick={close}>Founders</NavLink>
-            <NavLink to="/companies" onClick={close}>Companies</NavLink>
-            <NavLink to="/investors" onClick={close}>Investors</NavLink>
-          </div>
-          <NavLink to="/contact" className="btn btn-outline" onClick={close}>Contact us</NavLink>
-        </nav>
-        <button
-          className="nav-toggle"
-          aria-label="Toggle menu"
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-        >
-          <span /><span />
-        </button>
-      </div>
-    </header>
-  )
+  if (path === '/contact') return <HomeNav key="contact" page="contact" btn="ct-btn" />
+  return <HomeNav />
 }
 
 const ArrowRight = () => (
@@ -73,7 +39,7 @@ const ArrowRight = () => (
   </svg>
 )
 
-// Menu of Home and the audience pages (their motion scripts run it)
+// Site menu (reference build; the page motion scripts run it)
 function HomeNav({ page, btn = 'h-btn', heroSwitch = null }) {
   const here = (key) => (key === page ? 'page' : undefined)
   const wordmark = (label) => (
@@ -93,7 +59,7 @@ function HomeNav({ page, btn = 'h-btn', heroSwitch = null }) {
           <Link to="/investors" aria-current={here('investors')}>Investors</Link>
         </nav>
         {heroSwitch}
-        <Link className={`nav-cta ${btn}`} to="/contact">Contact us</Link>
+        <Link className={`nav-cta ${btn}`} to="/contact" aria-current={here('contact')}>Contact us</Link>
         <button className="icon-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
           <span /><span />
         </button>
@@ -122,7 +88,7 @@ function HomeNav({ page, btn = 'h-btn', heroSwitch = null }) {
           </nav>
           <div className="mobile-menu__foot">
             {heroSwitch}
-            <Link className={`mobile-menu__cta ${btn} btn--solid`} to="/contact">
+            <Link className={`mobile-menu__cta ${btn} btn--solid`} to="/contact" aria-current={here('contact')}>
               <span>Contact us</span>
               <ArrowRight />
             </Link>

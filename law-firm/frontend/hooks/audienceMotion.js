@@ -1,4 +1,4 @@
-// Audience pages: menu, scroll progress, reveals, hero line, journeys
+// Audience and Contact pages: menu, scroll progress, reveals, hero line, journeys
 export default function startAudienceMotion() {
   const listeners = [];
   const observers = [];
