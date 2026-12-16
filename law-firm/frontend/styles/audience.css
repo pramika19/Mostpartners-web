@@ -1360,8 +1360,8 @@ html.is-audience {
   --aud-accent-rgb: 143, 100, 70;
   --pg-paper: #f4ece3;
   --pg-espresso: #514137;
-  --pg-arch-tint: #7d634f;
-  --pg-arch-op: 0.16;
+  --pg-arch-tint: #7a5236;
+  --pg-arch-op: 0.32;
   --pg-glow-a: 0.3;
   --pg-sec-glow-rgb: var(--pg-glow-rgb);
   --orange: #a17c60;
@@ -1448,8 +1448,8 @@ html.is-companies:not([data-hero-bg="rich"])
   --pg-glow-rgb: 150, 150, 156;
   --aud-accent-rgb: 88, 90, 102;
   --pg-paper: #eff0f1;
-  --pg-arch-tint: #5e606b;
-  --pg-arch-op: 0.15;
+  --pg-arch-tint: #3f4049;
+  --pg-arch-op: 0.28;
   --pg-glow-a: 0.26;
   --aud-ink: #1d1f24;
   --aud-ink-soft: rgba(29, 31, 36, 0.72);

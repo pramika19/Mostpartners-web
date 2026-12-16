@@ -273,7 +273,7 @@ html.is-companies[data-hero-bg="rich"] .page--companies {
   --pg-sec-glow-rgb: var(--pg-rich-glow-rgb);
   --pg-glow-a: 0.2;
   --pg-arch-tint: #c9a98a;
-  --pg-arch-op: 0.08;
+  --pg-arch-op: 0.15;
 }
 /* Rich content sections: Investors */
 html.is-investors[data-hero-bg="rich"]
