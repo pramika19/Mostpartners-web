@@ -20,7 +20,7 @@ const ART = {
   '--pg-art-grey': `url("${IMG}companies-waves-overlay.webp")`,
   '--pg-far-art': `url("${IMG}grow-sky-founders.jpg")`,
   '--pg-ridge-art': `url("${IMG}footer.svg")`,
-  '--pg-hww-art': `url("${IMG}hww-companies-areas.webp")`,
+  '--pg-hww-art': `url("${IMG}hww-companies-waves.webp")`,
 }
 
 // Hero looks (Original only)
