@@ -2654,10 +2654,12 @@ html.is-contact {
 /* Contact section */
 .is-contact .contact-band {
   --ct-ink: #1c1419;
+  --ct-build: #e0501a;
 }
 .is-contact .contact-band__inner {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  /* Golden ratio to the two sections*/
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
   max-width: var(--container);
   margin: 0 auto;
 }
@@ -2700,6 +2702,14 @@ html.is-contact {
 }
 .is-contact :is(.contact-band__eyebrow, .contact-band__title) span {
   color: var(--orange-soft);
+}
+/* "build": orange with overshadow*/
+.is-contact .contact-band__title span {
+  color: var(--ct-build);
+  text-shadow:
+    0 0 1px rgba(255, 97, 44, 0.35),
+    0 0 14px rgba(255, 97, 44, 0.45),
+    0 0 32px rgba(255, 168, 110, 0.4);
 }
 .is-contact .contact-band__lede {
   max-width: 30em;
@@ -2789,6 +2799,78 @@ html.is-contact {
 .is-contact .contact-social:focus-visible {
   background-color: rgba(var(--ct-orange-rgb), 0.16);
   border-color: var(--orange-soft);
+}
+/* Consent box: white with a dark edge at every width (no dark native box) */
+.is-contact .page--contact .contact-form__consent input {
+  position: relative;
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-content: center;
+  background: #fff;
+  border: 1.5px solid rgba(28, 20, 25, 0.62);
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+.is-contact .page--contact .contact-form__consent input::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: no-repeat center / contain
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7.4 5.6 10.3 11.5 3.8' fill='none' stroke='%23f0ebe9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+.is-contact .page--contact .contact-form__consent input:checked {
+  background: var(--navy-deep);
+  border-color: var(--navy-deep);
+}
+.is-contact .page--contact .contact-form__consent input:checked::before {
+  opacity: 1;
+  transform: none;
+}
+@media (min-width: 1024px) {
+  .is-contact .page--contact .contact-form__consent input {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    border-radius: 4px;
+  }
+  .is-contact .page--contact .contact-form__consent input::before {
+    width: 11px;
+    height: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-contact .page--contact .contact-form__consent input,
+  .is-contact .page--contact .contact-form__consent input::before {
+    transition: none;
+  }
+}
+/* Mail, location and LinkedIn: same orange + soft glow as "build" */
+.is-contact .contact-channels__icon {
+  color: var(--ct-build);
+  filter: drop-shadow(0 0 4px rgba(255, 97, 44, 0.45))
+    drop-shadow(0 0 10px rgba(255, 168, 110, 0.4));
+}
+.is-contact .contact-social {
+  border-color: var(--ct-build);
+  color: var(--ct-build);
+  box-shadow:
+    0 0 10px rgba(255, 97, 44, 0.35),
+    0 0 24px rgba(255, 168, 110, 0.3);
+}
+.is-contact .contact-social svg {
+  filter: drop-shadow(0 0 4px rgba(255, 97, 44, 0.4));
+}
+.is-contact .contact-social:hover,
+.is-contact .contact-social:focus-visible {
+  border-color: var(--ct-build);
 }
 .is-contact :is(a.contact-channels__value, .contact-social):focus-visible {
   outline: 2px solid var(--focus-ring);
