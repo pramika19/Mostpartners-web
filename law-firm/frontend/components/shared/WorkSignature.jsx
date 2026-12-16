@@ -5,9 +5,9 @@ export default function WorkSignature() {
       <svg viewBox="0 0 1000 100" preserveAspectRatio="none" focusable="false">
         <defs>
           <linearGradient id="aws-sig-ink" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" stopColor="#ffa86e" />
-            <stop offset="0.7" stopColor="#ffb077" />
-            <stop offset="1" stopColor="#ffb077" stopOpacity="0.55" />
+            <stop offset="0" stopColor="#ff612c" />
+            <stop offset="0.7" stopColor="#ff6a33" />
+            <stop offset="1" stopColor="#ff7a3d" stopOpacity="0.8" />
           </linearGradient>
         </defs>
         <path d="M0 0H200C380 0 420 100 600 100C760 100 840 45 1000 40" pathLength="1" />

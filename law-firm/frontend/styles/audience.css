@@ -4022,6 +4022,9 @@ html.is-audience:not([data-hero-bg="rich"]) .page--audience .aws-sig {
   width: 100%;
   height: 100%;
   overflow: visible;
+  /* soft orange glow so the line reads on every page colour */
+  filter: drop-shadow(0 0 2px rgba(255, 97, 44, 0.55))
+    drop-shadow(0 0 6px rgba(255, 97, 44, 0.35));
 }
 .aws-sig path {
   fill: none;
