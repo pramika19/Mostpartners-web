@@ -27,7 +27,11 @@ const ART = {
 const LOOKS = [
   { id: 'tan-waves', label: 'Tan waves', swatch: '#c7a68a' },
   { id: 'waves', label: 'Grey waves', swatch: '#8d8d90' },
+  { id: 'deep-brown', label: 'Deep brown', swatch: '#5c403e' },
+  { id: 'espresso', label: 'Espresso', swatch: '#744f45' },
 ]
+const LOOK_IDS = LOOKS.map((o) => o.id)
+const DARK_LOOKS = ['deep-brown', 'espresso']
 const ACHIEVE_INTRO = 'From operations and hiring to capital raises and cross-border expansion.'
 // What We Help You Achieve: label = Selector title, text = original copy
 const ACHIEVE = [
@@ -67,14 +71,14 @@ const EXPERTISE_STEPS = [
 const EXPERTISE_LINE = terrainLine([0.115, 0.2113, 0.3075, 0.4038, 0.5, 0.5963, 0.6925, 0.7888, 0.885])
 
 export default function Companies() {
-  const [look, setLook] = useStoredChoice('companies-look', ['tan-waves', 'waves'], 'tan-waves')
+  const [look, setLook] = useStoredChoice('companies-look', LOOK_IDS, 'tan-waves')
   const [achieveLayout, setAchieveLayout] = useStoredChoice('achieve-view', ACHIEVE_IDS, 'selector')
   useEffect(() => startAudienceMotion(), [])
 
   return (
     <>
       <div className="scroll-progress" aria-hidden="true" />
-      <main id="main" tabIndex={-1} className="audience-page" data-look={look} style={ART}>
+      <main id="main" tabIndex={-1} className="audience-page" data-look={look} data-hero-tone={DARK_LOOKS.includes(look) ? 'dark' : undefined} style={ART}>
 
       <div className="pg-scene">
           <section className="hero" aria-labelledby="hero-title">

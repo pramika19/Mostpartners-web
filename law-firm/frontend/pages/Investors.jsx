@@ -23,6 +23,11 @@ const url = (name) => `url("${IMG}${name}")`
 
 // Hero switch
 const LOOKS = ['full', 'pillars'].map((id) => ({ id, label: id[0].toUpperCase() + id.slice(1), swatchClass: `pg-look-swatch pg-look-swatch--${id}` }))
+// Hero colour (Original only)
+const COLOURS = [
+  { id: 'slate', label: 'Slate', swatch: '#98aabd' },
+  { id: 'charcoal', label: 'Charcoal', swatch: '#323644' },
+]
 
 const ACHIEVE_INTRO = 'Structure, negotiate, and close investments with clarity and speed.'
 // What We Help You Achieve: label = Selector title, text = original copy
@@ -60,6 +65,7 @@ const EXPERTISE_LINE = terrainLine([0.12, 0.247, 0.373, 0.5, 0.627, 0.753, 0.88]
 
 export default function Investors() {
   const [look, setLook] = useStoredChoice('investors-look', ['full', 'pillars'], 'full')
+  const [colour, setColour] = useStoredChoice('investors-colour', ['slate', 'charcoal'], 'slate')
   const [achieveLayout, setAchieveLayout] = useStoredChoice('achieve-view', ACHIEVE_IDS, 'selector')
   useEffect(() => startAudienceMotion(), [])
   const art = {
@@ -73,7 +79,7 @@ export default function Investors() {
   return (
     <>
       <div className="scroll-progress" aria-hidden="true" />
-      <main id="main" tabIndex={-1} className="audience-page" data-inv-look={look} style={art}>
+      <main id="main" tabIndex={-1} className="audience-page" data-inv-look={look} data-inv-colour={colour} data-hero-tone={colour === 'charcoal' ? 'dark' : undefined} style={art}>
 
       <div className="pg-scene">
           <section className="hero" aria-labelledby="hero-title">
@@ -173,6 +179,7 @@ export default function Investors() {
       <div className="aud-looks">
           <LayoutPills achieve={achieveLayout} setAchieve={setAchieveLayout} />
           <ChoicePill className="pg-look" label="Hero" aria="Hero architecture" options={LOOKS} value={look} onChange={setLook} />
+          <ChoicePill className="pg-colour" label="Colour" aria="Hero colour" options={COLOURS} value={colour} onChange={setColour} />
       </div>
       </main>
     </>
