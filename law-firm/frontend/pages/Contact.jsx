@@ -6,14 +6,13 @@ const IMG = `${import.meta.env.BASE_URL}images/`
 const ART = {
   '--ct-photo': `url("${IMG}background.webp")`,
   '--ct-photo-1920': `url("${IMG}background-1920.webp")`,
-  '--ct-arch': `url("${IMG}hww-companies-areas.webp")`,
 }
 
-// Audience choice sent with the enquiry (optional); icons drawn on a 28 x 28 grid
+// Audience choice sent with the enquiry (optional); illustrations cropped to their artwork, 180px tall
 const AUDIENCES = [
-  { name: 'Founders', icon: <><path d="M3 19 10 5l5 9 3-5 7 10H3Z" /><path d="m7 11 3 3 3-3" /></> },
-  { name: 'Companies', icon: <path d="M3 23V9h6V3h9v20M9 23V9m9 3h7v11H3M12 7h3m-3 4h3m-3 4h3m-3 4h3M5.5 13h1m-1 4h1M21 16h1m-1 4h1" /> },
-  { name: 'Investors', icon: <><rect x="3" y="15" width="5" height="8" /><rect x="11" y="9" width="5" height="14" /><rect x="19" y="3" width="5" height="20" /></> },
+  { name: 'Founders', width: 324 },
+  { name: 'Companies', width: 304 },
+  { name: 'Investors', width: 341 },
 ]
 
 // Stars: x, y, size, alpha, duration, delay
@@ -253,11 +252,11 @@ export default function Contact() {
                 <fieldset className="contact-audience">
                   <legend className="contact-audience__legend">I’m reaching out as a…</legend>
                   <div className="contact-audience__options">
-                    {AUDIENCES.map(({ name, icon }) => (
+                    {AUDIENCES.map(({ name, width }) => (
                       <label key={name} className={`contact-audience__option contact-audience__option--${name.toLowerCase()}`}>
-                        <svg className="contact-audience__icon" viewBox="0 0 28 28" aria-hidden="true">{icon}</svg>
                         <input type="radio" name="audience" value={name} />
                         <span className="contact-audience__name">{name}</span>
+                        <img className="contact-audience__img" src={`${IMG}${name.toLowerCase()}-icon.webp`} width={width} height="180" alt="" loading="lazy" decoding="async" />
                       </label>
                     ))}
                   </div>
